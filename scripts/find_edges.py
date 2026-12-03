@@ -73,7 +73,7 @@ def main():
     ap.add_argument("--sport", choices=["nba", "tennis"], required=True)
     ap.add_argument("--tour", default="atp", choices=["atp", "wta"])
     ap.add_argument("--mode", choices=["live", "cache", "mock"])
-    ap.add_argument("--days", type=int, default=1)
+    ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--no-refresh", action="store_true")
     a = ap.parse_args()
     client = OddsApiClient(mode=a.mode)

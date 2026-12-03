@@ -13,7 +13,9 @@ Per (event, market, point, outcome):
   edge_bps  : (p_blend - 1/best_price) * 10_000
   kelly     : fractional Kelly stake (bankroll fraction), capped.
 Flag rules (all must hold): ev_pct >= MIN_EV, the retail price also beats the SHARP fair price
-(stale-line test), and the model does not disagree in direction (p_model >= 1/best_price) when present.
+(stale-line test), and the model has a view that agrees in direction (p_model >= 1/best_price).
+Empty/broken markets (overround outside VALID_OVERROUND, exchange quotes <= 1.03) are dropped before devig.
+Best price is taken only from ODDS_BETTABLE_BOOKS when that is set in .env.
 """
 from __future__ import annotations
 
@@ -29,6 +31,17 @@ MIN_EV = 0.02
 KELLY_FRACTION = 0.25
 KELLY_CAP = 0.02
 EXCHANGE_COMMISSION = {"betfair_ex_au": 0.06, "betfair_ex_eu": 0.05, "betfair_ex_uk": 0.05}
+VALID_OVERROUND = (-0.02, 0.15)   # outside this a two-way market is empty/broken (e.g. exchange 1.01/1.01)
+MIN_EXCHANGE_PRICE = 1.03         # exchange back price <= this = no liquidity on that side
+
+
+def bettable_books() -> set[str] | None:
+    """Books you can actually bet at (ODDS_BETTABLE_BOOKS in .env, comma-separated). None = any retail."""
+    import os
+    from data_connectors.odds_api_client import load_env
+    load_env()
+    raw = os.environ.get("ODDS_BETTABLE_BOOKS", "").strip()
+    return {b.strip() for b in raw.split(",") if b.strip()} or None
 
 
 def kelly(p: float, price: float, fraction: float = KELLY_FRACTION, cap: float = KELLY_CAP) -> float:
@@ -67,6 +80,11 @@ def fair_probs(long: pd.DataFrame) -> pd.DataFrame:
             if len(x) != 2:
                 continue
             prices = x.price.tolist()
+            ovr = sum(1 / o for o in prices) - 1
+            if not (VALID_OVERROUND[0] <= ovr <= VALID_OVERROUND[1]):
+                continue
+            if bool(x.is_exchange.iloc[0]) and min(prices) <= MIN_EXCHANGE_PRICE:
+                continue
             if book in EXCHANGE_COMMISSION:   # back price net of commission on winnings
                 c = EXCHANGE_COMMISSION[book]
                 prices = [1 + (o - 1) * (1 - c) for o in prices]
@@ -96,6 +114,9 @@ def find_edges(long: pd.DataFrame, model: pd.DataFrame, sport: str, min_ev: floa
     bf = (fp[fp.book.str.startswith("betfair_ex")][k + ["fair_p"]].rename(columns={"fair_p": "p_betfair"})
           .groupby(k, dropna=False).mean().reset_index())
     retail = fp[~fp.is_sharp & ~fp.is_exchange]
+    allowed = bettable_books()
+    if allowed:
+        retail = retail[retail.book.isin(allowed)]
     best = (retail.sort_values("price", ascending=False).drop_duplicates(k)
             [k + ["book", "price", "book_last_update", "commence_time", "home_team", "away_team",
                   "sport_key", "snapshot_utc", "synthetic"]]
@@ -119,6 +140,7 @@ def find_edges(long: pd.DataFrame, model: pd.DataFrame, sport: str, min_ev: floa
     out["ev_vs_model_pct"] = out.p_model * out.best_price - 1
     out["edge_bps"] = (out.p_blend - out.implied_best) * 1e4
     out["kelly_stake"] = [kelly(p, o) if p == p else 0.0 for p, o in zip(out.p_blend, out.best_price)]
+    # model must have a view AND agree in direction (CLAUDE.md rule 5)
     out["flag_ev"] = ((out.ev_pct >= min_ev) & (out.ev_vs_sharp_pct > 0) &
-                      (out.p_model.isna() | (out.p_model >= out.implied_best)))
+                      out.p_model.notna() & (out.p_model >= out.implied_best))
     return out.sort_values(["flag_ev", "ev_pct"], ascending=False).reset_index(drop=True)

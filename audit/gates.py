@@ -8,7 +8,7 @@ NBA
   BLOCK  injury snapshot older than INJURY_MAX_AGE_MIN at audit time
   BLOCK  tip within LINEUP_LOCK_MIN and a material player (impact >= MATERIAL_PTS) is Questionable/GTD
   BLOCK  material Questionable/GTD player whose absence would swing the prob by more than the edge
-  BLOCK  synthetic (mock) odds
+  BLOCK  synthetic (mock) odds; event not matched to the model slate
   WARN   ev > TOO_GOOD_EV (usually a team/line mismatch or stale feed, not alpha)
   WARN   best-price quote older than STALE_QUOTE_MIN at snapshot (may be pulled when you click)
   WARN   any Questionable/GTD rotation player not covered above
@@ -80,7 +80,7 @@ def nba(edges: pd.DataFrame, slate: pd.DataFrame, injuries: pd.DataFrame, impact
         block, warn = _common(r, now)
         g = by_event.get(r.event_id)
         if g is None:
-            warn.append("event not matched to model slate")
+            block.append("event not matched to model slate (no model view)")
         else:
             snap = pd.Timestamp(g.get("injury_snapshot_utc"))
             age = (now - snap).total_seconds() / 60
