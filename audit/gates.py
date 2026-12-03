@@ -11,12 +11,13 @@ NBA
   BLOCK  synthetic (mock) odds; event not matched to the model slate
   WARN   ev > TOO_GOOD_EV (usually a team/line mismatch or stale feed, not alpha)
   WARN   best-price quote older than STALE_QUOTE_MIN at snapshot (may be pulled when you click)
-  WARN   any Questionable/GTD rotation player not covered above
+  WARN   any Questionable/Doubtful/GTD rotation player not covered above
+  WARN   newly traded roster (< 5 games together) or a returning high-impact player (nba/roster.py)
 Tennis
   BLOCK  no sharp anchor, cold-start player, synthetic odds
   BLOCK  ESPN shows the match as walkover / withdrawn / a different opponent
   WARN   surface inferred from calendar, surface transition, recent retirement/walkover (21 days),
-         settlement rule unverified, match not found in ESPN draw
+         settlement rule unverified, match not found in ESPN draw, layoff > 21 days (tennis/fitness.py)
 """
 from __future__ import annotations
 
@@ -71,7 +72,7 @@ def nba(edges: pd.DataFrame, slate: pd.DataFrame, injuries: pd.DataFrame, impact
         inj = inj.merge(impacts[["athlete_id", "impact_pts", "recent_games"]], on="athlete_id", how="left")
     else:
         inj["impact_pts"], inj["recent_games"] = np.nan, np.nan
-    gtd = inj[inj.status.str.lower().str.contains("question|day-to-day|game time|gtd", na=False)]
+    gtd = inj[inj.status.str.lower().str.contains("question|doubtful|day-to-day|game time|gtd", na=False)]
     by_event = {}
     if not slate.empty and "event_id" in slate:
         by_event = slate.set_index("event_id").to_dict(orient="index")
@@ -102,6 +103,12 @@ def nba(edges: pd.DataFrame, slate: pd.DataFrame, injuries: pd.DataFrame, impact
                         warn.append(f"{p.player} {p.status} (~{imp:.1f} pts)")
                 elif p.recent_games == p.recent_games and p.recent_games >= 3:
                     warn.append(f"{p.player} {p.status}")
+            for side in ("home", "away"):
+                ng = g.get(f"{side}_new_roster_games")
+                if ng == ng and ng is not None and ng < 5:
+                    warn.append(f"trade: {g[side]} new roster ({int(ng)} games together)")
+                if "returning:" in str(g.get(f"{side}_avail_detail", "")):
+                    warn.append(f"returning player for {g[side]} (rust uncertainty)")
         v, why = _verdict(block, warn)
         out.append({**r._asdict(), "audit": v, "audit_reasons": why})
     return pd.DataFrame(out)
@@ -135,6 +142,8 @@ def tennis(edges: pd.DataFrame, slate: pd.DataFrame, hist: pd.DataFrame, espn_to
             for pid, name in ((g["p1_id"], g["p1_name"]), (g["p2_id"], g["p2_name"])):
                 if pid in flagged:
                     warn.append(f"{name} retired/walked over in last 21 days")
+            if g.get("fitness_note"):
+                warn.append(str(g["fitness_note"]))
             e = espn_pairs.get(frozenset((g["p1_id"], g["p2_id"])))
             if e is None:
                 warn.append("match not found in ESPN draw (withdrawal/lucky loser risk)")

@@ -10,3 +10,4 @@ reports/**/predictions_*.csv
 reports/edges/*.csv
 !reports/edges/.gitkeep
 *.part
+data/external/odds/*.csv

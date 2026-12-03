@@ -17,12 +17,12 @@ import pandas as pd
 from audit import gates
 from data_connectors.espn_client import EspnClient, parse_tennis_scoreboard
 from data_connectors.odds_api_client import OddsApiClient, to_long
-from markets import clv
+from markets import clv, staking
 from markets.edge import find_edges
 from shared.paths import REPORTS, ensure
 
 SHOW = ["audit", "flag_ev", "market", "outcome", "point", "best_book", "best_price", "p_model", "p_sharp",
-        "sharp_source", "p_blend", "ev_pct", "edge_bps", "kelly_stake", "n_retail_books", "home_team",
+        "sharp_source", "p_blend", "ev_pct", "edge_bps", "kelly_stake", "units_str", "stake_dollars", "n_retail_books", "home_team",
         "away_team", "commence_time", "audit_reasons"]
 
 
@@ -46,7 +46,7 @@ def run_nba(client: OddsApiClient, days: int, refresh: bool):
 
 def run_tennis(client: OddsApiClient, tour: str):
     from tennis.ingest import build
-    from tennis.predict import model_rows_for_odds, slate
+    from tennis.predict import apply_residual, model_rows_for_odds, residual_live, slate
     keys = client.active_keys(f"tennis_{tour}")
     sports = {s["key"]: s.get("title", s["key"]) for s in client.sports()}
     longs = []
@@ -61,7 +61,18 @@ def run_tennis(client: OddsApiClient, tour: str):
     ev = long.drop_duplicates("event_id")[["event_id", "home_team", "away_team", "commence_time", "sport_title"]]
     sch = slate(tour, ev)
     model = model_rows_for_odds(sch, long)
-    edges = find_edges(long, model if not model.empty else pd.DataFrame(columns=["event_id", "market", "outcome", "point", "p_model"]), "tennis")
+    empty = pd.DataFrame(columns=["event_id", "market", "outcome", "point", "p_model"])
+    edges = find_edges(long, model if not model.empty else empty, "tennis")
+    res = residual_live(tour)
+    if res is not None and not edges.empty and not sch.empty:
+        # market-residual layer: re-anchor the model on the live devigged sharp price, then re-price
+        h2h = edges[(edges.market == "h2h") & edges.p_sharp.notna()]
+        p1 = sch.set_index("event_id").p1_name
+        sharp_p1 = h2h[h2h.outcome == h2h.event_id.map(p1)].set_index("event_id").p_sharp
+        sch = apply_residual(sch, res, sharp_p1)
+        model = model_rows_for_odds(sch, long)
+        edges = find_edges(long, model if not model.empty else empty, "tennis")
+        print(f"[edges] tennis model: market-residual (b_mkt={res.b_mkt:.3f})")
     sb, meta = EspnClient().tennis_scoreboard(tour, date.today())
     espn_today = parse_tennis_scoreboard(sb, tour, meta["fetched_utc"])
     hist = build(tour, range(2000, date.today().year + 1), do_download=False)
@@ -89,12 +100,15 @@ def main():
     if edges.empty:
         print("[edges] nothing to price")
         return
+    edges = staking.apply(edges)
     edges.to_csv(out / f"{tag}_{stamp}.csv", index=False)
     cols = [c for c in SHOW if c in edges]
     top = edges[cols].head(40)
     synthetic = bool(edges.get("synthetic", pd.Series([False])).any())
     md = [f"# {tag.upper()} edge scan {stamp}" + (" — SYNTHETIC MOCK ODDS, NOT REAL PRICES" if synthetic else ""), "",
-          f"odds mode: {client.mode} | quota: {client.last_quota or 'n/a'}", "",
+          f"odds mode: {client.mode} | regions={client.regions} markets={client.markets} | quota: {client.last_quota or 'n/a'}",
+          f"staking: 1u = {staking.load_config().unit_size_pct}% of ${staking.load_config().bankroll:,.0f} "
+          f"(${staking.load_config().unit_dollars:,.2f}), cap {staking.load_config().max_units}u, WARN scaled", "",
           top.to_markdown(index=False, floatfmt=".4f")]
     (out / f"latest_{tag}.md").write_text("\n".join(md))
     bets = edges[edges.flag_ev & edges.audit.isin(["PASS", "WARN"])]

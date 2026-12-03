@@ -13,6 +13,11 @@ Ratings:
 Walkovers and scheduled (future) rows never update anything. Retirements update fatigue (court
 time, sets) but not ratings/stats. Extra features: break-point save/conversion rates (decayed, shrunk),
 sets played in last 14 days, left-hander matchup (hand from TML, carried to ESPN rows by name).
+Recency: form_diff = time-decayed (FORM_HALF_LIFE_DAYS=45) Elo-residual (result - p_elo) over each player's
+last FORM_LAST_N=15 completed matches, shrunk with FORM_PRIOR pseudo-matches. Serve/return keep their
+365-day half-life (point-level stats need the sample); form carries the short-horizon signal.
+Fitness: p{1,2}_days_since (uncapped), layoff_diff (>LAYOFF_DAYS without a match), and
+p{1,2}_retired_recent (lost by retirement/default within the last 21 days).
 """
 from __future__ import annotations
 
@@ -23,16 +28,21 @@ import numpy as np
 import pandas as pd
 
 from shared.elo import expected, k_decay, logit
+from shared.recency import FORM_HALF_LIFE, FORM_LAST_N
 from .markov import match_prob
 
 SURF_W = 0.5
 HALF_LIFE_DAYS = 365.0
 PRIOR_POINTS = 400.0          # pseudo-points of tour average for shrinkage
 DEFAULT_SPW, DEFAULT_RPW = 0.63, 0.37
+FORM_HALF_LIFE_DAYS = FORM_HALF_LIFE["tennis"]
+FORM_LAST_N_MATCHES = FORM_LAST_N["tennis"]
+FORM_PRIOR = 3.0
+LAYOFF_DAYS = 21
 
 FEATURES = ["elo_diff", "selo_diff", "logit_p_sr", "log_rank_ratio", "rest_diff",
             "matches14_diff", "minutes7_diff", "sets14_diff", "surface_switch_diff", "exp_surface_diff",
-            "elo_x_bo5", "bp_save_diff", "bp_conv_diff", "lefty_matchup"]
+            "elo_x_bo5", "bp_save_diff", "bp_conv_diff", "lefty_matchup", "form_diff", "layoff_diff"]
 BP_PRIOR = 60.0                 # pseudo break points toward tour average (save ~0.60)
 TOUR_BP_SAVE = 0.60
 # Anything describing the match itself (score, minutes, in-match serve stats) is post-match.
@@ -90,6 +100,16 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     bp_save = defaultdict(DecayedRatio)         # pid -> break points saved / faced (on serve)
     bp_conv = defaultdict(DecayedRatio)         # pid -> break points converted / chances (on return)
     tour = defaultdict(lambda: [DEFAULT_SPW * 1e4, 1e4])  # surface -> [serve pts won, serve pts]
+    form = defaultdict(lambda: deque(maxlen=FORM_LAST_N_MATCHES))   # pid -> (date, result - p_elo)
+    last_retired = {}                                             # pid -> date of last retirement/default loss
+
+    def form_of(pid, t):
+        num = den = 0.0
+        for d, r in form[pid]:
+            w = 0.5 ** (max((t - d).days, 0) / FORM_HALF_LIFE_DAYS)
+            num += w * r
+            den += w
+        return num / (den + FORM_PRIOR)
 
     rows = []
     for r in df.itertuples(index=False):
@@ -140,6 +160,13 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
             "bp_save_diff": _shrink(bp_save[a], t, TOUR_BP_SAVE) - _shrink(bp_save[b], t, TOUR_BP_SAVE),
             "bp_conv_diff": _shrink(bp_conv[a], t, tour_bp_conv) - _shrink(bp_conv[b], t, tour_bp_conv),
             "lefty_matchup": int(hand_a == "L" and hand_b == "R") - int(hand_b == "L" and hand_a == "R"),
+            "p1_form": form_of(a, t), "p2_form": form_of(b, t), "form_diff": form_of(a, t) - form_of(b, t),
+            "p1_days_since": (t - history[a][-1][0]).days if history[a] else np.nan,
+            "p2_days_since": (t - history[b][-1][0]).days if history[b] else np.nan,
+            "layoff_diff": int(bool(history[a]) and (t - history[a][-1][0]).days > LAYOFF_DAYS)
+                           - int(bool(history[b]) and (t - history[b][-1][0]).days > LAYOFF_DAYS),
+            "p1_retired_recent": int(a in last_retired and 0 <= (t - last_retired[a]).days <= 21),
+            "p2_retired_recent": int(b in last_retired and 0 <= (t - last_retired[b]).days <= 21),
         })
 
         # ---------- post-match state update ----------
@@ -149,9 +176,13 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
         n_sets = count_sets(r.score)
         history[a].append((t, mins, s, n_sets))
         history[b].append((t, mins, s, n_sets))
+        if r.outcome_type in ("retired", "default"):
+            last_retired[b if r.y == 1 else a] = t
         if r.outcome_type != "completed":
             continue  # retirement/default/abandoned: court time counted, ratings untouched
         win, lose = (a, b) if r.y == 1 else (b, a)
+        form[a].append((t, (1.0 if r.y == 1 else 0.0) - p_elo))
+        form[b].append((t, (0.0 if r.y == 1 else 1.0) - (1 - p_elo)))
         p_w = expected(elo[win], elo[lose])
         kw, kl = k_decay(n_all[win]), k_decay(n_all[lose])
         elo[win] += kw * (1 - p_w)

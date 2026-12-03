@@ -20,6 +20,18 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
    always blocked and never written to snapshots or the bets log.
 7. **Secrets** live only in `.env` (gitignored). Never print, log, commit or cache `ODDS_API_KEY`
    (`data_connectors/http.py` redacts it from cache keys).
+8. **Live slate first.** Every scan starts with `python -m scripts.live_slate` (0 credits). It queries ESPN for the
+   US-Eastern AND Australia/Sydney dates (late US tip-offs fall on the next AEDT day) and stops on a dead feed.
+9. **Odds API budget.** Default `regions=au,eu`, `markets=h2h` = **2 credits per /odds call**. Use
+   `ODDS_API_MODE=cache` so a slate is never fetched twice. Widen regions/markets only when the user asks.
+   `/sports` and `/events` are free.
+
+## Session hygiene (token budget)
+
+- Sub-agents return **compact tables or one JSON object**, never prose walkthroughs. Max ~15 lines of
+  commentary per hand-off; numbers go in tables. Prefer `--json` flags where a script offers one.
+- Do not paste whole reports into chat. Cite the file path plus the 3-5 rows that matter.
+- Read only the module you are changing. This file plus the agent brief is the context.
 
 ## Folder tree
 
@@ -34,36 +46,47 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
 │   ├── market-analyst.md          <- devig (Shin/power/multiplicative), EV, bps, Kelly
 │   └── auditor.md                 <- scoring, leakage, CLV, pre-bet gates
 ├── config/settlement_rules.json   <- tennis retirement rules per book (VERIFY, then set verified=true)
+├── config/staking.json            <- bankroll, unit size, cap, WARN scale factors
 ├── data_connectors/
 │   ├── http.py                    <- cached JSON GET, TTL, snapshot timestamps, key redaction
 │   ├── espn_client.py             <- ESPN NBA scoreboard/summary/injuries/teams/standings, ATP/WTA scoreboards
-│   ├── odds_api_client.py         <- The Odds API v4: decimal odds, regions au,eu,us, h2h/spreads/totals
+│   ├── odds_api_client.py         <- The Odds API v4: decimal odds; default au,eu x h2h (2 credits); free /events
+│   ├── slate.py                   <- today's board across ET + AEDT dates (ESPN NBA/ATP/WTA, Odds API events)
+│   ├── tennis_data_odds.py        <- tennis-data.co.uk xlsx (B365/PS/BFE/Max/Avg) -> data/external/odds/tennis_<tour>.csv
 │   ├── stats_loader.py            <- backfill + rolling 2026 (TML ATP, ESPN ATP/WTA, ESPN NBA box, nba_api)
 │   └── fixtures/                  <- SYNTHETIC odds for mock mode (plumbing tests only)
 ├── shared/                        <- paths, downloads, metrics, leakage guards, Elo math, walk-forward, reports
+│   └── recency.py                 <- 24-month window, decay weights, TRAIN_HALF_LIFE switch
 ├── tennis/
 │   ├── ingest.py                  <- merge TML (≤ Jan 2026, with serve stats) + ESPN (2026, WTA) by player name
 │   ├── features.py                <- surface-blended decayed Elo, serve/return, BP rates, fatigue, lefty matchups
 │   ├── markov.py                  <- point→game→set→match, exact set-score / total-games / game-margin distributions
 │   ├── backtest.py                <- walk-forward by year
-│   └── predict.py                 <- live slate from Odds API events, Markov re-centred on model prob
+│   ├── market_backtest.py         <- market-residual walk-forward vs sharp close + paper-bet audit (2024-26)
+│   ├── fitness.py                 <- LIVE layoff (>21d) / recent-retirement rust penalty
+│   └── predict.py                 <- live slate (24-mo fit) + market-residual layer + Markov re-centred
 ├── nba/
 │   ├── ingest.py                  <- 2020-21..2025-26 play-by-play → game box totals
 │   ├── data.py                    <- pbp games + ESPN games (2026 playoffs, 2026-27, scheduled)
 │   ├── features.py                <- Elo+HCA+rest, rolling ORtg/DRtg/pace, B2B, 3-in-4, travel/tz/altitude
-│   ├── availability.py            <- LIVE-ONLY injury adjustment from ESPN injuries + box-score on/off
+│   ├── availability.py            <- player impact (box-score on/off, shrunk) + injury status weights
+│   ├── roster.py                  <- LIVE trade/roster/injury engine: Out/Doubtful, traded in/out, chemistry, returning
 │   ├── travel.py, teams.py
 │   ├── backtest.py                <- walk-forward by season: logistic (ML) + ridge margin/total
 │   └── predict.py                 <- live slate + spread/total pricing at every offered line
 ├── markets/
 │   ├── devig.py                   <- multiplicative, additive, power, Shin
 │   ├── edge.py                    <- fair price, blend, EV%, edge bps, best book, fractional Kelly, flags
+│   ├── residual.py                <- market-residual logit (anchor = devigged sharp) + line-move head
+│   ├── staking.py                 <- 1/4-Kelly -> units (0.25u steps, cap 2u) + $ stake; WARN scales down
 │   └── clv.py                     <- odds snapshots, closing fair line, CLV per logged bet
 ├── audit/gates.py                 <- PASS / WARN / BLOCK per candidate edge
 ├── scripts/
-│   ├── run_backtest.py            <- all out-of-sample backtests
-│   └── find_edges.py              <- live +EV scan
-├── tests/                         <- pytest: devig, Kelly, Markov, leakage guards
+│   ├── live_slate.py              <- STEP 0: today's board + feed health (0 credits)
+│   ├── run_backtest.py            <- all out-of-sample backtests (season/year folds)
+│   ├── validate_2y.py             <- 2024-26 monthly walk-forward: window/decay ablation + market-residual
+│   └── find_edges.py              <- live +EV scan (units + $ stake per edge)
+├── tests/                         <- pytest: devig, Kelly, Markov, leakage, staking, ET/AEDT board, residual, injury ids
 ├── data/{raw,processed,cache,external,odds_snapshots}/   (gitignored)
 └── reports/{nba,tennis_atp,tennis_wta,edges}/            (generated)
 ```
@@ -76,11 +99,13 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
 | ATP 2026, WTA 2021-2026 | ESPN `site.api.espn.com/.../tennis/{atp,wta}/scoreboard?dates=` | Results, set scores, rounds, and real start times. **No serve stats, ranks or surface** (surface is inferred and flagged). WTA includes 125-level events. |
 | NBA 2020-21..2025-26 | `shufinskiy/nba_data` cdn.nba.com play-by-play | Possessions = FGA + 0.44·FTA − OREB + TOV |
 | NBA 2026 playoffs, 2026-27 live | ESPN scoreboard + summary + injuries | Box score, player ± (crude on/off), referees, venue |
-| Odds | The Odds API v4 (`api.the-odds-api.com`) | Cost = markets × regions per call (default 9). `/sports` is free. |
+| Odds (live) | The Odds API v4 (`api.the-odds-api.com`) | Cost = markets × regions per call (default au,eu × h2h = 2). `/sports`, `/events` free. |
+| Odds (history, tennis) | tennis-data.co.uk xlsx, user-supplied in `data/raw/odds_hist/` (ATP `YYYY.xlsx`, WTA `YYYY_1.xlsx`) | 2024-26. **No opening line, no timestamps.** Pinnacle (PS) only through Jan 2026; Betfair (BFE) after. `www.tennis-data.co.uk` is on the allowlist, but automated download needs the user's permission; Dec 2026 files were supplied by hand. Import: `python -m data_connectors.tennis_data_odds --tour atp` |
+| Odds (history, NBA) | **none** | No free source reachable. `markets/residual.py` trains on NBA once `data/odds_snapshots/nba.csv` accumulates open+close pulls, or a CSV is supplied. |
 | On/off splits | `nba_api` (stats.nba.com) | **Times out from this cloud environment**; the ESPN ± fallback is used. |
 
 Network: the environment allowlist includes `site.api.espn.com`, `site.web.api.espn.com`,
-`sports.core.api.espn.com`, `api.the-odds-api.com`, `stats.nba.com`, `cdn.nba.com` (plus GitHub raw).
+`sports.core.api.espn.com`, `api.the-odds-api.com`, `stats.nba.com`, `cdn.nba.com`, `www.tennis-data.co.uk` (plus GitHub raw).
 
 ## Commands
 
@@ -95,6 +120,13 @@ python -m data_connectors.stats_loader nba --start 2026-04-10
 
 # out-of-sample backtests -> reports/<sport>/latest.md
 python -m scripts.run_backtest --rebuild
+
+# 0) live board check (ET + AEDT dates, injuries, Odds API events) - 0 credits
+python -m scripts.live_slate                 # --json for agents
+
+# 2024-26 validation (24-mo window, recency ablation, tennis market-residual + audit table)
+python -m data_connectors.tennis_data_odds --tour atp && python -m data_connectors.tennis_data_odds --tour wta
+python -m scripts.validate_2y                # -> reports/validation_2y.md, reports/tennis_<tour>/market_latest.md
 
 # live +EV scans -> reports/edges/latest_<sport>.md   (--mode mock = zero quota, synthetic)
 python -m scripts.find_edges --sport nba
@@ -117,11 +149,38 @@ NBA margin RMSE ≈ 14.2–14.6 pts and total RMSE ≈ 18.2–19.3 pts by season
 the sharp line heavily (`markets/edge.py: MODEL_WEIGHT`).
 Re-run `scripts.run_backtest` after any change and update this table.
 
+### 2024-2026 validation (`scripts/validate_2y.py`, monthly refits, Dec 2026)
+
+Stats models, log loss (lower = better), n = NBA 3,794 / ATP 5,973 / WTA 9,201:
+
+| Variant | NBA | ATP | WTA |
+|---|---|---|---|
+| all-history, unweighted (legacy features) | 0.6099 | 0.6243 | 0.6309 |
+| 24-mo window, unweighted (**production**) | 0.6112* | 0.6250* | 0.6312* |
+| 24-mo + decay 28d NBA / 45d tennis | 0.6175* | 0.6298* | 0.6327* |
+| 24-mo + decay 180d | 0.6140* | 0.6266* | 0.6312* |
+
+\* with the new recency features (NBA 28d time-based rating EWM + `form_diff`; tennis 45d/15-match `form_diff` +
+`layoff_diff`), which are neutral within noise. **Short-half-life training decay hurts in every sport**, so
+`shared/recency.TRAIN_HALF_LIFE` is off by default (switch it on to test again).
+
+Tennis market-residual vs the devigged sharp close (Pinnacle, else Betfair), 2024-07 to 2026-11:
+
+| Tour | n | market | residual | stats | prod. blend | paper ROI residual / blend / stats (Bet365, 1/4-Kelly units) |
+|---|---|---|---|---|---|---|
+| ATP | 5,427 | **0.5984** | 0.6003 | 0.6239 | 0.6018 | -8.7% / -15.4% / -16.4% (stats CI90 excludes 0) |
+| WTA | 5,528 | **0.5880** | 0.5889 | 0.6236 | 0.5943 | -10.0% / -7.4% / -5.0% |
+
+Reading: the sharp close is not beaten. Model-vs-sharp disagreements at Bet365 prices have lost money, so treat
+live tennis flags as low-confidence until live CLV (`markets/clv.py`, >= 200 bets) says otherwise. CLV in the
+backtest is mechanical (Bet365 and the close are both near-close prices); net units is the test.
+
 ## Agent workflow
 
+0. **data-scout**: `scripts.live_slate` (board + feeds, 0 credits). Abort the scan on a feed error.
 1. **data-scout**: refresh data, then validate schema, timestamps, dedupes and coverage. Writes a data-health note.
 2. **modeler**: rebuild features and refit, then run the backtest and report deltas against the table above.
-3. **market-analyst**: pull odds, devig, blend, rank edges, size with fractional Kelly.
+3. **market-analyst**: pull odds (au,eu × h2h unless told otherwise), devig, blend, rank edges, size in units.
 4. **auditor**: run the gates and leakage checks, and track CLV on `reports/edges/bets_log.csv`. Has veto power.
 
 Hand-offs are files in `data/processed/` and `reports/`, never prose-only claims.
@@ -134,5 +193,11 @@ Hand-offs are files in `data/processed/` and `reports/`, never prose-only claims
   `data/external/tennis_player_tags.csv`), 2026 ATP/WTA rankings (ESPN rankings endpoint not wired yet).
 - **No historical odds:** CLV and market Brier start accumulating from the first live pull.
   The Odds API historical endpoint needs a paid plan.
-- **Injury adjustment is a heuristic that has never been backtested** (no historical injury snapshots).
+- **Injury/trade/returning-player engine (`nba/roster.py`) and tennis fitness (`tennis/fitness.py`) are live
+  heuristics that have never been backtested** (no historical injury or roster snapshots). Until Dec 2026 the
+  ESPN injury parser keyed on the injury-record id instead of the athlete id, so no injured player ever matched
+  (fixed: `espn_client._athlete_id`).
+- **NBA has no historical odds**, so the NBA market-residual model cannot be trained or validated yet.
+- **No opening lines anywhere** (tennis-data has closing prices only), so the line-move head
+  (`residual.fit_move`) waits for live T-24h/T-3h/T-30m snapshots.
 - **Retirement rules** in `config/settlement_rules.json` are unverified defaults.

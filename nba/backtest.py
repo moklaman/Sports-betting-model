@@ -28,8 +28,8 @@ def fit_ridge(X, y, alpha=10.0):
     return m, resid_sd
 
 
-def fit_all(train: pd.DataFrame, features: list[str]):
-    clf = bt.fit_logistic(train[features], train.y.astype(int), C=1.0)
+def fit_all(train: pd.DataFrame, features: list[str], sample_weight=None):
+    clf = bt.fit_logistic(train[features], train.y.astype(int), C=1.0, sample_weight=sample_weight)
     mar, mar_sd = fit_ridge(train[MARGIN_FEATURES], train.margin)
     tot, tot_sd = fit_ridge(train[TOTAL_FEATURES], train.total)
     return {"clf": clf, "margin": mar, "margin_sd": mar_sd, "total": tot, "total_sd": tot_sd}

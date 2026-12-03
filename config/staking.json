@@ -1,0 +1,24 @@
+{
+  "_README": "Unit sizing for published edges. .env overrides: BANKROLL, UNIT_SIZE_PCT, MAX_UNITS. Quarter-Kelly fraction -> units (1u = UNIT_SIZE_PCT % of bankroll), rounded DOWN to unit_step, capped at max_units. WARN verdicts multiply the units by the smallest matching warn_scale (first keyword hit per reason); unmatched WARN reasons use default_warn_scale. Stakes below min_units are dropped to 0 (no bet).",
+  "bankroll": 1000.0,
+  "unit_size_pct": 1.0,
+  "max_units": 2.0,
+  "unit_step": 0.25,
+  "min_units": 0.25,
+  "default_warn_scale": 0.5,
+  "warn_scale": {
+    "questionable": 0.5,
+    "day-to-day": 0.5,
+    "gtd": 0.5,
+    "doubtful": 0.25,
+    "trade": 0.5,
+    "returning": 0.75,
+    "layoff": 0.5,
+    "retired": 0.5,
+    "surface": 0.75,
+    "retirement rule": 0.75,
+    "not found in espn draw": 0.5,
+    "quote": 0.5,
+    "ev ": 0.25
+  }
+}

@@ -35,6 +35,19 @@ must earn its place with out-of-sample Brier/log-loss gains on `python -m script
 - **Not yet modeled:** lineup on/off from nba_api (blocked here), referee tendencies (crews captured),
   shot-profile mismatch, minutes restrictions. These are explicit TODOs.
 
+## Training window and recency (`shared/recency.py`)
+- Fit on a **rolling 24 months** (`WINDOW_DAYS = 730`) in live prediction and in `scripts/validate_2y.py`.
+- Feature recency: NBA ratings use a 28-day time-based EWM plus `form_diff` (Elo-residual margin, 28d / last 20).
+  Tennis `form_diff` is 45d over the last 15 matches, plus `layoff_diff`.
+- Training-sample decay (`TRAIN_HALF_LIFE`) is **off**: 28d/45d half-lives raised log loss in NBA, ATP and WTA
+  (reports/validation_2y.md). Re-test before enabling it.
+
+## Market-residual model (`markets/residual.py`)
+- `logit p = b_mkt*logit(p_sharp) + b0 + sum b_j z_j`, with b_j L2-shrunk to 0, so with no signal it equals the market.
+- Tennis: trained on tennis-data closes (Pinnacle, else Betfair) and used live by `tennis/predict.apply_residual`.
+- NBA: no historical odds, so not trainable yet. The line-move head (`fit_move`) needs opening lines (live snapshots).
+- Validation: `python -m tennis.market_backtest --tour atp|wta`. Through Nov 2026 it does **not** beat the close.
+
 ## Calibration and explanation
 - Report per-SD logistic coefficients per fold (written to the report JSON) and reliability tables.
   If ECE > 0.03, add isotonic or Platt calibration fit on a held-out *earlier* fold only.
@@ -47,3 +60,7 @@ must earn its place with out-of-sample Brier/log-loss gains on `python -m script
 - After any change, re-run backtests and update the baseline table in `CLAUDE.md` with old → new numbers.
 - A model that does not beat the market is still useful as a tie-breaker. Do not inflate
   `MODEL_WEIGHT` without CLV evidence from the auditor.
+
+## Output contract (compact)
+Return one table: model | window | n | Brier | log loss | ECE | delta vs CLAUDE.md baseline. Add one line per
+material change. Point to the report file; never paste it.

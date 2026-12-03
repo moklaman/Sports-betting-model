@@ -1,0 +1,99 @@
+date,tournament,round,match,pick,taken_odds_b365,model_prob,close_odds,close_src,fair_close_prob,result,clv_pct,ev_pct,units,net_units,outcome_type
+2024-07-01,Wimbledon,R128,Alejandro Tabilo v Daniel Evans,Alejandro Tabilo,1.44,0.7161,1.39,pinnacle,0.7063,W,0.0171,0.0312,1.75,0.77,completed
+2024-07-03,Wimbledon,R64,Matteo Berrettini v Jannik Sinner,Jannik Sinner,1.2,0.8989,1.18,pinnacle,0.8349,W,0.0019,0.0786,2.0,0.4,completed
+2024-07-03,Wimbledon,R64,Hubert Hurkacz v Arthur Fils,Hubert Hurkacz,1.29,0.7987,1.26,pinnacle,0.7824,L,0.0093,0.0303,2.0,-2.0,retired
+2024-07-07,Wimbledon,R16,Arthur Fils v Alex de Minaur,Alex de Minaur,1.2,0.883,1.18,pinnacle,0.8349,W,0.0019,0.0596,2.0,0.4,completed
+2024-07-22,Kitzbuhel,R32,Lukas Klein v Sumit Nagal,Sumit Nagal,2.63,0.3891,2.3,pinnacle,0.4198,W,0.104,0.0233,0.25,0.407,completed
+2024-07-23,Umag,R16,Camilo Ugo Carabelli v Andrey Rublev,Andrey Rublev,1.25,0.8301,1.21,pinnacle,0.814,W,0.0175,0.0376,2.0,0.5,completed
+2024-07-23,Umag,R16,Luciano Darderi v Jakub Mensik,Jakub Mensik,3.0,0.3561,2.71,pinnacle,0.3577,W,0.0731,0.0682,0.75,1.5,completed
+2024-07-30,Washington,R32,Luca Van Assche v Andrey Rublev,Andrey Rublev,1.25,0.8595,1.19,pinnacle,0.8269,W,0.0336,0.0743,2.0,0.5,completed
+2024-08-06,Canada Masters,R64,Borna Coric v Pedro Martinez,Pedro Martinez,3.4,0.3159,3.13,pinnacle,0.3051,L,0.0375,0.0741,0.75,-0.75,completed
+2024-08-13,Cincinnati Masters,R32,Holger Rune v Nuno Borges,Nuno Borges,3.2,0.3346,3.05,pinnacle,0.3167,L,0.0135,0.0707,0.75,-0.75,completed
+2024-08-18,Winston-Salem,R64,Sumit Nagal v Borna Coric,Sumit Nagal,3.4,0.3058,3.21,pinnacle,0.2961,L,0.0066,0.0398,0.25,-0.25,completed
+2024-08-18,Winston-Salem,R64,Adam Walton v Christopher Eubanks,Adam Walton,2.3,0.4476,2.17,pinnacle,0.4463,L,0.0265,0.0295,0.5,-0.5,completed
+2024-08-18,Winston-Salem,R64,Corentin Moutet v Nicolas Mejia,Nicolas Mejia,4.5,0.2508,3.81,pinnacle,0.2466,L,0.1098,0.1288,0.75,-0.75,completed
+2024-08-19,Winston-Salem,R32,Lorenzo Sonego v Dominic Stricker,Dominic Stricker,2.3,0.4853,2.19,pinnacle,0.4426,L,0.018,0.1161,2.0,-2.0,completed
+2024-08-26,US Open,R128,Jan Choinski v Roberto Carballes Baena,Roberto Carballes Baena,1.5,0.7207,1.47,pinnacle,0.6671,W,0.0007,0.0811,2.0,1.0,completed
+2024-08-26,US Open,R128,Alex de Minaur v Marcos Giron,Alex de Minaur,1.29,0.8149,1.26,pinnacle,0.7816,W,0.0083,0.0513,2.0,0.58,completed
+2024-08-26,US Open,R128,Zizou Bergs v Pavel Kotov,Zizou Bergs,1.8,0.6221,1.75,pinnacle,0.5595,W,0.007,0.1198,2.0,1.6,completed
+2024-08-28,US Open,R64,Tomas Martin Etcheverry v Francisco Cerundolo,Tomas Martin Etcheverry,1.8,0.5848,1.74,pinnacle,0.5631,W,0.0137,0.0527,1.5,1.2,completed
+2024-09-20,Hangzhou,QF,Marin Cilic v Yasutaka Uchiyama,Yasutaka Uchiyama,2.63,0.4147,2.46,pinnacle,0.3946,L,0.0378,0.0906,1.25,-1.25,completed
+2024-09-26,Beijing,R32,Juncheng Shang v Yunchaokete Bu,Yunchaokete Bu,3.5,0.3361,2.87,pinnacle,0.3341,W,0.1693,0.1764,1.75,4.375,completed
+2024-09-28,Beijing,QF,Yunchaokete Bu v Andrey Rublev,Andrey Rublev,1.3,0.7925,1.27,pinnacle,0.7715,L,0.0029,0.0302,2.0,-2.0,completed
+2024-10-02,Shanghai Masters,R128,Pablo Carreno Busta v Botic van de Zandschulp,Botic van de Zandschulp,2.38,0.4472,2.24,pinnacle,0.4308,W,0.0253,0.0644,1.0,1.38,completed
+2024-10-02,Shanghai Masters,R128,Denis Shapovalov v Lorenzo Sonego,Lorenzo Sonego,2.63,0.4056,2.34,pinnacle,0.4125,L,0.0848,0.0668,1.0,-1.0,completed
+2024-10-04,Shanghai Masters,R64,Jiri Lehecka v Jaume Munar,Jaume Munar,3.4,0.3229,3.19,pinnacle,0.2996,L,0.0186,0.0977,1.0,-1.0,completed
+2024-10-14,Antwerp,R32,Jaume Munar v Jiri Lehecka,Jaume Munar,4.0,0.275,3.67,pinnacle,0.2575,L,0.0298,0.0998,0.75,-0.75,completed
+2024-10-14,Almaty,R32,Damir Dzumhur v Maximilian Marterer,Damir Dzumhur,2.0,0.5368,1.88,pinnacle,0.5172,L,0.0344,0.0735,1.75,-1.75,completed
+2024-10-14,Almaty,R32,James Duckworth v Aleksandar Vukic,James Duckworth,2.63,0.411,2.3,pinnacle,0.4198,L,0.104,0.0808,1.0,-1.0,completed
+2024-10-21,Basel,R32,David Goffin v Matteo Arnaldi,David Goffin,2.2,0.4941,1.93,pinnacle,0.5,W,0.1,0.0871,1.75,2.1,completed
+2024-10-28,Paris Masters,R64,Tomas Machac v Arthur Rinderknech,Arthur Rinderknech,3.75,0.305,3.5,pinnacle,0.2697,W,0.0115,0.1438,1.25,3.438,retired
+2024-11-03,Belgrade,R32,Alexandre Muller v Marin Cilic,Alexandre Muller,2.75,0.3778,2.63,pinnacle,0.3654,L,0.005,0.0389,0.5,-0.5,completed
+2024-11-05,Belgrade,QF,Jiri Lehecka v Lukas Klein,Lukas Klein,3.2,0.3294,3.08,pinnacle,0.3127,L,0.0006,0.054,0.5,-0.5,completed
+2024-12-29,Hong Kong,R32,Fabian Marozsan v Roman Safiullin,Fabian Marozsan,2.63,0.3939,2.44,pinnacle,0.3944,W,0.0372,0.036,0.5,0.815,completed
+2024-12-29,Brisbane,R32,Jordan Thompson v Matteo Berrettini,Jordan Thompson,2.63,0.3924,2.47,pinnacle,0.3899,W,0.0255,0.0321,0.25,0.407,completed
+2024-12-30,Hong Kong,R16,Lorenzo Sonego v Cameron Norrie,Lorenzo Sonego,2.38,0.4524,2.26,pinnacle,0.4305,L,0.0247,0.0767,1.25,-1.25,completed
+2024-12-30,Hong Kong,R16,Gabriel Diallo v Lorenzo Musetti,Gabriel Diallo,2.3,0.4672,2.16,pinnacle,0.4506,L,0.0363,0.0746,1.25,-1.25,completed
+2025-01-06,Auckland,R32,Adrian Mannarino v Mariano Navone,Mariano Navone,2.63,0.3976,2.5,pinnacle,0.3855,W,0.014,0.0457,0.5,0.815,completed
+2025-01-06,Adelaide,R32,Tristan Schoolkate v Tomas Martin Etcheverry,Tristan Schoolkate,3.5,0.2957,3.26,pinnacle,0.2911,L,0.0187,0.0351,0.25,-0.25,completed
+2025-01-13,Australian Open,R128,David Goffin v Benjamin Bonzi,David Goffin,2.63,0.4124,2.4,pinnacle,0.4053,L,0.0659,0.0847,1.25,-1.25,completed
+2025-01-15,Australian Open,R64,Frances Tiafoe v Fabian Marozsan,Fabian Marozsan,2.75,0.3784,2.56,pinnacle,0.3789,W,0.0419,0.0407,0.5,0.875,completed
+2025-01-17,Australian Open,R32,Jack Draper v Aleksandar Vukic,Jack Draper,1.22,0.8396,1.2,pinnacle,0.8221,W,0.003,0.0243,2.0,0.44,completed
+2025-01-27,Montpellier,R32,Yunchaokete Bu v Daniel Altmaier,Daniel Altmaier,2.38,0.4626,2.22,pinnacle,0.4362,L,0.0382,0.1011,1.75,-1.75,completed
+2025-02-03,Dallas,R32,Yunchaokete Bu v Jaume Munar,Jaume Munar,2.5,0.4221,2.37,pinnacle,0.4079,W,0.0199,0.0553,0.75,1.125,completed
+2025-02-10,Marseille,R32,Richard Gasquet v Alexander Bublik,Richard Gasquet,2.3,0.4759,2.18,pinnacle,0.4436,L,0.0204,0.0946,1.75,-1.75,completed
+2025-02-10,Delray Beach,R32,Learner Tien v Adam Walton,Adam Walton,3.0,0.3562,2.85,pinnacle,0.3353,L,0.0059,0.0687,0.75,-0.75,completed
+2025-02-11,Delray Beach,R16,Mackenzie McDonald v Alejandro Davidovich Fokina,Mackenzie McDonald,2.63,0.3954,2.5,pinnacle,0.3875,L,0.0191,0.0399,0.5,-0.5,completed
+2025-02-17,Doha,R32,Alexander Bublik v Andrey Rublev,Andrey Rublev,1.29,0.8003,1.26,pinnacle,0.7803,W,0.0066,0.0324,2.0,0.58,completed
+2025-02-17,Rio de Janeiro,R32,Thiago Monteiro v Facundo Diaz Acosta,Facundo Diaz Acosta,2.0,0.5529,1.84,pinnacle,0.529,L,0.058,0.1057,2.0,-2.0,completed
+2025-03-19,Miami Masters,R64,Federico Cina v Grigor Dimitrov,Federico Cina,8.0,0.1411,6.83,pinnacle,0.1307,L,0.0458,0.1289,0.25,-0.25,completed
+2025-04-01,Marrakech,R16,Hugo Gaston v Luciano Darderi,Hugo Gaston,2.63,0.4038,2.51,pinnacle,0.3847,L,0.0119,0.062,0.75,-0.75,completed
+2025-04-02,Houston,QF,Christopher Eubanks v Brandon Nakashima,Christopher Eubanks,5.0,0.2379,3.69,pinnacle,0.2355,L,0.1775,0.1896,1.0,-1.0,completed
+2025-04-09,Monte Carlo Masters,R16,Daniel Altmaier v Carlos Alcaraz,Daniel Altmaier,13.0,0.1807,5.37,pinnacle,0.1506,L,0.9582,1.3492,2.0,-2.0,completed
+2025-04-09,Monte Carlo Masters,R16,Stefanos Tsitsipas v Nuno Borges,Nuno Borges,4.33,0.2969,3.84,pinnacle,0.2396,L,0.0374,0.2857,2.0,-2.0,completed
+2025-04-14,Munich,R32,Zizou Bergs v Alexander Bublik,Zizou Bergs,1.62,0.688,1.52,pinnacle,0.6438,W,0.0429,0.1146,2.0,1.24,completed
+2025-04-23,Madrid Masters,R64,Jack Draper v Tallon Griekspoor,Jack Draper,1.62,0.6585,1.58,pinnacle,0.6204,W,0.005,0.0668,2.0,1.24,completed
+2025-06-30,Wimbledon,R128,Beibit Zhukayev v Flavio Cobolli,Flavio Cobolli,1.33,0.7834,1.3,pinnacle,0.7534,W,0.002,0.0419,2.0,0.66,completed
+2025-07-14,Bastad,R32,Elias Ymer v Tristan Boyer,Tristan Boyer,2.5,0.4138,2.23,pinnacle,0.4335,L,0.0838,0.0345,0.5,-0.5,completed
+2025-07-22,Washington,R32,Lorenzo Sonego v Matteo Arnaldi,Matteo Arnaldi,2.05,0.5091,1.99,pinnacle,0.4895,W,0.0034,0.0436,1.0,1.05,completed
+2025-08-18,Winston-Salem,R64,Aleksandar Vukic v Stefan Dostanic,Stefan Dostanic,3.75,0.3294,3.12,pinnacle,0.3031,W,0.1367,0.2351,2.0,5.5,completed
+2025-09-17,Hangzhou,R32,Learner Tien v Mariano Navone,Mariano Navone,2.75,0.3976,2.47,pinnacle,0.3899,L,0.0723,0.0934,1.25,-1.25,completed
+2025-09-19,Hangzhou,QF,Corentin Moutet v Tomas Martin Etcheverry,Corentin Moutet,2.3,0.4911,2.1,pinnacle,0.4619,W,0.0623,0.1296,2.0,2.6,retired
+2025-10-13,Brussels,R32,Sebastian Baez v Valentin Royer,Sebastian Baez,3.5,0.3014,3.03,pinnacle,0.3129,L,0.0952,0.0549,0.5,-0.5,completed
+2025-10-13,Almaty,R32,Rinky Hijikata v Timofey Skatov,Timofey Skatov,2.75,0.3716,2.54,betfair,0.3746,L,0.0301,0.0218,0.25,-0.25,completed
+2025-10-14,Brussels,R16,Alejandro Davidovich Fokina v Marcos Giron,Marcos Giron,2.5,0.4552,2.26,pinnacle,0.4288,L,0.0721,0.138,2.0,-2.0,completed
+2025-10-14,Almaty,R16,Aleksandar Vukic v Alex Michelsen,Aleksandar Vukic,2.75,0.4012,2.45,pinnacle,0.3935,L,0.0822,0.1034,1.25,-1.25,completed
+2025-10-28,Paris Masters,R32,Zizou Bergs v Jannik Sinner,Zizou Bergs,15.0,0.1105,8.98,pinnacle,0.0884,L,0.3258,0.6571,1.0,-1.0,completed
+2025-11-11,ATP Finals,RR,Jannik Sinner v Ben Shelton,Ben Shelton,10.0,0.1106,8.53,pinnacle,0.1041,L,0.0407,0.106,0.25,-0.25,completed
+2025-11-14,ATP Finals,SF,Jannik Sinner v Alex de Minaur,Alex de Minaur,10.0,0.1095,8.53,pinnacle,0.1041,L,0.0407,0.0955,0.25,-0.25,completed
+2026-01-05,Hong Kong,R32,Yibing Wu v Fabian Marozsan,Fabian Marozsan,1.8,0.5943,1.72,pinnacle,0.5665,L,0.0197,0.0697,2.0,-2.0,completed
+2026-01-06,Brisbane,R32,Alejandro Davidovich Fokina v Brandon Nakashima,Brandon Nakashima,2.5,0.4235,2.4,pinnacle,0.4016,W,0.004,0.0588,0.75,1.125,completed
+2026-01-15,Auckland,R16,Marcos Giron v Alex Michelsen,Alex Michelsen,1.91,0.5461,1.87,betfair,0.5315,L,0.0152,0.043,1.0,-1.0,completed
+2026-01-15,Adelaide,R16,Alexander Shevchenko v Marton Fucsovics,Alexander Shevchenko,2.75,0.3897,2.62,betfair,0.3765,W,0.0354,0.0716,1.0,1.75,completed
+2026-02-24,Abierto Mexicano Telcel presentado por HSBC,R32,Cameron Norrie v Rafael Jodar,Cameron Norrie,1.67,0.642,1.64,betfair,0.6048,L,0.0099,0.0721,2.0,-2.0,completed
+2026-03-23,Miami Open presented by Itau,R32,Stefanos Tsitsipas v Arthur Fils,Stefanos Tsitsipas,2.5,0.4179,2.32,betfair,0.4249,L,0.0623,0.0446,0.5,-0.5,completed
+2026-03-31,Grand Prix Hassan II,R32,Dusan Lajovic v Rafael Jodar,Dusan Lajovic,2.38,0.453,2.34,betfair,0.4264,L,0.0148,0.0781,1.25,-1.25,completed
+2026-03-31,Grand Prix Hassan II,R32,Henrique Rocha v Marco Trungelliti,Henrique Rocha,1.73,0.6605,1.62,betfair,0.6147,L,0.0635,0.1427,2.0,-2.0,completed
+2026-04-02,Fayez Sarofim & Co. U.S. Men's Clay Court Championship,R16,Roman Andres Burruchaga v Brandon Nakashima,Roman Andres Burruchaga,2.63,0.3924,2.38,betfair,0.4178,W,0.0987,0.032,0.25,0.407,completed
+2026-04-05,Rolex Monte-Carlo Masters,R64,Tallon Griekspoor v Gael Monfils,Tallon Griekspoor,1.57,0.6925,1.51,betfair,0.6598,L,0.0358,0.0873,2.0,-2.0,completed
+2026-04-14,BMW Open by Bitpanda,R32,Tallon Griekspoor v Denis Shapovalov,Tallon Griekspoor,2.0,0.5152,1.9,betfair,0.5228,L,0.0455,0.0304,0.75,-0.75,completed
+2026-04-15,BMW Open by Bitpanda,R16,Flavio Cobolli v Zizou Bergs,Zizou Bergs,2.38,0.4574,2.24,betfair,0.4455,L,0.0602,0.0886,1.5,-1.5,completed
+2026-04-15,Barcelona Open Banc Sabadell,R16,Alex de Minaur v Hamad Medjedovic,Hamad Medjedovic,3.5,0.302,3.4,betfair,0.2901,W,0.0154,0.0571,0.5,1.25,completed
+2026-05-06,Internazionali BNL d'Italia,R128,Nuno Borges v Jesper de Jong,Jesper de Jong,2.3,0.466,2.08,betfair,0.4772,L,0.0977,0.0717,1.25,-1.25,completed
+2026-05-07,Internazionali BNL d'Italia,R128,Roman Andres Burruchaga v Mattia Bellucci,Mattia Bellucci,3.5,0.3508,3.2,betfair,0.3068,W,0.0739,0.2278,2.0,5.0,completed
+2026-05-12,Internazionali BNL d'Italia,R16,Karen Khachanov v Dino Prizmic,Karen Khachanov,2.63,0.4047,2.52,betfair,0.3955,W,0.0401,0.0644,0.75,1.222,completed
+2026-05-20,Gonet Geneva Open,R16,Taylor Fritz v Alexei Popyrin,Alexei Popyrin,2.1,0.5312,2.02,betfair,0.4937,W,0.0368,0.1156,2.0,2.2,completed
+2026-05-22,Gonet Geneva Open,SF,Alexander Bublik v Learner Tien,Learner Tien,2.3,0.4499,2.26,betfair,0.4372,W,0.0056,0.0347,0.5,0.65,completed
+2026-05-28,Roland Garros,R64,Vit Kopriva v Martin Landaluce,Vit Kopriva,1.73,0.601,1.7,betfair,0.5839,L,0.0102,0.0397,1.25,-1.25,completed
+2026-06-08,Libéma Open,R32,Terence Atmane v Nuno Borges,Terence Atmane,2.2,0.5081,2.14,betfair,0.4663,L,0.0258,0.1178,2.0,-2.0,completed
+2026-06-09,Libéma Open,R32,Jenson Brooksby v Zhang Zhizhen,Jenson Brooksby,1.73,0.6199,1.64,betfair,0.6064,L,0.049,0.0725,2.0,-2.0,completed
+2026-06-10,Libéma Open,R32,Hubert Hurkacz v Marton Fucsovics,Marton Fucsovics,3.2,0.3233,3.0,betfair,0.329,W,0.0528,0.0346,0.25,0.55,completed
+2026-06-21,Terra Wortmann Open,F,Taylor Fritz v Frances Tiafoe,Frances Tiafoe,3.0,0.3423,2.92,betfair,0.3402,W,0.0207,0.0268,0.25,0.5,completed
+2026-06-24,Lexus Eastbourne Open,R16,Felix Gill v Jan Choinski,Felix Gill,2.63,0.4625,2.32,betfair,0.4282,L,0.1262,0.2164,2.0,-2.0,completed
+2026-07-15,Plava Laguna Croatia Open Umag,R16,Alejandro Davidovich Fokina v Marco Trungelliti,Marco Trungelliti,3.5,0.3546,3.3,betfair,0.302,L,0.057,0.241,2.0,-2.0,completed
+2026-07-17,EFG Swiss Open Gstaad,R16,Alexander Bublik v Quentin Halys,Quentin Halys,3.2,0.3363,3.1,betfair,0.3167,W,0.0134,0.0762,0.75,1.65,completed
+2026-07-28,Mifel Tennis Open by Telcel Oppo,R32,Gabriel Diallo v Tristan Boyer,Tristan Boyer,2.75,0.3965,2.62,betfair,0.3785,W,0.0408,0.0903,1.25,2.188,completed
+2026-08-24,Winston-Salem Open,R64,Pierre-Hugues Herbert v Lorenzo Sonego,Pierre-Hugues Herbert,3.75,0.4558,2.0,betfair,0.4975,L,0.8655,0.7092,2.0,-2.0,completed
+2026-09-02,US Open,R128,Jesper de Jong v Francesco Passaro,Jesper de Jong,1.73,0.6153,1.71,betfair,0.5804,W,0.0042,0.0645,2.0,1.46,completed
+2026-10-10,Rolex Shanghai Masters,R64,Camilo Ugo Carabelli v Felix Auger-Aliassime,Camilo Ugo Carabelli,10.0,0.1246,7.6,betfair,0.1275,L,0.2747,0.246,0.5,-0.5,completed
+2026-10-19,Almaty Open,R32,Marin Cilic v Nikoloz Basilashvili,Marin Cilic,2.3,0.468,2.22,betfair,0.4475,L,0.0292,0.0765,1.25,-1.25,completed

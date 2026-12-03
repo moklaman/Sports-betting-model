@@ -14,6 +14,7 @@ The API is unofficial: fields can disappear without notice, so every parser is d
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -138,6 +139,18 @@ def parse_nba_box(summary: dict) -> dict:
     return out
 
 
+def _athlete_id(ath: dict) -> str | None:
+    """ESPN injury rows carry the INJURY record id at `id`; the athlete id only appears in the profile link
+    (.../player/_/id/<athlete_id>/...) or headshot URL. Joining on the injury id silently matched nobody."""
+    if ath.get("id"):
+        return str(ath["id"])
+    for url in [l.get("href", "") for l in ath.get("links", [])] + [str((ath.get("headshot") or {}).get("href", ""))]:
+        m = re.search(r"/id/(\d+)", url) or re.search(r"/players/full/(\d+)\.", url)
+        if m:
+            return m.group(1)
+    return None
+
+
 def parse_nba_injuries(inj: dict, snapshot_utc: str) -> pd.DataFrame:
     rows = []
     for team in inj.get("injuries", []):
@@ -147,7 +160,7 @@ def parse_nba_injuries(inj: dict, snapshot_utc: str) -> pd.DataFrame:
             from nba.teams import NAME_TO_TRI
             tri = tricode(team_abbr) if team_abbr else NAME_TO_TRI.get(team.get("displayName"))
             rows.append({"team_name": team.get("displayName"), "team": tri,
-                         "athlete_id": str(i.get("id") or ath.get("id")), "player": ath.get("displayName"),
+                         "athlete_id": _athlete_id(ath), "injury_id": str(i.get("id")), "player": ath.get("displayName"),
                          "status": i.get("status"), "report_utc": i.get("date"),
                          "detail": i.get("shortComment"), "snapshot_utc": snapshot_utc})
     return pd.DataFrame(rows)

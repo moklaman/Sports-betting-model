@@ -14,9 +14,13 @@ from . import metrics
 from .paths import REPORTS, ensure
 
 
-def fit_logistic(X: pd.DataFrame, y: pd.Series, C: float = 1.0, intercept: bool = True):
+def fit_logistic(X: pd.DataFrame, y: pd.Series, C: float = 1.0, intercept: bool = True, sample_weight=None):
     model = make_pipeline(StandardScaler(), LogisticRegression(C=C, fit_intercept=intercept, max_iter=2000))
-    model.fit(X.values, y.values)
+    if sample_weight is None:
+        model.fit(X.values, y.values)
+    else:
+        sw = np.asarray(sample_weight, float)
+        model.fit(X.values, y.values, logisticregression__sample_weight=sw * len(sw) / sw.sum())
     return model
 
 
@@ -40,6 +44,29 @@ def walk_forward(df: pd.DataFrame, period_col: str, test_periods: list, min_trai
             continue
         preds = fit_predict(train, test)
         out.append(test.assign(**{k: v for k, v in preds.items()}))
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+
+
+def walk_forward_rolling(df: pd.DataFrame, time_col: str, test_start, test_end, fit_predict,
+                         freq: str = "MS", window_days: int | None = 730) -> pd.DataFrame:
+    """Calendar walk-forward: for each period [c, next) (monthly by default) between test_start and test_end,
+    train on rows with  c - window_days <= t < c  and predict rows in [c, next).
+    fit_predict(train_df, test_df, cutoff) -> dict of arrays/scalars for test_df rows."""
+    from .recency import in_window
+    t = pd.to_datetime(df[time_col], utc=True)
+    s, e = pd.Timestamp(test_start, tz="UTC"), pd.Timestamp(test_end, tz="UTC")
+    cuts = list(pd.date_range(s, e, freq=freq, tz="UTC"))
+    if not cuts or cuts[0] > s:
+        cuts = [s] + cuts
+    cuts.append(e)
+    out = []
+    for c, nxt in zip(cuts[:-1], cuts[1:]):
+        test = df[((t >= c) & (t < nxt)).to_numpy()]
+        train = df[in_window(df[time_col], c, window_days)]
+        if test.empty or train.empty:
+            continue
+        preds = fit_predict(train, test, c)
+        out.append(test.assign(**{k: v for k, v in preds.items()}, fold=c.strftime("%Y-%m")))
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
 
 

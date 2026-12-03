@@ -1,0 +1,138 @@
+date,tournament,round,match,pick,taken_odds_b365,model_prob,close_odds,close_src,fair_close_prob,result,clv_pct,ev_pct,units,net_units,outcome_type
+2024-07-01,Wimbledon,R128,Erika Andreeva v Emina Bektas,Erika Andreeva,2.38,0.4305,2.15,pinnacle,0.4485,W,0.0674,0.0246,0.25,0.345,completed
+2024-07-01,Wimbledon,R128,Heather Watson v Greet Minnen,Heather Watson,2.38,0.4454,2.26,pinnacle,0.4271,L,0.0165,0.0602,1.0,-1.0,completed
+2024-07-01,Wimbledon,R128,Clara Burel v Eva Lys,Clara Burel,2.2,0.5046,2.07,pinnacle,0.4683,W,0.0303,0.1102,2.0,2.4,completed
+2024-07-01,Wimbledon,R128,Tamara Korpatsch v Yuriko Lily Miyazaki,Tamara Korpatsch,2.3,0.4712,2.2,pinnacle,0.4399,L,0.0118,0.0837,1.5,-1.5,completed
+2024-07-03,Wimbledon,R128,Magda Linette v Elina Svitolina,Magda Linette,3.0,0.3504,2.88,pinnacle,0.3335,L,0.0004,0.0511,0.5,-0.5,completed
+2024-07-11,Wimbledon,SF,Donna Vekic v Jasmine Paolini,Donna Vekic,2.5,0.4279,2.35,pinnacle,0.4134,L,0.0334,0.0698,1.0,-1.0,completed
+2024-07-22,Livesport Prague Open,R32,Dominika Salkova v Zeynep Sonmez,Zeynep Sonmez,1.91,0.5886,1.84,pinnacle,0.5266,L,0.0059,0.1243,2.0,-2.0,completed
+2024-08-07,Omnium Banque Nationale présenté par Rogers,R64,Katie Volynets v Elise Mertens,Elise Mertens,1.73,0.6063,1.68,pinnacle,0.5802,W,0.0038,0.0489,1.5,1.095,completed
+2024-08-14,Cincinnati Open,R64,Liudmila Samsonova v Wang Xinyu,Wang Xinyu,2.75,0.408,2.58,pinnacle,0.3733,L,0.0265,0.1219,1.5,-1.5,completed
+2024-08-26,US Open,R128,Ann Li v Ajla Tomljanovic,Ann Li,2.1,0.4902,2.0,pinnacle,0.4854,L,0.0194,0.0295,0.5,-0.5,completed
+2024-08-27,US Open,R128,Clara Tauson v Anna Karolina Schmiedlova,Anna Karolina Schmiedlova,2.5,0.4289,2.39,pinnacle,0.4043,L,0.0108,0.0723,1.0,-1.0,completed
+2024-08-27,US Open,R128,Ekaterina Alexandrova v Viktoriya Tomova,Viktoriya Tomova,3.0,0.3481,2.87,pinnacle,0.3341,L,0.0022,0.0442,0.5,-0.5,completed
+2024-08-29,US Open,R64,Caroline Dolehide v Sara Errani,Sara Errani,3.75,0.2887,3.54,pinnacle,0.2709,W,0.0158,0.0826,0.75,2.062,completed
+2024-08-30,US Open,R64,Caroline Wozniacki v Renata Zarazua,Renata Zarazua,6.0,0.2263,4.98,pinnacle,0.1906,L,0.1434,0.358,1.75,-1.75,completed
+2024-08-31,US Open,R32,Caroline Wozniacki v Jessika Ponchet,Jessika Ponchet,8.0,0.1436,7.09,pinnacle,0.128,L,0.0244,0.1489,0.5,-0.5,completed
+2024-09-02,US Open,R16,Karolina Muchova v Jasmine Paolini,Jasmine Paolini,2.38,0.4379,2.26,pinnacle,0.4305,L,0.0247,0.0421,0.75,-0.75,completed
+2024-09-09,Guadalajara Open presentado por Santander,R32,Veronika Kudermetova v Sachia Vickery,Veronika Kudermetova,1.29,0.7956,1.26,pinnacle,0.7778,W,0.0033,0.0263,2.0,0.58,completed
+2024-09-10,Jasmin Open Tunisia,R32,Nadia Podoroska v Antonia Ruzic,Nadia Podoroska,1.91,0.5993,1.82,pinnacle,0.5332,L,0.0184,0.1448,2.0,-2.0,completed
+2024-09-10,Jasmin Open Tunisia,R32,Anastasia Zakharova v Elise Mertens,Elise Mertens,1.13,0.9099,1.1,pinnacle,0.8935,W,0.0096,0.0282,2.0,0.26,completed
+2024-09-10,Guadalajara Open presentado por Santander,R32,Tatjana Maria v Ashlyn Krueger,Tatjana Maria,2.75,0.3734,2.61,pinnacle,0.369,L,0.0147,0.0269,0.25,-0.25,completed
+2024-09-13,Jasmin Open Tunisia,QF,Antonia Ruzic v Lucia Bronzetti,Lucia Bronzetti,1.5,0.7458,1.44,pinnacle,0.6811,W,0.0217,0.1186,2.0,1.0,completed
+2024-09-13,Jasmin Open Tunisia,QF,Sonay Kartal v Yuliia Starodubtseva,Yuliia Starodubtseva,2.3,0.4867,2.22,pinnacle,0.4379,L,0.0071,0.1194,2.0,-2.0,completed
+2024-09-21,Korea Open,QF,Emma Raducanu v Daria Kasatkina,Daria Kasatkina,2.1,0.5137,1.97,pinnacle,0.4947,W,0.039,0.0787,1.75,1.925,retired
+2024-09-27,China Open,R64,Jessica Pegula v Diane Parry,Diane Parry,8.0,0.1388,6.79,pinnacle,0.135,L,0.0803,0.1106,0.25,-0.25,completed
+2024-09-30,China Open,R32,Naomi Osaka v Katie Volynets,Katie Volynets,4.33,0.2475,3.91,pinnacle,0.2433,L,0.0533,0.0718,0.5,-0.5,completed
+2024-09-30,China Open,R32,Mirra Andreeva v Donna Vekic,Donna Vekic,2.63,0.3922,2.46,pinnacle,0.3946,L,0.0378,0.0315,0.25,-0.25,completed
+2024-10-02,China Open,R16,Aryna Sabalenka v Madison Keys,Madison Keys,4.33,0.2466,3.94,pinnacle,0.2423,L,0.0491,0.0678,0.5,-0.5,completed
+2024-10-08,Wuhan Open,R64,Lucia Bronzetti v Ajla Tomljanovic,Ajla Tomljanovic,1.62,0.6808,1.56,pinnacle,0.6221,L,0.0078,0.1029,2.0,-2.0,completed
+2024-10-13,Wuhan Open,F,Aryna Sabalenka v Zheng Qinwen,Zheng Qinwen,3.0,0.3517,2.88,pinnacle,0.3358,L,0.0073,0.0552,0.5,-0.5,completed
+2024-10-15,Ningbo Open,R32,Priscilla Hon v Anna Kalinskaya,Anna Kalinskaya,1.17,0.8931,1.13,pinnacle,0.8668,W,0.0142,0.0449,2.0,0.34,completed
+2024-10-24,Guangzhou Open,R16,Mananchaya Sawangkaew v Yuan Yue,Yuan Yue,1.44,0.7396,1.4,pinnacle,0.6974,L,0.0043,0.065,2.0,-2.0,completed
+2024-10-30,Prudential Hong Kong Tennis Open,R16,Katie Boulter v Wang Xiyu,Wang Xiyu,2.38,0.4347,2.29,pinnacle,0.4225,L,0.0055,0.0346,0.5,-0.5,completed
+2024-12-31,ASB Classic,R16,Rebecca Marino v Bernarda Pera,Bernarda Pera,1.8,0.6087,1.71,pinnacle,0.5672,W,0.0209,0.0957,2.0,1.6,completed
+2025-01-01,Brisbane International presented by ANZ,R32,Anca Todoni v Linda Noskova,Anca Todoni,3.0,0.345,2.79,pinnacle,0.3414,L,0.0241,0.0351,0.25,-0.25,completed
+2025-01-01,Brisbane International presented by ANZ,R32,Marta Kostyuk v Yuan Yue,Yuan Yue,2.75,0.4351,2.52,pinnacle,0.3799,W,0.0448,0.1964,2.0,3.5,completed
+2025-01-04,Brisbane International presented by ANZ,SF,Polina Kudermetova v Anhelina Kalinina,Anhelina Kalinina,1.91,0.5451,1.85,pinnacle,0.5287,L,0.0099,0.0412,1.0,-1.0,completed
+2025-01-07,Hobart International,R32,Elise Mertens v Nuria Parrizas Diaz,Nuria Parrizas Diaz,3.0,0.4026,2.83,pinnacle,0.3365,L,0.0096,0.2079,2.0,-2.0,completed
+2025-01-07,Adelaide International,R32,Anna Kalinskaya v Belinda Bencic,Anna Kalinskaya,2.5,0.4555,2.3,pinnacle,0.418,L,0.045,0.1389,2.0,-2.0,retired
+2025-01-10,Adelaide International,SF,Jessica Pegula v Yulia Putintseva,Yulia Putintseva,2.63,0.4051,2.5,pinnacle,0.3875,L,0.0191,0.0655,1.0,-1.0,completed
+2025-01-12,Australian Open,R128,Suzan Lamens v Veronika Erjavec,Suzan Lamens,1.5,0.7301,1.42,pinnacle,0.6898,W,0.0347,0.0952,2.0,1.0,completed
+2025-01-28,Singapore Tennis Open,R32,Elise Mertens v Taylor Townsend,Taylor Townsend,3.2,0.3776,2.82,pinnacle,0.3372,L,0.0789,0.2082,2.0,-2.0,completed
+2025-01-29,Upper Austria Ladies Linz,R16,Anastasia Potapova v Rebecca Sramkova,Rebecca Sramkova,2.5,0.4214,2.34,pinnacle,0.4106,L,0.0266,0.0534,0.75,-0.75,completed
+2025-01-30,Upper Austria Ladies Linz,R16,Petra Martic v Elina Avanesyan,Petra Martic,3.2,0.3322,2.95,pinnacle,0.3223,W,0.0313,0.0632,0.5,1.1,completed
+2025-01-31,Upper Austria Ladies Linz,QF,Dayana Yastremska v Maria Sakkari,Maria Sakkari,1.67,0.6219,1.61,pinnacle,0.6081,L,0.0156,0.0385,1.25,-1.25,completed
+2025-02-01,Upper Austria Ladies Linz,SF,Dayana Yastremska v Clara Tauson,Dayana Yastremska,2.5,0.4169,2.35,pinnacle,0.4022,W,0.0055,0.0423,0.5,0.75,completed
+2025-02-03,Mubadala Abu Dhabi Open presented by Abu Dhabi Sports Council,R32,Veronika Kudermetova v Liudmila Samsonova,Liudmila Samsonova,1.73,0.6275,1.59,pinnacle,0.6104,L,0.056,0.0856,2.0,-2.0,completed
+2025-02-05,Mubadala Abu Dhabi Open presented by Abu Dhabi Sports Council,R16,Magda Linette v Anastasia Pavlyuchenkova,Magda Linette,3.4,0.3242,3.03,pinnacle,0.3053,W,0.038,0.1024,1.0,2.4,retired
+2025-02-06,Mubadala Abu Dhabi Open presented by Abu Dhabi Sports Council,QF,Magda Linette v Linda Noskova,Magda Linette,3.75,0.318,2.83,pinnacle,0.3195,L,0.1983,0.1927,1.75,-1.75,completed
+2025-02-11,Qatar Ladies Open,R32,Ekaterina Alexandrova v Aryna Sabalenka,Ekaterina Alexandrova,5.0,0.2492,3.84,pinnacle,0.2237,W,0.1185,0.2459,1.5,6.0,completed
+2025-02-18,Dubai Duty Free Tennis Championships,R32,Coco Gauff v McCartney Kessler,McCartney Kessler,4.5,0.2328,3.78,pinnacle,0.229,W,0.0307,0.0478,0.25,0.875,completed
+2025-02-26,Mérida Open,R16,Anhelina Kalinina v Daria Saville,Anhelina Kalinina,1.91,0.572,1.7,pinnacle,0.5709,L,0.0904,0.0925,2.0,-2.0,completed
+2025-03-08,BNP Paribas Open,R64,Wang Xinyu v Jelena Ostapenko,Wang Xinyu,3.0,0.3903,2.75,pinnacle,0.3485,W,0.0455,0.1709,2.0,4.0,completed
+2025-03-09,BNP Paribas Open,R64,Catherine McNally v Liudmila Samsonova,Catherine McNally,3.4,0.3325,3.18,pinnacle,0.3001,L,0.0203,0.1305,1.25,-1.25,completed
+2025-03-09,BNP Paribas Open,R64,Aryna Sabalenka v McCartney Kessler,McCartney Kessler,4.0,0.3261,3.39,pinnacle,0.2798,L,0.1194,0.3045,2.0,-2.0,completed
+2025-03-11,BNP Paribas Open,R16,Karolina Muchova v Iga Swiatek,Karolina Muchova,3.75,0.2818,3.09,pinnacle,0.2942,L,0.1031,0.0566,0.5,-0.5,completed
+2025-03-12,BNP Paribas Open,R16,Madison Keys v Donna Vekic,Donna Vekic,3.75,0.3843,3.01,pinnacle,0.309,L,0.1586,0.4411,2.0,-2.0,completed
+2025-03-18,Miami Open presented by Itau,R128,Anastasia Pavlyuchenkova v Magda Linette,Magda Linette,2.38,0.5011,2.27,pinnacle,0.4261,W,0.0142,0.1927,2.0,2.76,completed
+2025-03-18,Miami Open presented by Itau,R128,Aoi Ito v Lauren Davis,Lauren Davis,2.75,0.4208,2.64,pinnacle,0.3647,W,0.003,0.1572,2.0,3.5,completed
+2025-03-18,Miami Open presented by Itau,R128,Katerina Siniakova v Yuan Yue,Yuan Yue,3.5,0.3273,3.16,pinnacle,0.3011,L,0.0538,0.1454,1.25,-1.25,completed
+2025-03-20,Miami Open presented by Itau,R64,Ons Jabeur v Katerina Siniakova,Katerina Siniakova,2.2,0.4871,2.07,pinnacle,0.4683,L,0.0303,0.0715,1.25,-1.25,completed
+2025-03-20,Miami Open presented by Itau,R64,Naomi Osaka v Liudmila Samsonova,Liudmila Samsonova,2.0,0.5375,1.88,pinnacle,0.5184,L,0.0369,0.0749,1.75,-1.75,completed
+2025-03-20,Miami Open presented by Itau,R64,Beatriz Haddad Maia v Linda Fruhvirtova,Beatriz Haddad Maia,1.8,0.5784,1.68,pinnacle,0.5802,L,0.0444,0.0412,1.25,-1.25,completed
+2025-04-01,Credit One Charleston Open,R64,Bernarda Pera v Sofia Kenin,Bernarda Pera,2.5,0.4639,2.31,pinnacle,0.417,L,0.0426,0.1597,2.0,-2.0,completed
+2025-04-03,Credit One Charleston Open,R16,Jelena Ostapenko v Danielle Collins,Danielle Collins,1.62,0.6321,1.56,pinnacle,0.6252,W,0.0128,0.0239,0.75,0.465,completed
+2025-04-03,Copa Colsanitas Colsubsidio,R16,Iva Jovic v Julia Riera,Julia Riera,2.75,0.408,2.57,pinnacle,0.372,W,0.0229,0.122,1.5,2.625,completed
+2025-04-23,Mutua Madrid Open,R128,Emma Raducanu v Suzan Lamens,Suzan Lamens,2.2,0.5205,2.06,pinnacle,0.471,L,0.0362,0.1452,2.0,-2.0,completed
+2025-04-27,Mutua Madrid Open,R32,Daria Kasatkina v Ekaterina Alexandrova,Daria Kasatkina,2.5,0.4153,2.39,pinnacle,0.4062,L,0.0154,0.0383,0.5,-0.5,completed
+2025-05-09,Internazionali BNL d'Italia,R64,Amanda Anisimova v Veronika Kudermetova,Veronika Kudermetova,2.63,0.4299,2.51,pinnacle,0.3847,W,0.0119,0.1305,2.0,3.26,completed
+2025-05-10,Internazionali BNL d'Italia,R32,Elise Mertens v Jessica Pegula,Elise Mertens,2.75,0.3736,2.58,pinnacle,0.3753,W,0.0321,0.0274,0.25,0.438,completed
+2025-05-21,Internationaux de Strasbourg presented by Mammotion,R16,Ashlyn Krueger v Beatriz Haddad Maia,Beatriz Haddad Maia,2.3,0.4496,2.2,pinnacle,0.4399,W,0.0118,0.0342,0.5,0.65,completed
+2025-05-25,Roland Garros,R128,Petra Kvitova v Viktorija Golubic,Viktorija Golubic,2.2,0.5059,2.08,pinnacle,0.4657,W,0.0245,0.113,2.0,2.4,completed
+2025-05-25,Roland Garros,R128,Jil Teichmann v Lucrezia Stefanini,Jil Teichmann,1.62,0.6562,1.57,pinnacle,0.6216,W,0.007,0.063,2.0,1.24,completed
+2025-05-26,Roland Garros,R128,Veronika Kudermetova v Viktoriya Tomova,Viktoriya Tomova,4.33,0.2824,3.96,pinnacle,0.2387,L,0.0334,0.223,1.5,-1.5,completed
+2025-05-26,Roland Garros,R128,Taylor Townsend v Elisabetta Cocciaretto,Elisabetta Cocciaretto,2.0,0.5811,1.91,pinnacle,0.5093,W,0.0185,0.1622,2.0,2.0,completed
+2025-05-26,Roland Garros,R128,Tamara Korpatsch v Yuliia Starodubtseva,Yuliia Starodubtseva,2.2,0.4883,2.03,pinnacle,0.476,W,0.0473,0.0743,1.5,1.8,completed
+2025-06-16,Lexus Nottingham Open,R32,Kimberly Birrell v Clara Tauson,Kimberly Birrell,2.38,0.4472,2.28,pinnacle,0.4217,L,0.0036,0.0644,1.0,-1.0,completed
+2025-07-19,MSC Hamburg Ladies Open,SF,Lois Boisson v Dayana Yastremska,Lois Boisson,2.2,0.4709,2.11,pinnacle,0.4607,W,0.0136,0.0359,0.5,0.6,completed
+2025-07-23,Livesport Prague Open,R16,Leolia Jeanjean v Ann Li,Leolia Jeanjean,3.0,0.3712,2.56,pinnacle,0.3748,L,0.1244,0.1136,1.25,-1.25,completed
+2025-07-27,Omnium Banque Nationale présenté par Rogers,R64,Jaqueline Cristian v Marina Stakusic,Jaqueline Cristian,1.33,0.7936,1.28,pinnacle,0.7637,W,0.0157,0.0555,2.0,0.66,completed
+2025-07-27,Omnium Banque Nationale présenté par Rogers,R64,Cristina Bucsa v Veronika Kudermetova,Veronika Kudermetova,1.6,0.6376,1.54,pinnacle,0.6338,W,0.0141,0.0202,0.75,0.45,completed
+2025-08-18,Tennis in the Land powered by Rocket,R32,Moyuka Uchijima v Sorana Cirstea,Moyuka Uchijima,3.75,0.2887,3.49,pinnacle,0.2673,L,0.0025,0.0826,0.75,-0.75,completed
+2025-08-18,Tennis in the Land powered by Rocket,R32,Lois Boisson v Jil Teichmann,Lois Boisson,1.73,0.5915,1.66,pinnacle,0.5866,L,0.0148,0.0233,0.75,-0.75,completed
+2025-08-26,US Open,R128,Sorana Cirstea v Solana Sierra,Solana Sierra,3.75,0.3073,3.45,pinnacle,0.2746,L,0.0296,0.1522,1.25,-1.25,completed
+2025-08-27,US Open,R64,Alexandra Eala v Cristina Bucsa,Cristina Bucsa,2.5,0.4185,2.36,pinnacle,0.4088,W,0.0221,0.0461,0.75,1.125,completed
+2025-09-12,SP Open,QF,Solana Sierra v Francesca Jones,Francesca Jones,1.8,0.5788,1.75,pinnacle,0.5564,W,0.0014,0.0419,1.25,1.0,completed
+2025-09-14,Guadalajara Open presentado por Santander,SF,Nikola Bartunkova v Iva Jovic,Iva Jovic,1.62,0.6341,1.53,pinnacle,0.6388,W,0.0349,0.0272,1.0,0.62,completed
+2025-09-14,Guadalajara Open presentado por Santander,F,Iva Jovic v Emiliana Arango,Emiliana Arango,2.75,0.3759,2.63,pinnacle,0.3675,L,0.0107,0.0339,0.25,-0.25,completed
+2025-09-25,China Open,R64,Cristina Bucsa v Donna Vekic,Donna Vekic,1.91,0.5359,1.83,pinnacle,0.5317,L,0.0155,0.0236,0.5,-0.5,completed
+2025-09-26,China Open,R64,Sorana Cirstea v Karolina Muchova,Sorana Cirstea,2.3,0.4809,2.15,pinnacle,0.4517,L,0.0388,0.106,2.0,-2.0,completed
+2025-09-26,China Open,R64,Amanda Anisimova v Katie Boulter,Katie Boulter,4.33,0.3116,3.85,pinnacle,0.2453,L,0.062,0.3492,2.0,-2.0,completed
+2025-09-26,China Open,R64,Veronika Kudermetova v Anna Bondar,Anna Bondar,3.0,0.3614,2.82,pinnacle,0.3395,L,0.0184,0.0842,1.0,-1.0,completed
+2025-10-07,Wuhan Open,R64,Marta Kostyuk v Karolina Muchova,Karolina Muchova,2.0,0.5337,1.85,pinnacle,0.524,W,0.0479,0.0674,1.5,1.5,completed
+2025-10-09,Wuhan Open,R16,Clara Tauson v Jasmine Paolini,Jasmine Paolini,2.0,0.5102,1.82,pinnacle,0.5355,W,0.071,0.0205,0.5,0.5,retired
+2025-10-13,Kinoshita Group Japan Open,R32,Emiliana Arango v Suzan Lamens,Suzan Lamens,1.91,0.5459,1.85,pinnacle,0.524,W,0.0008,0.0427,1.0,0.91,completed
+2025-10-14,Ningbo Open,R32,Marketa Vondrousova v Karolina Muchova,Karolina Muchova,2.0,0.6253,1.82,pinnacle,0.532,W,0.064,0.2506,2.0,2.0,completed
+2025-10-21,Guangzhou Open,R32,Ajla Tomljanovic v Alycia Parks,Alycia Parks,3.5,0.31,3.18,pinnacle,0.2975,L,0.0413,0.085,0.75,-0.75,completed
+2025-10-24,Toray Pan Pacific Open Tennis,QF,Belinda Bencic v Karolina Muchova,Belinda Bencic,2.38,0.4309,2.34,betfair,0.4231,W,0.0069,0.0254,0.25,0.345,completed
+2025-10-24,Guangzhou Open,QF,Zhang Shuai v Katie Volynets,Katie Volynets,2.63,0.3913,2.58,betfair,0.3853,L,0.0132,0.0291,0.25,-0.25,completed
+2025-10-27,Jiangxi Open,R32,Tiantsoa Rakotomanga Rajaonah v Ella Seidel,Tiantsoa Rakotomanga Rajaonah,4.0,0.2672,3.9,betfair,0.2525,L,0.01,0.0687,0.5,-0.5,completed
+2026-01-06,Brisbane International presented by ANZ,R32,Anastasia Potapova v Diana Shnaider,Anastasia Potapova,2.3,0.4628,2.18,pinnacle,0.4436,L,0.0204,0.0645,1.0,-1.0,completed
+2026-01-08,Brisbane International presented by ANZ,R16,Sorana Cirstea v Aryna Sabalenka,Sorana Cirstea,9.0,0.1704,5.05,pinnacle,0.1717,L,0.5449,0.5338,1.5,-1.5,completed
+2026-01-09,Brisbane International presented by ANZ,QF,Jessica Pegula v Liudmila Samsonova,Liudmila Samsonova,3.2,0.34,3.05,betfair,0.324,L,0.0367,0.088,1.0,-1.0,completed
+2026-01-15,Hobart International,QF,Anna Bondar v Elisabetta Cocciaretto,Elisabetta Cocciaretto,2.2,0.492,2.04,betfair,0.49,W,0.078,0.0824,1.5,1.8,completed
+2026-01-15,Hobart International,QF,Taylah Preston v Emma Raducanu,Emma Raducanu,1.3,0.8018,1.26,betfair,0.7854,L,0.021,0.0423,2.0,-2.0,completed
+2026-01-16,Hobart International,SF,Taylah Preston v Iva Jovic,Iva Jovic,1.25,0.8494,1.23,betfair,0.8082,W,0.0102,0.0617,2.0,0.5,completed
+2026-02-02,Ostrava Open,R32,Mona Barthel v Linda Fruhvirtova,Linda Fruhvirtova,1.62,0.6376,1.58,betfair,0.6312,W,0.0225,0.0329,1.25,0.775,completed
+2026-03-10,BNP Paribas Open,R16,Jasmine Paolini v Talia Gibson,Jasmine Paolini,1.44,0.7416,1.41,betfair,0.7074,L,0.0187,0.0679,2.0,-2.0,completed
+2026-03-17,Miami Open presented by Itau,R128,Beatriz Haddad Maia v Zeynep Sonmez,Beatriz Haddad Maia,3.0,0.3665,2.9,betfair,0.3393,L,0.0178,0.0996,1.0,-1.0,completed
+2026-04-03,Copa Colsanitas Colsubsidio,QF,Panna Udvardy v Katarzyna Kawa,Panna Udvardy,2.5,0.4218,2.4,betfair,0.4143,W,0.0357,0.0545,0.75,1.125,completed
+2026-04-14,Open Capfinances Rouen Métropole,R32,Linda Fruhvirtova v Iryna Shymanovich,Linda Fruhvirtova,1.91,0.5529,1.78,betfair,0.5596,L,0.0689,0.0561,1.5,-1.5,completed
+2026-05-06,Internazionali BNL d'Italia,R128,Maria Sakkari v Lilli Tagger,Lilli Tagger,2.38,0.508,2.28,betfair,0.4353,L,0.0359,0.209,2.0,-2.0,completed
+2026-05-06,Internazionali BNL d'Italia,R128,Sara Bejlek v Laura Siegemund,Laura Siegemund,2.5,0.4146,2.48,betfair,0.4023,W,0.0057,0.0365,0.5,0.75,completed
+2026-05-06,Internazionali BNL d'Italia,R128,Eva Lys v Katie Boulter,Eva Lys,2.3,0.4702,2.2,betfair,0.4541,W,0.0444,0.0815,1.5,1.95,completed
+2026-05-08,Internazionali BNL d'Italia,R64,Ann Li v Liudmila Samsonova,Ann Li,2.2,0.516,2.04,betfair,0.4887,L,0.0751,0.1353,2.0,-2.0,completed
+2026-05-09,Internazionali BNL d'Italia,R32,Elise Mertens v Jasmine Paolini,Jasmine Paolini,2.1,0.5007,2.04,betfair,0.49,L,0.029,0.0515,1.0,-1.0,completed
+2026-05-24,Roland Garros,R128,Sorana Cirstea v Ksenia Efremova,Ksenia Efremova,15.0,0.0879,14.5,betfair,0.0673,L,0.0101,0.3188,0.5,-0.5,completed
+2026-06-15,Lexus Nottingham Open,R32,Jessica Bouzas Maneiro v Himeno Sakatsume,Himeno Sakatsume,2.63,0.4209,2.6,betfair,0.3819,L,0.0043,0.1071,1.5,-1.5,completed
+2026-06-15,Lexus Nottingham Open,R32,Janice Tjen v Tatjana Maria,Janice Tjen,2.5,0.4977,2.42,betfair,0.4143,L,0.0356,0.2442,2.0,-2.0,completed
+2026-07-13,Vanda Pharmaceuticals Athens Open,R32,Martha Matoula v Elena Micic,Martha Matoula,2.3,0.461,2.26,betfair,0.4404,L,0.0129,0.0604,1.0,-1.0,completed
+2026-07-21,Livesport Prague Open,R32,Maya Joint v Laura Samson,Laura Samson,2.5,0.4495,2.38,betfair,0.4178,L,0.0444,0.1238,2.0,-2.0,completed
+2026-07-21,Livesport Prague Open,R32,Lilli Tagger v Gao Xinyu,Gao Xinyu,2.63,0.4266,2.48,betfair,0.3932,L,0.034,0.1219,1.75,-1.75,completed
+2026-07-29,Mubadala Citi DC Open,R16,Ashlyn Krueger v Naomi Osaka,Ashlyn Krueger,3.5,0.347,3.25,betfair,0.3044,L,0.0653,0.2145,2.0,-2.0,retired
+2026-08-01,The Memphis Classic,QF,Katie Volynets v Darja Vidmanova,Darja Vidmanova,2.75,0.3893,2.72,betfair,0.3655,W,0.005,0.0707,1.0,1.75,completed
+2026-08-03,Omnium Banque Nationale présenté par Rogers,R128,Anna Bondar v Anhelina Kalinina,Anna Bondar,2.63,0.3896,2.6,betfair,0.3837,W,0.0093,0.0247,0.25,0.407,completed
+2026-08-04,Omnium Banque Nationale présenté par Rogers,R64,Zhang Shuai v Jelena Ostapenko,Zhang Shuai,3.0,0.394,2.92,betfair,0.3424,W,0.0271,0.182,2.0,4.0,retired
+2026-09-15,Guadalajara Open presentado por Santander,R32,Elsa Jacquemot v Liudmila Samsonova,Elsa Jacquemot,4.5,0.2613,4.4,betfair,0.2262,L,0.0179,0.176,1.25,-1.25,completed
+2026-09-16,SP Open,R32,Jazmin Ortenzi v Chloe Paquet,Jazmin Ortenzi,2.38,0.4718,2.28,betfair,0.4369,W,0.0397,0.1229,2.0,2.76,completed
+2026-09-17,SP Open,R16,Alina Charaeva v Elina Avanesyan,Alina Charaeva,2.1,0.4996,2.06,betfair,0.4823,W,0.0129,0.0492,1.0,1.1,completed
+2026-09-17,SP Open,R16,Paula Badosa v Jazmin Ortenzi,Jazmin Ortenzi,13.0,0.088,11.5,betfair,0.0849,L,0.1042,0.1435,0.25,-0.25,completed
+2026-09-21,Singapore Tennis Open,R32,Rebecca Sramkova v Maja Chwalinska,Rebecca Sramkova,2.75,0.3761,2.74,betfair,0.3641,L,0.0013,0.0343,0.25,-0.25,completed
+2026-10-01,China Open,R128,Daria Kasatkina v Paula Badosa,Daria Kasatkina,3.0,0.3424,2.94,betfair,0.3369,L,0.0107,0.0271,0.25,-0.25,completed
+2026-10-03,China Open,R64,Jelena Ostapenko v Paula Badosa,Jelena Ostapenko,2.5,0.4128,2.4,betfair,0.4126,W,0.0314,0.0321,0.5,0.75,completed
+2026-10-14,Wuhan Open,R32,Sonay Kartal v Belinda Bencic,Sonay Kartal,3.0,0.3542,2.96,betfair,0.3357,W,0.0072,0.0625,0.75,1.5,completed
+2026-10-14,Wuhan Open,R32,Iva Jovic v Dayana Yastremska,Dayana Yastremska,4.0,0.2662,3.6,betfair,0.2767,L,0.1069,0.0647,0.5,-0.5,completed
+2026-10-26,Toray Pan Pacific Open Tennis,R32,Alexandra Eala v Mika Stojsavljevic,Alexandra Eala,1.13,0.9084,1.11,betfair,0.8946,W,0.0108,0.0265,2.0,0.26,completed
+2026-11-03,Prudential Hong Kong Tennis Open,R32,Sorana Cirstea v Maria Timofeeva,Maria Timofeeva,3.0,0.3572,2.74,betfair,0.3601,L,0.0802,0.0716,0.75,-0.75,completed
+2026-11-04,Prudential Hong Kong Tennis Open,R16,Talia Gibson v Aliaksandra Sasnovich,Talia Gibson,2.63,0.4048,2.56,betfair,0.3905,L,0.027,0.0647,0.75,-0.75,completed

@@ -1,4 +1,5 @@
-"""The Odds API (v4) client - decimal odds, regions au,eu,us, markets h2h/spreads/totals.
+"""The Odds API (v4) client - decimal odds. Defaults: regions=au,eu, markets=h2h (2 credits per /odds call).
+Override with ODDS_REGIONS / ODDS_MARKETS in .env only when explicitly asked (e.g. au,eu,us + h2h,spreads,totals = 9).
 
 Key:   ODDS_API_KEY in .env (never committed). The API only accepts the key as the `apiKey` query
        param; it is redacted from cache keys and from anything written to disk.
@@ -6,8 +7,8 @@ Modes (ODDS_API_MODE in .env):
   live  - call the API, cache each response (ODDS_CACHE_TTL seconds, default 300)
   cache - serve ANY cached response regardless of age; call the API only on a cache miss
   mock  - never call the API; serve data_connectors/fixtures/odds_*.json (SYNTHETIC, for plumbing tests)
-Quota: each /odds call costs  len(markets) x len(regions)  credits (3 x 3 = 9 by default).
-       /sports is free. Remaining credits are logged from the x-requests-remaining header.
+Quota: each /odds call costs  len(markets) x len(regions)  credits (1 x 2 = 2 by default).
+       /sports and /events are free. Remaining credits are logged from the x-requests-remaining header.
 """
 from __future__ import annotations
 
@@ -46,8 +47,8 @@ class OddsApiClient:
         self.key = os.environ.get("ODDS_API_KEY", "")
         self.mode = (mode or os.environ.get("ODDS_API_MODE", "cache")).lower()
         self.ttl = float(os.environ.get("ODDS_CACHE_TTL", "300"))
-        self.regions = os.environ.get("ODDS_REGIONS", "au,eu,us")
-        self.markets = os.environ.get("ODDS_MARKETS", "h2h,spreads,totals")
+        self.regions = os.environ.get("ODDS_REGIONS", "au,eu")
+        self.markets = os.environ.get("ODDS_MARKETS", "h2h")
         if self.mode in ("live", "cache") and not self.key:
             print("[odds] ODDS_API_KEY missing -> falling back to mock mode (synthetic fixtures)")
             self.mode = "mock"
@@ -69,6 +70,17 @@ class OddsApiClient:
         if self.mode == "mock":
             return json.loads((FIXTURES / "odds_sports.json").read_text())
         data, _ = self._get("/sports", {"all": str(all_).lower()}, "odds_sports")
+        return data
+
+    def events(self, sport_key: str) -> list[dict]:
+        """Upcoming/live events without odds. Costs 0 credits (Odds API /events endpoint).
+        TTL-cached like live data regardless of mode, so the board stays current."""
+        if self.mode == "mock":
+            return []
+        data, meta = get_json(f"{BASE}/sports/{sport_key}/events", {"dateFormat": "iso", "apiKey": self.key},
+                              f"odds_events_{sport_key}", self.ttl, redact=("apiKey",))
+        if meta["headers"]:
+            self.last_quota = meta["headers"]
         return data
 
     def active_keys(self, prefix: str) -> list[str]:

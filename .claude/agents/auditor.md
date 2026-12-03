@@ -46,9 +46,18 @@ do not edit models; you report findings with evidence: file:line, counts and met
   surface, a surface transition, a retirement/walkover by either player in the last 21 days, and an
   **unverified settlement rule** (`config/settlement_rules.json`: `one_set_completed` vs `ball_struck`
   vs `advance`). A player with retirement risk is worth much less at a `ball_struck` book.
+- **NBA roster engine** (`nba/roster.py`): WARN on a newly traded roster (< 5 games together) and on a returning
+  high-impact player (rust). Doubtful counts with Questionable/GTD for the lineup-lock BLOCK.
+- **Tennis fitness** (`tennis/fitness.py`): WARN on a layoff > 21 days or a retirement in the last 21 days.
+- **Staking:** WARN reasons cut the units (`config/staking.json: warn_scale`). Never raise units by hand.
 - **All sports:** BLOCK synthetic/mock odds and missing sharp anchors. WARN when EV > 10% or when the
   best quote is more than 10 min old at snapshot time.
 
+## Market-residual review
+`reports/tennis_<tour>/market_latest.md` holds the audit table (taken odds -> model -> close -> result -> CLV &
+net units). Backtest CLV is mechanical (taken and close prices are both near-close), so judge it by net units and
+the ROI CI. A strategy whose CI90 excludes 0 on the negative side should not be published as +EV.
+
 ## Output
-A short verdict first (SHIP / SHIP WITH WARNINGS / BLOCK), then a findings table (severity, evidence,
+Compact: verdict line, then a findings table (max ~10 rows). A short verdict first (SHIP / SHIP WITH WARNINGS / BLOCK), then a findings table (severity, evidence,
 fix owner), then metrics. Never soften a BLOCK to make a slate look better.
