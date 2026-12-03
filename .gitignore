@@ -15,3 +15,7 @@ data/*.db
 data_connectors/sofascore/exports/*
 !data_connectors/sofascore/exports/.gitkeep
 reports/historical_*.csv
+
+# collector logs (local only)
+logs/
+reports/prospective/

@@ -1,5 +1,46 @@
 # Project progress
 
+## 2026-12-03: prospective odds collection and CLV paper trading
+
+### Phase 1 audit (against commit 05a10a8)
+- Local HEAD matched the remote branch, and the working tree was clean before this phase.
+- `ODDS_API_MODE=cache` with no TTL reuses an /odds response indefinitely, so a repeated scan prices stale odds. The
+  snapshot time stays honest. The collector uses live mode with TTL = `min_interval_seconds_same_key` instead.
+- `markets/clv.py` takes the last sharp snapshot before the start as the "close", which can be the bet's own snapshot
+  (CLV = 0, not independent). The new `markets/prospective.py` requires a strictly later pre-match snapshot and
+  records its lead time.
+- `reports/edges/bets_log.csv` holds 1 paper bet (POR, sportsbet 1.28). It is preserved as is and not migrated.
+- The Odds API (au,eu) has no Bet365. Pinnacle priced only 3 of 7 NBA games. Betfair AU, Sportsbet, TAB and
+  Ladbrokes AU are on every event.
+- ESPN core odds (DraftKings, free) give genuine observed NBA snapshots. ESPN's "open" has no time and is stored as
+  `source_labelled_open`.
+
+### Built
+- `config/collection.json`: offsets, tolerances, credit cap (12/day) and reserve (150). Odds API at T-360 and T-5;
+  ESPN NBA at T-360/60/30/15/5.
+- `data_connectors/odds_archive.py`: `data/odds_archive.db` (snapshots, events, fetch_log). Append-only; UTC and
+  Sydney fetch timestamps; pre-match/in-play flag; refuses synthetic data. Legacy `data/odds_snapshots/*.csv` were
+  imported without modification (492 rows).
+- `scripts/collect_odds.py`: one pass that collects only due slots for upcoming events, then runs paper trading.
+  Supports `--dry-run` and `--loop`.
+- `markets/prospective.py`: decisions use the first snapshot at least 30 minutes before the start, only if it is no
+  more than 15 minutes old. The production pipeline is unchanged. Also: ESPN settlement, and CLV against the
+  independent later close (% and log-odds, fair and same-book).
+- `scripts/prospective_report.py`: writes `reports/prospective/weekly_<week>.md` with evidence labels.
+- `docs/COLLECTOR_SETUP.md`: cron, launchd and Task Scheduler setup for your own machine.
+- `tests/test_prospective.py`: 7 tests.
+- Credits used this phase: 0.
+
+### Status
+- 0 paper decisions so far. The only snapshot was 67 minutes old, so the decision was `skipped_stale`.
+- Every metric is INSUFFICIENT until 50 settled bets. Nothing should be read as an edge before 200.
+
+### Next
+1. Run the collector every 5 minutes on an always-on machine (docs/COLLECTOR_SETUP.md).
+2. Read the weekly report; check slot completion and failures first, CLV second, and ROI last.
+3. Optional: Betfair Exchange API (free with an account and app key) for a second sharp source; SofaScore from a
+   home connection for Bet365.
+
 ## 2026-12-03: historical audit, simulation and SofaScore integration
 
 ### Done

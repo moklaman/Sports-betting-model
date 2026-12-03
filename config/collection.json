@@ -1,0 +1,71 @@
+{
+  "_README": "Prospective odds collection (scripts/collect_odds.py). Offsets = minutes before the scheduled start. A slot is due when minutes_to_start is within +-tolerance of the offset and no snapshot from that source exists for the event in that slot. One Odds API call returns every event of a sport key, so events with nearby start times share a call. Odds API cost = regions x markets credits per call (au,eu x h2h = 2). Credits are guarded by daily_credit_cap and reserve_credits (never spend below the reserve, kept for manual live scans). Priority: earlier entries in `offsets` take priority; when one is due, credits are first reserved for the planned calls of earlier entries in the lookahead window. No slot is ever labelled opening/closing: 'final_prematch' in reports = the last snapshot actually observed before the start, with its lead time. Default odds_api plan: one wide 'early' snapshot (T-360 +-240 min, covers a whole NBA night in one call) = the paper-trading decision snapshot, and a final T-5 snapshot per start-time cluster = the independent close. Add 60/30/15 to `offsets` if you have credits to spare.",
+  "timezone_local": "Australia/Sydney",
+  "min_interval_seconds_same_key": 240,
+  "sources": {
+    "odds_api": {
+      "enabled": true,
+      "sport_keys": [
+        "basketball_nba"
+      ],
+      "tennis_prefixes": [
+        "tennis_atp",
+        "tennis_wta"
+      ],
+      "regions": "au,eu",
+      "markets": "h2h",
+      "offsets": [
+        360,
+        5
+      ],
+      "tolerance_minutes": {
+        "5": 4,
+        "15": 5,
+        "30": 7,
+        "60": 10,
+        "360": 240
+      },
+      "daily_credit_cap": 12,
+      "reserve_credits": 150,
+      "lookahead_hours": 24
+    },
+    "espn_nba": {
+      "enabled": true,
+      "offsets": [
+        5,
+        15,
+        30,
+        60,
+        360
+      ],
+      "tolerance_minutes": {
+        "5": 4,
+        "15": 5,
+        "30": 7,
+        "60": 10,
+        "360": 45
+      },
+      "max_requests_per_run": 30
+    }
+  },
+  "paper_trading": {
+    "enabled": true,
+    "decision_source": "odds_api",
+    "decision_offset_minutes": null,
+    "sharp_books": [
+      "pinnacle",
+      "betfair_ex_au",
+      "betfair_ex_eu"
+    ],
+    "priority_books": [
+      "pinnacle",
+      "betfair_ex_au",
+      "sportsbet",
+      "tab",
+      "ladbrokes_au",
+      "bet365"
+    ],
+    "decision_rule": "first odds_api snapshot of the event taken >= decision_min_lead_minutes before the start",
+    "decision_min_lead_minutes": 30
+  }
+}

@@ -79,13 +79,19 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
 │   ├── edge.py                    <- fair price, blend, EV%, edge bps, best book, fractional Kelly, flags
 │   ├── residual.py                <- market-residual logit (anchor = devigged sharp) + line-move head
 │   ├── staking.py                 <- 1/4-Kelly -> units (0.25u steps, cap 2u) + $ stake; WARN scales down
-│   └── clv.py                     <- odds snapshots, closing fair line, CLV per logged bet
+│   ├── clv.py                     <- odds snapshots, closing fair line, CLV per logged bet (legacy; close may = bet snapshot)
+│   └── prospective.py             <- paper decisions from archived snapshots, ESPN settlement, CLV vs strictly-later close
 ├── audit/gates.py                 <- PASS / WARN / BLOCK per candidate edge
 ├── scripts/
 │   ├── live_slate.py              <- STEP 0: today's board + feed health (0 credits)
 │   ├── run_backtest.py            <- all out-of-sample backtests (season/year folds)
 │   ├── validate_2y.py             <- 2024-26 monthly walk-forward: window/decay ablation + market-residual
-│   └── find_edges.py              <- live +EV scan (units + $ stake per edge)
+│   ├── find_edges.py              <- live +EV scan (units + $ stake per edge)
+│   ├── collect_odds.py            <- scheduled timestamped odds collection (credit-guarded) + paper trading
+│   └── prospective_report.py      <- weekly CLV / paper-trading report -> reports/prospective/
+├── data_connectors/odds_archive.py  <- data/odds_archive.db: append-only snapshots (UTC + Sydney), events, fetch_log
+├── config/collection.json         <- collection offsets, tolerances, daily credit cap, reserve
+├── docs/COLLECTOR_SETUP.md        <- run the collector on your own machine (cron / launchd / Task Scheduler)
 ├── sim/                           <- historical simulation: history_db (SQLite), predict_oos, strategy (ledger), experiments,
 │                                     report (CSVs + charts), write_reports (markdown). Dev <= 2025-12, holdout 2026.
 ├── data_connectors/espn_nba_history.py  <- ESPN NBA games + free per-book open/close moneylines (no timestamps)
@@ -138,6 +144,11 @@ python -m scripts.validate_2y                # -> reports/validation_2y.md, repo
 python -m scripts.find_edges --sport nba
 python -m scripts.find_edges --sport tennis --tour atp
 python -m pytest -q tests
+
+# prospective collection (run every 5 min on an always-on machine; see docs/COLLECTOR_SETUP.md)
+python -m scripts.collect_odds --dry-run     # free requests only: what is due, what it would cost
+python -m scripts.collect_odds               # collect due slots + paper decisions + settle + CLV
+python -m scripts.prospective_report         # -> reports/prospective/weekly_<week>.md
 
 # historical simulation (local, 0 credits): unified DB -> OOS predictions + grid -> ledgers/charts -> markdown
 python -m sim.history_db && python -m sim.experiments && python -m sim.report && python -m sim.write_reports

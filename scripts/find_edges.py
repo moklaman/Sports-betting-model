@@ -26,12 +26,14 @@ SHOW = ["audit", "flag_ev", "market", "outcome", "point", "best_book", "best_pri
         "away_team", "commence_time", "audit_reasons"]
 
 
-def run_nba(client: OddsApiClient, days: int, refresh: bool):
+def run_nba(client: OddsApiClient | None, days: int, refresh: bool, long: pd.DataFrame | None = None):
+    """`long` = an already-archived odds snapshot (paper trading): priced as-is, no API call, not re-appended."""
     from nba.availability import player_impacts
     from nba.predict import model_rows_for_odds, slate
-    events, snap = client.odds("basketball_nba")
-    long = to_long(events, snap, "basketball_nba")
-    clv.append_snapshot("nba", long)
+    if long is None:
+        events, snap = client.odds("basketball_nba")
+        long = to_long(events, snap, "basketball_nba")
+        clv.append_snapshot("nba", long)
     up, inj = slate(days_ahead=days, refresh=refresh)
     model = model_rows_for_odds(up, long)
     edges = find_edges(long, model if not model.empty else pd.DataFrame(columns=["event_id", "market", "outcome", "point", "p_model"]), "nba")
@@ -44,20 +46,24 @@ def run_nba(client: OddsApiClient, days: int, refresh: bool):
     return gates.nba(edges, up, inj, impacts), up
 
 
-def run_tennis(client: OddsApiClient, tour: str):
+def run_tennis(client: OddsApiClient | None, tour: str, long: pd.DataFrame | None = None):
+    """`long` = an already-archived odds snapshot (paper trading): priced as-is, no API call, not re-appended."""
     from tennis.ingest import build
     from tennis.predict import apply_residual, model_rows_for_odds, residual_live, slate
-    keys = client.active_keys(f"tennis_{tour}")
-    sports = {s["key"]: s.get("title", s["key"]) for s in client.sports()}
-    longs = []
-    for k in keys:
-        events, snap = client.odds(k)
-        longs.append(to_long(events, snap, k).assign(sport_title=sports.get(k, k)))
-    long = pd.concat(longs, ignore_index=True) if longs else pd.DataFrame()
+    fresh = long is None
+    if fresh:
+        keys = client.active_keys(f"tennis_{tour}")
+        sports = {s["key"]: s.get("title", s["key"]) for s in client.sports()}
+        longs = []
+        for k in keys:
+            events, snap = client.odds(k)
+            longs.append(to_long(events, snap, k).assign(sport_title=sports.get(k, k)))
+        long = pd.concat(longs, ignore_index=True) if longs else pd.DataFrame()
     if long.empty:
         print(f"[edges] no active {tour} markets")
         return pd.DataFrame(), pd.DataFrame()
-    clv.append_snapshot(f"tennis_{tour}", long)
+    if fresh:
+        clv.append_snapshot(f"tennis_{tour}", long)
     ev = long.drop_duplicates("event_id")[["event_id", "home_team", "away_team", "commence_time", "sport_title"]]
     sch = slate(tour, ev)
     model = model_rows_for_odds(sch, long)
