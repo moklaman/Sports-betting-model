@@ -11,3 +11,7 @@ reports/edges/*.csv
 !reports/edges/.gitkeep
 *.part
 data/external/odds/*.csv
+data/*.db
+data_connectors/sofascore/exports/*
+!data_connectors/sofascore/exports/.gitkeep
+reports/historical_*.csv

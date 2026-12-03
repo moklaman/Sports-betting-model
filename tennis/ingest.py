@@ -76,6 +76,24 @@ def download(tour: str, years: range) -> list:
 TML_CUTOFF = pd.Timestamp("2026-01-15")   # TML stops updating in Jan 2026; ESPN supplies matches after this
 
 
+def drop_cross_source_duplicates(df: pd.DataFrame, days: int = 21) -> pd.DataFrame:
+    """Where TML and ESPN overlap (Jan 2026), keep the TML row (it has serve stats) and drop the ESPN row of
+    the same player pair within +-`days` of the tournament date. A tournament-level date cut used to drop the
+    whole 2026 Australian Open (ESPN tourney_date 2026-01-11 < cutoff, but TML never carried it)."""
+    if not {"tml"} <= set(df.source.unique()) or (df.source != "tml").sum() == 0:
+        return df
+    pair = np.sort(df[["winner_id", "loser_id"]].astype(str).values, axis=1)
+    df = df.assign(_pair=pair[:, 0] + "|" + pair[:, 1],
+                   _d=pd.to_datetime(df.tourney_date.astype(str), format="%Y%m%d", errors="coerce"))
+    t = df[df.source == "tml"][["_pair", "_d"]]
+    e = df[df.source != "tml"].reset_index()
+    m = e.merge(t, on="_pair", suffixes=("", "_tml"))
+    dup = m[(m._d - m._d_tml).abs() <= pd.Timedelta(days=days)]["index"].unique()
+    if len(dup):
+        print(f"[tennis.ingest] dropped {len(dup)} ESPN rows duplicated in TML")
+    return df.drop(index=dup).drop(columns=["_pair", "_d"])
+
+
 def load_sources(tour: str, years: range, do_download: bool = True) -> pd.DataFrame:
     """TML (ATP, with serve stats) up to TML_CUTOFF + ESPN results (ATP after cutoff, all WTA)."""
     frames = []
@@ -84,15 +102,14 @@ def load_sources(tour: str, years: range, do_download: bool = True) -> pd.DataFr
         files = [f for f in files if f.stem.isdigit() and int(f.stem) in years]
         if files:
             tml = pd.concat([pd.read_csv(f, low_memory=False) for f in files], ignore_index=True)
-            tml = tml[pd.to_datetime(tml.tourney_date.astype(str), format="%Y%m%d", errors="coerce") < TML_CUTOFF]
             tml["source"] = "tml"
             frames.append(tml)
     espn_path = PROCESSED / "tennis" / f"espn_{tour}_matches.csv"
     if espn_path.exists():
         e = pd.read_csv(espn_path, dtype={"match_num": str, "tourney_date": str}, low_memory=False)
         e = e[pd.to_datetime(e.tourney_date, format="%Y%m%d", errors="coerce").dt.year.isin(list(years))]
-        if frames:  # only ESPN rows after the TML cutoff for tours TML covers
-            e = e[pd.to_datetime(e.tourney_date, format="%Y%m%d") >= TML_CUTOFF]
+        if frames:  # ESPN only from the year TML stops; TML duplicates removed per match below
+            e = e[pd.to_datetime(e.tourney_date, format="%Y%m%d") >= TML_CUTOFF.replace(month=1, day=1)]
         frames.append(e)
     if not frames:
         raise SystemExit(f"No data for {tour}. Run: python -m data_connectors.stats_loader tennis --tour {tour} --start 2021-01-01")
@@ -100,6 +117,7 @@ def load_sources(tour: str, years: range, do_download: bool = True) -> pd.DataFr
     # One player key across sources: normalised name. Carry static attributes (hand, height) from TML.
     for side in ("winner", "loser"):
         df[f"{side}_id"] = df[f"{side}_name"].map(norm_name)
+    df = drop_cross_source_duplicates(df)
     attrs = pd.concat([df[[f"{s}_id", f"{s}_hand", f"{s}_ht"]].set_axis(["pid", "hand", "ht"], axis=1)
                        for s in ("winner", "loser")]).dropna(subset=["hand"]).drop_duplicates("pid", keep="last")
     for side in ("winner", "loser"):

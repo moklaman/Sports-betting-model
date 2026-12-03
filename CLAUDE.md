@@ -86,6 +86,11 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
 │   ├── run_backtest.py            <- all out-of-sample backtests (season/year folds)
 │   ├── validate_2y.py             <- 2024-26 monthly walk-forward: window/decay ablation + market-residual
 │   └── find_edges.py              <- live +EV scan (units + $ stake per edge)
+├── sim/                           <- historical simulation: history_db (SQLite), predict_oos, strategy (ledger), experiments,
+│                                     report (CSVs + charts), write_reports (markdown). Dev <= 2025-12, holdout 2026.
+├── data_connectors/espn_nba_history.py  <- ESPN NBA games + free per-book open/close moneylines (no timestamps)
+├── data_connectors/sofascore/     <- import-only layer for the external SofaScore Scraper (README, config, importer)
+├── scripts/sofascore/             <- run_collection (small, rate 1, stops on 403) + import_exports
 ├── tests/                         <- pytest: devig, Kelly, Markov, leakage, staking, ET/AEDT board, residual, injury ids
 ├── data/{raw,processed,cache,external,odds_snapshots}/   (gitignored)
 └── reports/{nba,tennis_atp,tennis_wta,edges}/            (generated)
@@ -101,7 +106,8 @@ totals. Data runs through the **live 2026 season** (NBA 2025-26 + 2026-27, the 2
 | NBA 2026 playoffs, 2026-27 live | ESPN scoreboard + summary + injuries | Box score, player ± (crude on/off), referees, venue |
 | Odds (live) | The Odds API v4 (`api.the-odds-api.com`) | Cost = markets × regions per call (default au,eu × h2h = 2). `/sports`, `/events` free. |
 | Odds (history, tennis) | tennis-data.co.uk xlsx, user-supplied in `data/raw/odds_hist/` (ATP `YYYY.xlsx`, WTA `YYYY_1.xlsx`) | 2024-26. **No opening line, no timestamps.** Pinnacle (PS) only through Jan 2026; Betfair (BFE) after. `www.tennis-data.co.uk` is on the allowlist, but automated download needs the user's permission; Dec 2026 files were supplied by hand. Import: `python -m data_connectors.tennis_data_odds --tour atp` |
-| Odds (history, NBA) | **none** | No free source reachable. `markets/residual.py` trains on NBA once `data/odds_snapshots/nba.csv` accumulates open+close pulls, or a CSV is supplied. |
+| Odds (history, NBA) | ESPN core API `sports.core.api.espn.com/.../events/{id}/competitions/{id}/odds` (free) | Per-book moneyline **open + close, no timestamps**, 2023-10 → now, 4,286/4,292 games. ~11 US books in 2023-24, then ONE book (ESPN BET, then DraftKings). No Pinnacle. `python -m data_connectors.espn_nba_history` |
+| SofaScore | `data_connectors/sofascore/` (import-only layer for the external SofaScore Scraper) | Returns 403 from this cloud environment; no data collected. See its README for price classes (`opening` / `snapshot` / `prematch_unknown_time` / `live`; never `closing`). |
 | On/off splits | `nba_api` (stats.nba.com) | **Times out from this cloud environment**; the ESPN ± fallback is used. |
 
 Network: the environment allowlist includes `site.api.espn.com`, `site.web.api.espn.com`,
@@ -132,6 +138,9 @@ python -m scripts.validate_2y                # -> reports/validation_2y.md, repo
 python -m scripts.find_edges --sport nba
 python -m scripts.find_edges --sport tennis --tour atp
 python -m pytest -q tests
+
+# historical simulation (local, 0 credits): unified DB -> OOS predictions + grid -> ledgers/charts -> markdown
+python -m sim.history_db && python -m sim.experiments && python -m sim.report && python -m sim.write_reports
 ```
 
 ## Current baseline (walk-forward, out-of-sample)
@@ -171,6 +180,13 @@ Tennis market-residual vs the devigged sharp close (Pinnacle, else Betfair), 202
 | ATP | 5,427 | **0.5984** | 0.6003 | 0.6239 | 0.6018 | -8.7% / -15.4% / -16.4% (stats CI90 excludes 0) |
 | WTA | 5,528 | **0.5880** | 0.5889 | 0.6236 | 0.5943 | -10.0% / -7.4% / -5.0% |
 
+Dec 2026 point-in-time simulation (`sim/`, production rules incl. blend + gates + staking; dev ≤ 2025-12, holdout 2026):
+production combined 752 bets +28.0u (ROI +4.9%, CI90 −1.8/+11.0%), **holdout 151 bets −8.4u**. Market log loss is best
+in every sport (NBA close 0.5831, ATP 0.5963, WTA 0.5880). NBA profit is only Jan–Jun 2024 multi-book OPENING lines
+(single-book afterwards, so the production rule cannot fire). Tennis Bet365-vs-sharp timing is unknown (possible
+look-ahead). Decision: production unchanged (`reports/final_model_recommendation.md`). The older paper ROI above
+bet the raw residual probability; production blends it with the sharp price.
+
 Reading: the sharp close is not beaten. Model-vs-sharp disagreements at Bet365 prices have lost money, so treat
 live tennis flags as low-confidence until live CLV (`markets/clv.py`, >= 200 bets) says otherwise. CLV in the
 backtest is mechanical (Bet365 and the close are both near-close prices); net units is the test.
@@ -191,13 +207,14 @@ Hand-offs are files in `data/processed/` and `reports/`, never prose-only claims
   blocked), shot-profile mismatch (rim/3PT vs scheme), tennis travel/timezone (no venue location for TML
   rows), one-handed backhand and serve/return style tags (no data source; add
   `data/external/tennis_player_tags.csv`), 2026 ATP/WTA rankings (ESPN rankings endpoint not wired yet).
-- **No historical odds:** CLV and market Brier start accumulating from the first live pull.
-  The Odds API historical endpoint needs a paid plan.
+- **No timestamped historical odds:** ESPN NBA open/close and tennis-data prices have no times. The Odds API
+  historical endpoint needs a paid plan. Timestamped snapshots start accumulating from live pulls.
 - **Injury/trade/returning-player engine (`nba/roster.py`) and tennis fitness (`tennis/fitness.py`) are live
   heuristics that have never been backtested** (no historical injury or roster snapshots). Until Dec 2026 the
   ESPN injury parser keyed on the injury-record id instead of the athlete id, so no injured player ever matched
   (fixed: `espn_client._athlete_id`).
-- **NBA has no historical odds**, so the NBA market-residual model cannot be trained or validated yet.
-- **No opening lines anywhere** (tennis-data has closing prices only), so the line-move head
+- **NBA odds after June 2024 are single-book** (ESPN). The NBA residual model is trainable but NOT deployed (the
+  market beats it); no sharp NBA anchor exists historically.
+- **No timestamped opening lines** (ESPN NBA opens have no time; tennis-data has pre-match prices only), so the line-move head
   (`residual.fit_move`) waits for live T-24h/T-3h/T-30m snapshots.
 - **Retirement rules** in `config/settlement_rules.json` are unverified defaults.

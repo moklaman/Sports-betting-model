@@ -6,3 +6,4 @@ tabulate>=0.9
 pytest>=8
 # optional: on/off splits from stats.nba.com (usually blocked from cloud IPs)
 # nba_api>=1.4
+matplotlib>=3.8

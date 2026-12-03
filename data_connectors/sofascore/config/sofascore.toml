@@ -1,0 +1,37 @@
+# SofaScore Scraper (ssc 3.2.0) config for the betting project. Used by scripts/sofascore/run_collection.py
+# via `ssc --config data_connectors/sofascore/config/sofascore.toml`. Conservative on purpose.
+#
+# Ids verified against the scraper's own recorded samples (tests/golden/catalog, research/):
+#   NBA = unique tournament 132 (basketball)
+#   ATP = category 3, WTA = category 6 (tennis). SofaScore has no single "ATP Tour" league: every ATP/WTA event
+#   is its own unique tournament under category 3 / 6. Add the tournaments you want as [[follow]] blocks
+#   (find ids in the web app's search or a tournament page URL) - none are guessed here.
+
+[client]
+rate = 1                 # requests per second, all processes (default 5); keep low
+odds_provider = 1        # 1 = bet365 (international feed); the only provider every recorded sample used
+# circuit breaker stays ON: never pass --ignore-breaker
+
+[defaults]
+slices = ["core", "odds"]  # odds is OFF by default in the scraper - enabled explicitly here
+
+[fetch]
+only_finished = false      # pre-match odds of upcoming matches are read inside the 7-day window
+
+[[follow]]
+tournament = 132
+name = "NBA"
+sport = "basketball"
+seasons = "last:1"
+
+# [[follow]]
+# tournament = <id of an ATP event, category 3>
+# name = "ATP <event>"
+# sport = "tennis"
+# seasons = "last:1"
+#
+# [[follow]]
+# tournament = <id of a WTA event, category 6>
+# name = "WTA <event>"
+# sport = "tennis"
+# seasons = "last:1"

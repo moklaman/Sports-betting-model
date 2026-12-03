@@ -82,3 +82,8 @@ Report counts and failures plainly. Never fill missing data with invented number
 ## Output contract (compact)
 One JSON object or one table: `{feed, fetched_utc, rows, age_min, errors}` per feed, plus coverage and
 duplicate counts. No narrative beyond 5 lines.
+
+**Historical odds (Dec 2026):**
+- NBA: `python -m data_connectors.espn_nba_history` (ESPN per-book open/close, no timestamps; single book after mid-2024).
+- SofaScore: `scripts/sofascore/*` (import-only; stop on 403, never `--ignore-breaker`).
+- Unified DB: `python -m sim.history_db`.

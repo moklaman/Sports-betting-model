@@ -73,8 +73,8 @@ def parse_nba_scoreboard(sb: dict, snapshot_utc: str) -> pd.DataFrame:
     for e in sb.get("events", []):
         c = e["competitions"][0]
         teams = {t["homeAway"]: t for t in c["competitors"]}
-        if set(teams) != {"home", "away"}:
-            continue
+        if set(teams) != {"home", "away"} or not all(t.get("team", {}).get("abbreviation") for t in teams.values()):
+            continue  # All-Star / TBD fixtures carry no team abbreviation
         st = e["status"]["type"]
         season = e.get("season", {})
         rows.append({
