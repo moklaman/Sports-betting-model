@@ -1,0 +1,16 @@
+{
+  "_README": "Tennis retirement settlement rules per book. VERIFY EACH AGAINST THE BOOK'S CURRENT TERMS and set verified=true. Unverified rules make the auditor WARN on every tennis edge at that book. Rule codes: one_set_completed = void if a retirement happens before the first set is complete; ball_struck = bets stand once the first point has started (retiring player loses); match_completed = void unless the match is completed; advance = the player who advances is the winner.",
+  "pinnacle":      {"rule": "one_set_completed", "verified": false},
+  "betfair_ex_au": {"rule": "advance",           "verified": false},
+  "betfair_ex_eu": {"rule": "advance",           "verified": false},
+  "bet365":        {"rule": "one_set_completed", "verified": false},
+  "sportsbet":     {"rule": "ball_struck",       "verified": false},
+  "tab":           {"rule": "ball_struck",       "verified": false},
+  "ladbrokes_au":  {"rule": "ball_struck",       "verified": false},
+  "neds":          {"rule": "ball_struck",       "verified": false},
+  "pointsbetau":   {"rule": "ball_struck",       "verified": false},
+  "unibet":        {"rule": "one_set_completed", "verified": false},
+  "draftkings":    {"rule": "one_set_completed", "verified": false},
+  "fanduel":       {"rule": "one_set_completed", "verified": false},
+  "betmgm":        {"rule": "one_set_completed", "verified": false}
+}

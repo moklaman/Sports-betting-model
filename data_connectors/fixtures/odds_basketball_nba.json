@@ -1,0 +1,246 @@
+[
+ {
+  "id": "SYNTHETIC_NBA_1",
+  "sport_key": "basketball_nba",
+  "sport_title": "NBA",
+  "commence_time": "2099-01-01T00:30:00Z",
+  "home_team": "Miami Heat",
+  "away_team": "Washington Wizards",
+  "_note": "SYNTHETIC FIXTURE - illustrative prices only",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.18
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 5.4
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.95,
+        "point": -10.5
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 1.95,
+        "point": 10.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.93,
+        "point": 228.5
+       },
+       {
+        "name": "Under",
+        "price": 1.97,
+        "point": 228.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "betfair_ex_au",
+    "title": "Betfair",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.19
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 5.6
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "sportsbet",
+    "title": "SportsBet",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.16
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 5.75
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.9,
+        "point": -10.5
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 1.9,
+        "point": 10.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.9,
+        "point": 228.5
+       },
+       {
+        "name": "Under",
+        "price": 1.9,
+        "point": 228.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "tab",
+    "title": "TAB",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.15
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 5.25
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.91,
+        "point": -9.5
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 1.91,
+        "point": 9.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.91,
+        "point": 229.5
+       },
+       {
+        "name": "Under",
+        "price": 1.91,
+        "point": 229.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "draftkings",
+    "title": "DraftKings",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.17
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 5.2
+       }
+      ]
+     },
+     {
+      "key": "spreads",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Miami Heat",
+        "price": 1.91,
+        "point": -10.5
+       },
+       {
+        "name": "Washington Wizards",
+        "price": 1.91,
+        "point": 10.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.91,
+        "point": 228.5
+       },
+       {
+        "name": "Under",
+        "price": 1.91,
+        "point": 228.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

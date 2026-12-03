@@ -1,0 +1,23 @@
+[
+ {
+  "key": "basketball_nba",
+  "group": "Basketball",
+  "title": "NBA",
+  "active": true,
+  "has_outrights": false
+ },
+ {
+  "key": "tennis_atp_sample_open",
+  "group": "Tennis",
+  "title": "ATP Sample Open (SYNTHETIC)",
+  "active": true,
+  "has_outrights": false
+ },
+ {
+  "key": "tennis_wta_sample_open",
+  "group": "Tennis",
+  "title": "WTA Sample Open (SYNTHETIC)",
+  "active": true,
+  "has_outrights": false
+ }
+]

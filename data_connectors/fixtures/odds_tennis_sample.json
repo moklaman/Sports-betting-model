@@ -1,0 +1,92 @@
+[
+ {
+  "id": "SYNTHETIC_TEN_1",
+  "sport_key": "tennis_atp_sample_open",
+  "sport_title": "ATP Sample Open",
+  "commence_time": "2099-01-01T10:00:00Z",
+  "home_team": "Jannik Sinner",
+  "away_team": "Carlos Alcaraz",
+  "_note": "SYNTHETIC FIXTURE - illustrative prices only",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Jannik Sinner",
+        "price": 1.95
+       },
+       {
+        "name": "Carlos Alcaraz",
+        "price": 1.95
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.9,
+        "point": 38.5
+       },
+       {
+        "name": "Under",
+        "price": 1.95,
+        "point": 38.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "sportsbet",
+    "title": "SportsBet",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Jannik Sinner",
+        "price": 2.02
+       },
+       {
+        "name": "Carlos Alcaraz",
+        "price": 1.8
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "ladbrokes_au",
+    "title": "Ladbrokes",
+    "last_update": "2099-01-01T00:00:00Z",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "2099-01-01T00:00:00Z",
+      "outcomes": [
+       {
+        "name": "Jannik Sinner",
+        "price": 1.9
+       },
+       {
+        "name": "Carlos Alcaraz",
+        "price": 1.9
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

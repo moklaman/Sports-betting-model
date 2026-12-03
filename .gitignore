@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+data/cache/
+data/odds_snapshots/
+reports/**/predictions_*.csv
+reports/edges/*.csv
+!reports/edges/.gitkeep
+*.part
