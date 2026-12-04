@@ -1,0 +1,103 @@
+{
+  "id": "E015_nba_onoff_availability",
+  "sport": "nba",
+  "hypothesis": "Availability valued by on/off impact from substitution stints beats (or adds to) the Game Score version",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
+      }
+    },
+    "onoff": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_onoff_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail2",
+      "params": {
+        "miss_games": 1
+      }
+    },
+    "combo": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff",
+          "avail_onoff_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail2",
+      "params": {
+        "miss_games": 1
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "b6c0306f9e09",
+    "onoff": "40c4e8bc48b2",
+    "combo": "652691853b9c"
+  },
+  "k_configs": 2,
+  "adds_complexity": {
+    "onoff": false,
+    "combo": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:28:54Z",
+  "git": "b1277a2",
+  "champion_from": "E009_nba_availability"
+}

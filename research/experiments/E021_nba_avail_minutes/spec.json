@@ -1,0 +1,74 @@
+{
+  "id": "E021_nba_avail_minutes",
+  "sport": "nba",
+  "hypothesis": "Availability valued by rotation minutes lost (live-feasible) is non-inferior to the Game Score version",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
+      }
+    },
+    "minutes": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1,
+        "impact": "minutes"
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "b6c0306f9e09",
+    "minutes": "96472e1410f1"
+  },
+  "k_configs": 1,
+  "adds_complexity": {
+    "minutes": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:50:58Z",
+  "git": "b1277a2",
+  "champion_from": "E009_nba_availability"
+}

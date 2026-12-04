@@ -1,0 +1,270 @@
+{
+  "exp": "E018_wta_newcomer_rating",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta50:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "delta50:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "delta50:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta50:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta50:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "delta50:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "delta50:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta50:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta100:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "delta100:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "delta100:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta100:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta100:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "delta100:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "delta100:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta100:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta150:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "delta150:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "delta150:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta150:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta150:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "delta150:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "delta150:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "delta150:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:delta50~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:delta50~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:delta100~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:delta100~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:delta150~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:delta150~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 12349,
+          "cut_t": "2024-06-24 00:00:00+00:00",
+          "rows_compared": 12349,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13885,
+          "cut_t": "2024-12-01 00:00:00+00:00",
+          "rows_compared": 13885,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 16924,
+          "cut_t": "2025-09-06 00:00:00+00:00",
+          "rows_compared": 16924,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:delta50": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 12349,
+          "cut_t": "2024-06-24 00:00:00+00:00",
+          "rows_compared": 12349,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13885,
+          "cut_t": "2024-12-01 00:00:00+00:00",
+          "rows_compared": 13885,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 16924,
+          "cut_t": "2025-09-06 00:00:00+00:00",
+          "rows_compared": 16924,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:delta100": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 12349,
+          "cut_t": "2024-06-24 00:00:00+00:00",
+          "rows_compared": 12349,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13885,
+          "cut_t": "2024-12-01 00:00:00+00:00",
+          "rows_compared": 13885,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 16924,
+          "cut_t": "2025-09-06 00:00:00+00:00",
+          "rows_compared": 16924,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:delta150": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 12349,
+          "cut_t": "2024-06-24 00:00:00+00:00",
+          "rows_compared": 12349,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13885,
+          "cut_t": "2024-12-01 00:00:00+00:00",
+          "rows_compared": 13885,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 16924,
+          "cut_t": "2025-09-06 00:00:00+00:00",
+          "rows_compared": 16924,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T02:37:15Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

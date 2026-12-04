@@ -1,0 +1,32 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:50:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:50:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:50:58Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:51:14Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:52:18Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:52:18Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:52:18Z",
+  "arm": "minutes",
+  "outcome": "NOT NON-INFERIOR; vs production replica \u0394 -0.00218 [-0.00457, 7e-05]"
+}

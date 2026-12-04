@@ -1,0 +1,135 @@
+{
+  "id": "E019_wta_newcomer_grid",
+  "sport": "wta",
+  "hypothesis": "A larger newcomer offset (200-300 Elo) beats the promoted 150",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    },
+    "delta200": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 200.0
+      }
+    },
+    "delta250": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 250.0
+      }
+    },
+    "delta300": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 300.0
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "148d69063470",
+    "delta200": "aeec9b03c7ce",
+    "delta250": "a5a57f8b7d4b",
+    "delta300": "7621f31fd801"
+  },
+  "k_configs": 3,
+  "adds_complexity": {
+    "delta200": false,
+    "delta250": false,
+    "delta300": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:37:28Z",
+  "git": "b1277a2",
+  "champion_from": "E018_wta_newcomer_rating"
+}

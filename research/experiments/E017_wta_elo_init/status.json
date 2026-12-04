@@ -1,0 +1,40 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:31:59Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:31:59Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:32:01Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:32:13Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:32:26Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:32:44Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:34:14Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:34:14Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:34:14Z",
+  "arm": "init1350",
+  "outcome": "INVALID (design error: a uniform starting rating is a no-op; all arms identical). Superseded by E018"
+}

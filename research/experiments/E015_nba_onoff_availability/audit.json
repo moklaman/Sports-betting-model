@@ -1,0 +1,168 @@
+{
+  "exp": "E015_nba_onoff_availability",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "onoff:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "onoff:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "onoff:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "onoff:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "onoff:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "onoff:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "onoff:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "onoff:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "combo:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "combo:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "combo:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "combo:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "combo:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "combo:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "combo:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "combo:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:onoff~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:onoff~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:combo~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:combo~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 3204,
+          "cut_t": "2023-01-26 01:10:22.300000+00:00",
+          "rows_compared": 3204,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5755,
+          "cut_t": "2025-01-24 00:42:24.400000+00:00",
+          "rows_compared": 5755,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6135,
+          "cut_t": "2025-03-19 23:10:49.200000+00:00",
+          "rows_compared": 6135,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:onoff": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 3204,
+          "cut_t": "2023-01-26 01:10:22.300000+00:00",
+          "rows_compared": 3204,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5755,
+          "cut_t": "2025-01-24 00:42:24.400000+00:00",
+          "rows_compared": 5755,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6135,
+          "cut_t": "2025-03-19 23:10:49.200000+00:00",
+          "rows_compared": 6135,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T02:30:39Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

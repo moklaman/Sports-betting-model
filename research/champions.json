@@ -97,11 +97,27 @@
       "utc": "2026-12-04T01:55:43Z",
       "reason": "E009_nba_availability: dev \u0394logloss -0.00282",
       "replaced": "E000_nba"
+    },
+    {
+      "sport": "wta",
+      "exp": "E018_wta_newcomer_rating",
+      "arm": "delta150",
+      "utc": "2026-12-04T02:37:15Z",
+      "reason": "E018_wta_newcomer_rating: dev \u0394logloss -0.00149",
+      "replaced": "E003_wta_welo"
+    },
+    {
+      "sport": "atp",
+      "exp": "E020_atp_newcomer",
+      "arm": "welo_new150",
+      "utc": "2026-12-04T02:51:48Z",
+      "reason": "E020_atp_newcomer: dev \u0394logloss -0.00049",
+      "replaced": "E000_atp"
     }
   ],
   "wta": {
-    "exp": "E003_wta_welo",
-    "arm_name": "welo_replace",
+    "exp": "E018_wta_newcomer_rating",
+    "arm_name": "delta150",
     "arm": {
       "model": {
         "type": "logistic",
@@ -125,21 +141,24 @@
         ],
         "C": 0.5
       },
-      "builder": "research.lib.xbuild:tennis_welo"
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
+      }
     },
-    "arm_hash": "8694ded28d9e",
-    "since_utc": "2026-12-04T01:42:25Z",
-    "reason": "E003_wta_welo: dev \u0394logloss -0.00230"
+    "arm_hash": "148d69063470",
+    "since_utc": "2026-12-04T02:37:15Z",
+    "reason": "E018_wta_newcomer_rating: dev \u0394logloss -0.00149"
   },
   "atp": {
-    "exp": "E000_atp",
-    "arm_name": "champion",
+    "exp": "E020_atp_newcomer",
+    "arm_name": "welo_new150",
     "arm": {
       "model": {
         "type": "logistic",
         "features": [
-          "elo_diff",
-          "selo_diff",
+          "welo_diff",
+          "swelo_diff",
           "logit_p_sr",
           "log_rank_ratio",
           "rest_diff",
@@ -156,10 +175,14 @@
           "layoff_diff"
         ],
         "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
       }
     },
-    "arm_hash": "43084a98d878",
-    "since_utc": "2026-12-04T01:26:43Z",
-    "reason": "Initial champion: production replica (E000 audit PASS)"
+    "arm_hash": "e250abf98f70",
+    "since_utc": "2026-12-04T02:51:48Z",
+    "reason": "E020_atp_newcomer: dev \u0394logloss -0.00049"
   }
 }

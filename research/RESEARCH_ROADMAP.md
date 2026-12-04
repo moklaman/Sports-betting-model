@@ -13,24 +13,28 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | N4 | Availability from play-by-play participation | No historical injury data | done (E009, **promoted**) |
 | N5 | Elo K / carry-over | Never validated | done (E008, rejected: flat optimum) |
 | N6a | Availability variants (top-5/10, split) | — | done (E013, rejected) |
-| N6b | **Availability v2**: impact from on/off plus-minus (stints from substitutions) instead of Game Score | Game Score ignores defence | next |
-| N9 | Live path for availability from the ESPN player box (needed for any production use) | Proposal P3 blocker | queued (infrastructure) |
+| N6b | Availability v2: impact from on/off plus-minus (stints from substitutions) | Game Score ignores defence | done (E015, rejected: on/off too noisy) |
+| N9a | Minutes-only availability (what the live ESPN box has) | Proposal P3 blocker | done (E021, not non-inferior: box stats needed) |
+| N9b | Live box stats: check whether cached ESPN summaries (`data/cache/`) hold per-player PTS/REB/AST/FG/FT/TOV for 2026-04 → now; if so, build Game Score from them and test agreement with the play-by-play table on the overlap (Apr–May 2026) | Proposal P3 blocker | next (infrastructure, no new collection) |
+| N10 | Line-move hypothesis (E016): an early snapshot moves toward the model by the close | E016 `HIST-untimed` +0.04–0.07 logit | queued (prospective archive only) |
 | N7 | Playoff-specific handling | Playoff log loss 0.655 | queued (n = 250, low power) |
 | N8 | Longer training window for early folds (window = max(730 d, 2 seasons)) | 2022-23 trains on one season | queued |
 
-## ATP (champion: production replica)
+## ATP (champion: E020 WElo + newcomer, holdout not consistent)
 
 | # | Hypothesis | Why | Status |
 |---|---|---|---|
 | A1 | Weighted Elo | Margin signal | done (E003, borderline reject: −0.00044, upper CI +0.00001, 9/10 years) |
 | A2 | ESPN regime robustness | 2026 has no rank/serve/BP | done (E004, rejected; arm D −0.0020 [−0.0043, +0.0003], 2/2 years) |
 | A2b | D + WElo under the regime, 4 simulated years | E004 D, E003 ATP both near the bar | done (E011, rejected on ECE only: −0.0025 [−0.0047, −0.0005]) |
-| A2c | Regime model with a calibration-neutral fit: train on masked training rows too (simulate the regime inside the training window), so the coefficients match ESPN inputs | E011 D/DW over-confident (0.93) | next |
+| A2c | Regime replication of E011 DW on untouched years 2018–21 | E011 failed on ECE only | done (E014, not replicated: −0.0015 [−0.0034, +0.0002], 3/4 years) |
+| A2d | Regime model trained on masked training rows (simulate the ESPN regime inside the training window) | E011/E014 direction 6/8 years; production under-confident in the regime | next |
+| A6 | Newcomer offset + WElo | WTA E018 | done (E020, **promoted** on dev −0.0005; holdout not consistent) |
 | A3 | Recalibration | Slope 0.91 | done (E006, rejected) |
 | A4 | Level-specific terms (250 vs Slam), qualifier/cold-start handling | 250-level 0.651; cold start excluded from eval | queued |
 | A5 | Gradient boosting | Interactions | done (E010, rejected: +0.005) |
 
-## WTA (champion: E003 WElo)
+## WTA (champion: E018 WElo + newcomer offset)
 
 | # | Hypothesis | Why | Status |
 |---|---|---|---|
@@ -39,14 +43,16 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | W3 | Recalibration | Slope 0.90 | done (E006, rejected) |
 | W5 | WElo exponent / K scale; K-only control | `E` level 0.645 | done (E012, rejected; the control confirms margin, not K) |
 | W7 | Serve/return proxy from set scores (games won on serve are unobservable; use tiebreak and set-margin patterns) | WTA has no serve stats | queued |
+| W8 | Newcomer starting rating | Cold-start players are over-rated at 1500 | done (E017 invalid design; E018 **promoted**, holdout confirmed; E019 grid: optimum 150–200) |
+| W9 | Tournament-level-weighted K (125/ITF-level results count less) | `E` level 0.645 | queued |
 | W6 | Gradient boosting | — | deprioritised (ATP result E010) |
 
 ## Cross-sport / infrastructure
 
 - The prospective archive (`data/odds_archive.db`) is the only clean confirmation set. Nothing can be confirmed
   against the market until it holds ≥ 200 settled paper bets with near closes.
-- **Holdout:** WTA WElo confirmed; NBA availability consistent, not confirmed (`HOLDOUT_LOG.md`). Neither may be
-  read again. A new candidate gets its own single read.
-- **Proposals for the user:** `reports/proposals/2026-12-04_research_s1_model_inputs.md` (P1 WTA WElo; P2 WTA data
-  fix; P3 NBA availability, blocked on a live data path; P4 ATP regime, did not pass). Production stays frozen until
+- **Holdout (4 reads):** WTA WElo confirmed; WTA WElo + newcomer confirmed; NBA availability consistent, not
+  confirmed; ATP E020 not consistent (`HOLDOUT_LOG.md`). None may be read again. A new candidate gets its own single read.
+- **Proposals for the user:** `reports/proposals/2026-12-04_research_s1_model_inputs.md` (P1 WTA WElo +
+  newcomer offset; P2 WTA data fix; P3 NBA availability, blocked on live box stats; P4 ATP regime, did not pass). Production stays frozen until
   the user approves.

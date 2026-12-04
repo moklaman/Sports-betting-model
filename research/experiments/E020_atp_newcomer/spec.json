@@ -1,0 +1,132 @@
+{
+  "id": "E020_atp_newcomer",
+  "sport": "atp",
+  "hypothesis": "A newcomer rating offset (with standard or weighted Elo) improves the ATP model",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "std_new150": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "weight": "none",
+        "newcomer_delta": 150.0
+      }
+    },
+    "welo_new150": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    },
+    "welo_new100": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 100.0
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "43084a98d878",
+    "std_new150": "89551263b95d",
+    "welo_new150": "e250abf98f70",
+    "welo_new100": "48e5707414b7"
+  },
+  "k_configs": 3,
+  "adds_complexity": {
+    "std_new150": false,
+    "welo_new150": false,
+    "welo_new100": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:40:06Z",
+  "git": "b1277a2",
+  "champion_from": "E000_atp"
+}

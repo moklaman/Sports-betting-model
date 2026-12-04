@@ -1,0 +1,132 @@
+{
+  "id": "E018_wta_newcomer_rating",
+  "sport": "wta",
+  "hypothesis": "Newcomers (first seen after a 180-day burn-in) start 50-150 Elo below the established average in WElo",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo"
+    },
+    "delta50": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 50.0
+      }
+    },
+    "delta100": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 100.0
+      }
+    },
+    "delta150": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "8694ded28d9e",
+    "delta50": "a219aafa7dea",
+    "delta100": "11dad8534d6e",
+    "delta150": "148d69063470"
+  },
+  "k_configs": 3,
+  "adds_complexity": {
+    "delta50": false,
+    "delta100": false,
+    "delta150": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:34:47Z",
+  "git": "b1277a2",
+  "champion_from": "E003_wta_welo"
+}

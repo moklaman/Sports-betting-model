@@ -151,3 +151,66 @@ deprioritised.
 - On the fresh years alone (2022–23), DW gives −0.0027 [−0.0067, +0.0004].
 - The rule is applied as written. The finding is still useful for production. Neutral fills of the missing rank cost
   0.004–0.011 log loss, and a model without rank recovers about 0.002–0.0025 of that.
+
+## S2 (2026-12-04): E014–E021
+
+**E014 ATP regime replication** (E011's DW specification frozen; untouched years 2018–21; k = 1).
+- Pooled Δ −0.00152, CI95 [−0.0034, +0.0002]. Better in 3/4 years: 2018 +0.0017, 2019 −0.0028, 2020 −0.0044,
+  2021 −0.0020. ECE passed this time (0.0121 against 0.0126). **Not replicated** under the rule.
+- Descriptive over all 8 simulated years (E011 + E014): DW is better in 6/8, with a mean yearly Δ of about −0.0022.
+  Production in the regime is under-confident in 7/8 years (slope 1.06–1.17).
+- Conclusion: the direction is consistent, but no single pre-registered test passes. ATP stays on production.
+  Proposal P4 is unchanged (for discussion only).
+
+**E015 NBA on/off availability.**
+- New derived table `player_stints`: minutes and on-court plus-minus per player-game, rebuilt from substitutions.
+  Median team total is 240 player-minutes, and plus-minus sums to 5 × margin in 94% of games.
+- On/off-valued availability `onoff` is worse than Game Score in 3/4 years. `combo` gives +0.0002. **Rejected.**
+  Per-game on/off is too noisy, even shrunk.
+
+**E016 NBA open vs close** (analysis, `HIST-untimed`).
+- The model adds no log-loss information to ESPN's untimed open (stacking Δ ≈ 0) or to the close.
+- **But the line moves toward the model between open and close.** Mean signed move is +0.042 to +0.059 logit for the
+  production replica and +0.051 to +0.070 for the availability champion (thresholds 0.1–0.3); the month-block CI95
+  excludes 0 in every case. 55–58% of games move toward the model, and the effect is stronger in the single-book era
+  (r = 0.24 vs 0.11).
+- This is a hypothesis for the prospective collector (early snapshot → near close), never CLV evidence: ESPN's
+  "open" has no time.
+
+**E017 WTA starting rating: INVALID.** A uniform starting rating cannot change any rating difference; all arms were
+identical to 1e-17. This was my design error. It is recorded rather than deleted and superseded by E018.
+
+**E018 WTA newcomer rating: PROMOTED.** Players first seen after a 180-day burn-in start 1500 − δ (overall and per
+surface).
+- δ = 150: Δ −0.00149, CI98.3 [−0.0022, −0.0007]. Better in 3/3 years; ECE 0.0130 against 0.0127; audit PASS.
+- No information added to the market (stacking +0.0001). On market rows: model 0.6262 vs market 0.5995.
+- A confound was caught before the run: an early draft also changed the surface start for established players. Only
+  true newcomers get the offset.
+
+**E019 WTA newcomer grid extension** (δ 200/250/300 against δ = 150). Best was δ = 200 at +0.00003; 250 and 300 are
+worse. **Rejected.** The optimum is bracketed at about 150–200, and the champion stays at 150.
+
+**E020 ATP newcomer rating + WElo: PROMOTED on development.** The E018 mechanism transferred to ATP (k = 2 arms).
+- `welo_new150` (WElo + newcomer δ = 150): Δ −0.00049, CI98.3 [−0.00099, −0.000007], better in 9/10 years; ECE 0.0128
+  against 0.0125; audit PASS. `std_new150` (standard Elo + δ) ≈ −0.0001, so most of the gain is WElo plus the
+  newcomer offset together, and the effect is small.
+- No information added to the market: stacking Δ −0.00063 [−0.0019, +0.0007]; on market rows model 0.6179 vs market
+  0.5945.
+
+**E021 NBA availability from minutes only** (non-inferiority test; minutes and ± are what the live ESPN player box
+carries, Game Score needs full box stats).
+- `minutes` against the E009 champion: Δ +0.0006, upper CI +0.0017, worse in most years. **Not non-inferior.** Against
+  the production replica it is still −0.0022 [−0.0046, +0.00007], so minutes carry most, but not all, of the signal.
+- Conclusion: a live availability input needs per-player box stats (points, rebounds, assists, FG/FT, turnovers), not
+  just minutes. That is the concrete blocker for proposal P3. `promote=False` was set before the run.
+
+**S2 holdout reads** (`HOLDOUT_LOG.md`, one read per arm, primary metric logged first).
+- WTA `E018/delta150`: Δ −0.00415, CI95 [−0.0058, −0.0024], 92% of months. **Confirmed**, and ≈ −0.0008 beyond WElo
+  alone, matching development.
+- ATP `E020/welo_new150`: Δ +0.00013, CI95 [−0.0014, +0.0017]. **Not consistent.** 2026 ATP is entirely the ESPN
+  regime (no rank, serve or BP data), so a −0.0005 development gain is lost in the regime cost. It stays the ATP
+  experimental champion on development rules, but it is **not proposed** for production.
+
+**S2 summary.** WTA moves to WElo + newcomer offset (holdout confirmed twice in sequence). ATP's champion is a small
+development gain that the holdout does not support. NBA is unchanged; its production path is blocked on live box
+stats. No candidate adds information to the market, so no research breakthrough.

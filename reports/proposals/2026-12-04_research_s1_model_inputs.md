@@ -8,22 +8,31 @@ All evidence is in `research/`: protocol, register and holdout log. Development 
 `HIST-timed` results; market numbers are `HIST-untimed`. None of these changes beats the market or adds information to
 the untimed close, so **none is evidence of a betting edge**. They are probability-quality improvements.
 
-## P1. WTA: weighted Elo inputs (recommended)
+## P1. WTA: weighted Elo inputs with a newcomer starting rating (recommended)
 
-- **Change:** in the WTA model, replace `elo_diff`/`selo_diff` with weighted-Elo equivalents, where each update is
-  multiplied by the winner's share of games (Angelini, Candila & De Angelis 2022). Same parameter count.
-  Reference implementation: `research/lib/xbuild.py:tennis_welo`.
+*Updated in session S2 (same day): P1 now includes the newcomer offset, which was confirmed on the holdout.*
+
+- **Change:** in the WTA model:
+  - replace `elo_diff`/`selo_diff` with weighted-Elo equivalents, where each update is multiplied by the winner's
+    share of games (Angelini, Candila & De Angelis 2022);
+  - start a player first seen after a 180-day burn-in at 1500 − 150 instead of 1500 (overall, and on each new surface).
+  The parameter count is unchanged. Reference implementation: `research/lib/xbuild.py:tennis_welo`
+  (`newcomer_delta=150`).
 - **Evidence:**
 
   | Test | Result |
   |---|---|
-  | Development (E003) | Δlogloss −0.0023, CI97.5 [−0.0034, −0.0013], better in 3/3 years |
-  | Holdout 2026, single pre-registered read | Δ −0.0034, CI95 [−0.0043, −0.0025], better in 11/12 months |
+  | Development, WElo (E003) | Δlogloss −0.0023, CI97.5 [−0.0034, −0.0013], better in 3/3 years |
+  | Development, + newcomer offset vs WElo (E018) | Δ −0.0015, CI98.3 [−0.0022, −0.0007], better in 3/3 years |
+  | Holdout 2026, WElo, single pre-registered read | Δ −0.0034 vs production, CI95 [−0.0043, −0.0025], better in 11/12 months |
+  | Holdout 2026, WElo + newcomer, single pre-registered read | Δ −0.0042 vs production, CI95 [−0.0058, −0.0024], better in 11/12 months |
   | K-only control (E012) | No gain: the effect is margin information, not a smaller K |
-  | Variants (E012) | No further gain |
+  | δ grid (E019) | 200 ≈ 150; 250 and 300 worse. δ = 150 kept (chosen first) |
 
 - **Prospective test:** on WTA matches settled after approval, the paired log-loss difference (new − current) has its
   CI90 below 0 after ≥ 1,000 matches.
+- **Not proposed for ATP:** the same change passed on ATP development data (E020, −0.0005) but was not consistent on
+  the 2026 holdout (+0.0001).
 
 ## P2. WTA: remove duplicated 2022 matches (data fix)
 
@@ -42,8 +51,9 @@ the untimed close, so **none is evidence of a betting edge**. They are probabili
   - Holdout Jan–Jun 2026: Δ −0.0027, CI95 [−0.0087, +0.0058]. Consistent, not confirmed.
   - Variants (E013) give no further gain.
 - **Blocker:** the feature comes from cdn.nba.com play-by-play, which stops in May 2026. Live use needs the same
-  participation signal from the ESPN player box (`data/processed/nba/espn_player_box.csv`, 2026-04 →). That path is
-  neither built nor validated, so the input is 0 for 2026-27 games until it exists.
+  signal for 2026-27. E021 tested the only signal the ESPN player box is known to carry (minutes): it was not
+  non-inferior to Game Score (+0.0006, upper CI +0.0017). So live use needs per-player box stats (points, rebounds,
+  assists, shots, free throws, turnovers). Until that path exists and is validated, the input is 0 for 2026-27 games.
 
 ## P4. ATP: inputs for ESPN rows that lack rank, serve and BP data (for discussion, did not pass)
 
@@ -53,3 +63,6 @@ the untimed close, so **none is evidence of a betting edge**. They are probabili
   (CI97.5 [−0.0047, −0.0005]) over 4 simulated years (E011).
 - **Why it did not pass:** the pre-registered ECE criterion failed narrowly (0.0158 against 0.0153). **Not
   recommended as is.** It is listed because the regime cost itself is a production risk worth knowing.
+- **S2 replication (E014):** the frozen E011 specification on untouched years 2018–21 gave Δ −0.0015, CI95
+  [−0.0034, +0.0002], better in 3/4 years, and ECE passed. Not replicated under the rule. Over all 8 simulated years
+  it is better in 6/8. The direction is consistent, but no single pre-registered test passes. Still for discussion only.

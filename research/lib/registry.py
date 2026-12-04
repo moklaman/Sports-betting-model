@@ -14,6 +14,9 @@ def row(d) -> str:
     spec, st, res = (read_json(d / f) for f in ("spec.json", "status.json", "results.json"))
     if not spec or not res:
         return f"| {d.name} | | (incomplete: {(st or {}).get('state')}) | | | | | | | | |\n"
+    if res.get("type") == "analysis":
+        return (f"| {spec['id']} | {spec['sport'].upper()} | {spec['hypothesis']} | – | analysis | – | – | – | – | – | "
+                f"{st.get('outcome', '')} |\n")
     if "decision" not in res:
         return (f"| {spec['id']} | {spec['sport'].upper()} | {spec['hypothesis']} | – | baseline | "
                 f"{res['overall']['champion']['n'] if 'overall' in res else ''} | – | – | – | "

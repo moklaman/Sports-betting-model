@@ -1,0 +1,56 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:26:24Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:26:24Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:27:10Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:27:51Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:28:32Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:29:14Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:29:52Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:30:33Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:31:11Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:31:52Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:46:43Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:46:43Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:46:43Z",
+  "arm": "DW_2021",
+  "outcome": "NOT REPLICATED"
+}

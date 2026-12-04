@@ -10,8 +10,8 @@ are `HIST-untimed` (no observation time) and cover a subset of rows.
 | Sport | Champion | Since | Dev rows | Log loss | Brier | ECE | Cal. slope | Production replica (E000) | Market close on market rows (model / market) | Adds information to the market? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | NBA | **availability proxy** (`E009_nba_availability` / `miss1`) | S1 | 4,431 (2022-10 → 2025-12) | 0.6222 | 0.2167 | 0.0109 | 0.949 | 0.6250 (Δ −0.0028, CI97.5 [−0.0054, −0.0001], 3/4 years) | 0.6089 / **0.5888** (n 3,116) | No: stacking Δ +0.0009 [−0.0003, +0.0025] |
-| ATP | production replica (`E000_atp`) | S1 | 23,947 (2016 → 2025) | 0.6123 | 0.2127 | 0.0125 | 0.912 | same | 0.6184 / **0.5945** (n 4,558) | No: Δ −0.0007 [−0.0020, +0.0006] |
-| WTA | **weighted Elo, parameter-neutral** (`E003_wta_welo` / `welo_replace`) | S1 | 9,955 (2023 → 2025) | 0.6329 | 0.2214 | 0.0127 | 0.904 | 0.6352 (Δ −0.0023, CI97.5 [−0.0034, −0.0013], 3/3 years) | 0.6282 / **0.5995** (n 4,493) | No: Δ +0.00001 [−0.0008, +0.0009] |
+| ATP | **WElo + newcomer offset δ 150** (`E020_atp_newcomer` / `welo_new150`) | S2 | 23,947 (2016 → 2025) | 0.6118 | 0.2124 | 0.0128 | 0.908 | 0.6123 (Δ −0.00049, CI98.3 [−0.00099, −0.000007], 9/10 years) | 0.6179 / **0.5945** (n 4,558) | No: Δ −0.0006 [−0.0019, +0.0007] |
+| WTA | **WElo + newcomer offset δ 150** (`E018_wta_newcomer_rating` / `delta150`) | S2 | 9,955 (2023 → 2025) | 0.6314 | 0.2208 | 0.0130 | 0.915 | 0.6352 (vs E003 WElo: Δ −0.00149, CI98.3 [−0.0022, −0.0007], 3/3 years) | 0.6262 / **0.5995** (n 4,493) | No: Δ +0.0001 [−0.0007, +0.0009] |
 
 ## Champion definitions
 
@@ -20,18 +20,29 @@ are `HIST-untimed` (no observation time) and cover a subset of rows.
     play-by-play) due to players absent from the team's previous game.
   - It is 0 at season start and at game-type switches.
   - Builder `research.lib.xbuild:nba_avail`, table `research.lib.nba_players`.
-  - Live use would need the same participation data for 2026-27 (ESPN player box exists from 2026-04). That is a
-    production proposal, not done.
-- **ATP**: `tennis.features.FEATURES` (16), logistic C = 0.5, 24-month window (identical to production).
+  - Live use would need the same input for 2026-27. E021 shows minutes alone (what the ESPN player box carries) are
+    not non-inferior, so per-player box stats are needed. That is a production proposal, not done.
+- **ATP**: production features with `elo_diff`/`selo_diff` replaced by WElo (as WTA), plus the newcomer offset
+  below. Builder `research.lib.xbuild:tennis_welo` with `newcomer_delta=150`; logistic C = 0.5, 24-month window.
+  **Holdout 2026 not consistent** (Δ +0.00013, CI95 [−0.0014, +0.0017]); not proposed for production.
 - **WTA**: production features with `elo_diff`/`selo_diff` replaced by `welo_diff`/`swelo_diff`. These are the same
   overall and surface Elo, but each update is multiplied by the winner's share of games won (WElo; Angelini, Candila &
-  De Angelis 2022). Builder `research.lib.xbuild:tennis_welo`; logistic C = 0.5, 24-month window.
+  De Angelis 2022). In addition, a player first seen after a 180-day burn-in starts at 1500 − 150 (overall, and on each
+  surface the first time she plays it). Builder `research.lib.xbuild:tennis_welo` with `newcomer_delta=150`;
+  logistic C = 0.5, 24-month window.
+  Previous champion: `E003_wta_welo/welo_replace` (S1).
 
 ## Status against "research breakthrough" (PROTOCOL §5)
 
-None. The WTA (WElo) and NBA (availability) improvements are **predictive** gains over the previous champions on
-development data only.
-- Neither beats the market or adds information to the untimed close.
-- Holdout 2026 (single logged reads): WTA **confirmed** (Δ −0.0034, CI95 [−0.0043, −0.0025]); NBA **consistent, not
-  confirmed** (Δ −0.0027, CI95 [−0.0087, +0.0058]).
+None. All champion gains are **predictive** gains on development data.
+- None beats the market or adds information to the untimed close.
+- Holdout 2026 (single logged reads):
+
+  | Candidate | Δ vs production replica | Verdict |
+  |---|---|---|
+  | WTA E003 WElo | −0.0034, CI95 [−0.0043, −0.0025] | confirmed |
+  | WTA E018 WElo + newcomer | −0.0042, CI95 [−0.0058, −0.0024] | confirmed |
+  | NBA E009 availability | −0.0027, CI95 [−0.0087, +0.0058] | consistent, not confirmed |
+  | ATP E020 WElo + newcomer | +0.0001, CI95 [−0.0014, +0.0017] | not consistent |
+
 - Recalibration was tested (E006) and does not help, despite slopes below 1.

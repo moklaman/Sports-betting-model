@@ -1,0 +1,128 @@
+{
+  "exp": "E021_nba_avail_minutes",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "minutes:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "minutes:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "minutes:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "minutes:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "minutes:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "minutes:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "minutes:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "minutes:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:minutes~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:minutes~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 5053,
+          "cut_t": "2024-04-28 19:49:44.100000+00:00",
+          "rows_compared": 5053,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5723,
+          "cut_t": "2025-01-19 02:12:31.200000+00:00",
+          "rows_compared": 5723,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5802,
+          "cut_t": "2025-01-30 00:44:04.200000+00:00",
+          "rows_compared": 5802,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:minutes": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 5053,
+          "cut_t": "2024-04-28 19:49:44.100000+00:00",
+          "rows_compared": 5053,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5723,
+          "cut_t": "2025-01-19 02:12:31.200000+00:00",
+          "rows_compared": 5723,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5802,
+          "cut_t": "2025-01-30 00:44:04.200000+00:00",
+          "rows_compared": 5802,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T02:52:18Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

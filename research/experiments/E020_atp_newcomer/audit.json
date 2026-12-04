@@ -1,0 +1,298 @@
+{
+  "exp": "E020_atp_newcomer",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "std_new150:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "std_new150:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "std_new150:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "std_new150:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "std_new150:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "std_new150:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "std_new150:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "std_new150:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new150:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "welo_new150:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "welo_new150:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new150:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new150:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "welo_new150:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "welo_new150:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new150:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new100:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "welo_new100:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "welo_new100:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new100:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new100:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "welo_new100:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "welo_new100:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "welo_new100:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:std_new150~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:std_new150~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:welo_new150~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:welo_new150~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:welo_new100~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:welo_new100~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 58874,
+          "cut_t": "2018-10-29 00:00:00+00:00",
+          "rows_compared": 58874,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 61077,
+          "cut_t": "2019-08-26 00:00:00+00:00",
+          "rows_compared": 61077,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 71055,
+          "cut_t": "2023-08-28 00:00:00+00:00",
+          "rows_compared": 71055,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:std_new150": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 58874,
+          "cut_t": "2018-10-29 00:00:00+00:00",
+          "rows_compared": 58874,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 61077,
+          "cut_t": "2019-08-26 00:00:00+00:00",
+          "rows_compared": 61077,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 71055,
+          "cut_t": "2023-08-28 00:00:00+00:00",
+          "rows_compared": 71055,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:welo_new150": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 58874,
+          "cut_t": "2018-10-29 00:00:00+00:00",
+          "rows_compared": 58874,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 61077,
+          "cut_t": "2019-08-26 00:00:00+00:00",
+          "rows_compared": 61077,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 71055,
+          "cut_t": "2023-08-28 00:00:00+00:00",
+          "rows_compared": 71055,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:welo_new100": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 58874,
+          "cut_t": "2018-10-29 00:00:00+00:00",
+          "rows_compared": 58874,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 61077,
+          "cut_t": "2019-08-26 00:00:00+00:00",
+          "rows_compared": 61077,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 71055,
+          "cut_t": "2023-08-28 00:00:00+00:00",
+          "rows_compared": 71055,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T02:51:48Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

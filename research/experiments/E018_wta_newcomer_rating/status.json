@@ -1,0 +1,40 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:34:47Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:34:47Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:34:47Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:35:00Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:35:13Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:35:30Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:37:15Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:37:15Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:37:15Z",
+  "arm": "delta150",
+  "outcome": "PROMOTED"
+}

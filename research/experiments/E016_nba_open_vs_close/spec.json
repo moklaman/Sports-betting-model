@@ -1,0 +1,9 @@
+{
+  "id": "E016_nba_open_vs_close",
+  "sport": "nba",
+  "hypothesis": "Analysis (HIST-untimed): does the model add information to the untimed opening line, and does the line move toward the model from open to close?",
+  "arms": {},
+  "arm_hashes": {},
+  "k_configs": 0,
+  "registered_utc": "2026-12-04T02:31:39Z"
+}

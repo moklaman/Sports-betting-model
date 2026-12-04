@@ -1,0 +1,118 @@
+{
+  "id": "E016_nba_open_vs_close",
+  "type": "analysis",
+  "evidence": "HIST-untimed",
+  "E000_nba/champion": {
+    "n": 3113,
+    "market_open_ll": 0.5986576250699536,
+    "market_close_ll": 0.5888045572020956,
+    "model_ll": 0.6133670781008368,
+    "stack_vs_p_mkt_open": {
+      "n": 2640,
+      "d_logloss": 0.0007936520765052219,
+      "ci": [
+        -0.0008864550482037719,
+        0.0031234594329050997
+      ],
+      "w_model_last": 0.1494826306787181
+    },
+    "stack_vs_p_mkt_close": {
+      "n": 2640,
+      "d_logloss": 0.000835512682595168,
+      "ci": [
+        -0.0007372308674773456,
+        0.0029081895839803153
+      ],
+      "w_model_last": -0.037938983871572705
+    },
+    "corr_model_minus_open_vs_move": 0.1658788301405419,
+    "corr_move_multi_book_open": 0.07729612989725332,
+    "n_multi_book_open": 1290,
+    "corr_move_single_book_open": 0.21308644619103792,
+    "n_single_book_open": 1823
+  },
+  "E009_nba_availability/miss1": {
+    "n": 3113,
+    "market_open_ll": 0.5986576250699536,
+    "market_close_ll": 0.5888045572020956,
+    "model_ll": 0.6090017787564079,
+    "stack_vs_p_mkt_open": {
+      "n": 2640,
+      "d_logloss": 1.9371219186805253e-05,
+      "ci": [
+        -0.0016898057611700885,
+        0.0022549518912458005
+      ],
+      "w_model_last": 0.24962258606827858
+    },
+    "stack_vs_p_mkt_close": {
+      "n": 2640,
+      "d_logloss": 0.0008459643154369468,
+      "ci": [
+        -0.0003236127918690779,
+        0.002443125393273312
+      ],
+      "w_model_last": 0.03348931340304481
+    },
+    "corr_model_minus_open_vs_move": 0.19979720558777744,
+    "corr_move_multi_book_open": 0.11399609809701301,
+    "n_multi_book_open": 1290,
+    "corr_move_single_book_open": 0.24394654141304847,
+    "n_single_book_open": 1823
+  },
+  "signed_move": {
+    "note": "mean of sign(logit p_model - logit open) * (logit close - logit open); month-block CI95",
+    "E000_nba/champion": {
+      "thr0.1": [
+        2529,
+        0.0419,
+        [
+          0.0245,
+          0.0633
+        ]
+      ],
+      "thr0.2": [
+        1978,
+        0.0498,
+        [
+          0.0274,
+          0.0758
+        ]
+      ],
+      "thr0.3": [
+        1529,
+        0.0585,
+        [
+          0.0327,
+          0.0887
+        ]
+      ]
+    },
+    "E009_nba_availability/miss1": {
+      "thr0.1": [
+        2490,
+        0.0505,
+        [
+          0.031,
+          0.0737
+        ]
+      ],
+      "thr0.2": [
+        1947,
+        0.0604,
+        [
+          0.0382,
+          0.0875
+        ]
+      ],
+      "thr0.3": [
+        1464,
+        0.0701,
+        [
+          0.0437,
+          0.1023
+        ]
+      ]
+    }
+  }
+}
