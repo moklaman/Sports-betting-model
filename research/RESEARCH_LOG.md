@@ -214,3 +214,23 @@ carries, Game Score needs full box stats).
 **S2 summary.** WTA moves to WElo + newcomer offset (holdout confirmed twice in sequence). ATP's champion is a small
 development gain that the holdout does not support. NBA is unchanged; its production path is blocked on live box
 stats. No candidate adds information to the market, so no research breakthrough.
+
+## S3 (2026-12-04): E022–
+
+**E022 NBA ESPN box path (infrastructure validation, roadmap N9b).** The cached ESPN summaries
+(`data/cache/espn_nba_summary`, 2026-04-10 → now, all final) hold full per-player box lines (MIN, PTS, FG, FT, REB,
+AST, TO, STL, BLK, OREB, DREB, PF). The production parser keeps only minutes, ± and starter, so the P3 blocker was the
+parser, not the data. New research module `research/lib/espn_box.py` (read-only on the cache).
+- ID mapping: ESPN athlete → NBA personId by exact stat line on the 90 games both sources cover (418 athletes, 0
+  conflicts). A name fallback (first initial + surname, one-to-one, rookies excluded via ESPN `experience = 0`) agrees
+  with the stat-line map on 407/407 checked athletes and adds 106. A first draft of the fallback mapped rookies onto
+  veterans with the same key (e.g. Baba Miller → Brandon Miller); this was caught by inspecting the team mismatches
+  and fixed before any outcome was used. 92.5% of 2026-27 minutes map; nearly all the rest are rookies, who correctly
+  start without history.
+- Pre-registered agreement checks, all passed: participation Jaccard 0.993 (≥ 0.98), Game Score r 0.9999 (≥ 0.97),
+  feature r 0.997 with mean absolute difference 3% (≥ 0.95, ≤ 25%), development predictions identical to E009.
+- **Holdout read** (`miss1_ext`, one read, primary logged first), 2026 games with no play-by-play (n 353): Δ −0.0062
+  vs production replica, CI95 [−0.0117, +0.0075]. **Consistent, not confirmed.** All 2026: −0.0038 (E009 without the
+  path: −0.0016). Market rows: market 0.5660, candidate 0.5985.
+- Consequence: proposal P3 is no longer blocked on data. It needs the production ESPN parser to keep the full box line,
+  plus this ID mapping. Still a proposal; production unchanged.

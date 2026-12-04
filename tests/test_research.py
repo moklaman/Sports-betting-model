@@ -42,3 +42,23 @@ def test_parsimony_blocks_tiny_gain_with_added_complexity():
          "d_brier": -1e-5, "a": {"ece": .01}, "b": {"ece": .01}}
     assert not ev.promotion(c, True, "PASS")["promote"]
     assert ev.promotion(c, False, "PASS")["promote"]
+
+
+def test_espn_box_name_key_and_parse():
+    from research.lib import espn_box as eb
+    assert eb.name_key("Darius Acuff Jr.") == eb.name_key("D. Acuff Jr.") == "d acuff"
+    assert eb.name_key("Luka Dončić") == eb.name_key("L. Doncic")
+    assert eb.name_key("De'Andre Hunter") == "d hunter" and eb.name_key("Jimmy Butler III") == "j butler"
+    doc = {"data": {"header": {"id": "1", "season": {"type": 2}, "competitions": [{
+        "date": "2026-11-01T00:00Z", "status": {"type": {"name": "STATUS_FINAL"}},
+        "competitors": [{"team": {"abbreviation": "GS"}, "homeAway": "home"},
+                        {"team": {"abbreviation": "BOS"}, "homeAway": "away"}]}]},
+        "boxscore": {"players": [{"team": {"abbreviation": "GS"}, "statistics": [{
+            "names": ["MIN", "PTS", "FG", "3PT", "FT", "REB", "AST", "TO", "STL", "BLK", "OREB", "DREB", "PF", "+/-"],
+            "athletes": [{"athlete": {"id": "9", "displayName": "A B"}, "starter": True,
+                          "stats": ["30", "20", "8-15", "2-5", "2-2", "5", "4", "1", "1", "0", "1", "4", "2", "+5"]},
+                         {"athlete": {"id": "8", "displayName": "C D"}, "stats": []}]}]}]}}}
+    rows = eb._parse(doc)
+    assert len(rows) == 1 and rows[0]["team"] == "GSW" and rows[0]["side"] == "home" and rows[0]["fga"] == 15
+    doc["data"]["header"]["season"]["type"] = 1          # preseason is dropped
+    assert eb._parse(doc) == []

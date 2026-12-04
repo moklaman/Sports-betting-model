@@ -1,0 +1,17 @@
+{
+  "id": "E022_nba_espn_box_path",
+  "sport": "nba",
+  "type": "analysis",
+  "hypothesis": "The cached ESPN box (full per-player stats) reproduces the play-by-play player table well enough to carry the E009 availability input past May 2026 (roadmap N9b, proposal P3).",
+  "criteria": {
+    "A_participation_jaccard_min": 0.98,
+    "B_gmsc_r_min": 0.97,
+    "C_feature_r_min": 0.95,
+    "C_mad_ratio_max": 0.25,
+    "D_dev_identical": true
+  },
+  "arms": {},
+  "arm_hashes": {},
+  "k_configs": 0,
+  "registered_utc": "2026-12-04T02:59:54Z"
+}

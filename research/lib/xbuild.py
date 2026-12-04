@@ -112,21 +112,46 @@ def tennis_masked(matches: pd.DataFrame, mask_from: str, welo: bool = False, **p
     return tennis_welo(m, **params) if welo else tennis_prod(m, **params)
 
 
+def nba_espn_players(base: pd.DataFrame, prefer_espn: bool = False) -> pd.DataFrame:
+    """ESPN box rows in the player-game layout of nba_players.player_games (gid, pid, team, gmsc).
+
+    Games without play-by-play (frame game_id 'espn<id>') always use ESPN. With prefer_espn=True, games that both
+    sources cover use ESPN instead of play-by-play (validation of the ESPN path only). ESPN athletes are mapped to
+    NBA personIds (espn_box.full_map); unmapped ones keep the key 'e<athlete_id>'."""
+    from . import espn_box as eb
+    from .nba_players import player_games
+    eg = eb.espn_player_games()
+    pairs = eb.overlap_games(base, eg)
+    smap, _ = eb.id_map(pairs, player_games(), eg)
+    mp, _ = eb.full_map(smap, eg, eb.pbp_names(), eb.rookies())
+    eg = eg.assign(pid=[mp.get(a, "e" + a) for a in eg.athlete_id])
+    gid = {"espn" + e: "espn" + e for e in eg.espn_id.unique()}
+    if prefer_espn:
+        gid.update(dict(zip(pairs.espn_id.map(lambda e: "espn" + e), pairs.gid)))
+    eg["gid"] = ("espn" + eg.espn_id).map(gid)
+    eg = eg[eg.gid.isin(set(base.game_id))]
+    return eg[["gid", "pid", "team", "gmsc"]]
+
+
 def nba_avail(games: pd.DataFrame, miss_games: int = 1, top_k: int = 8, alpha: float = 0.15, prior: float = 3.0,
-              roster_games: int = 10, impact: str = "gmsc", **params) -> pd.DataFrame:
+              roster_games: int = 10, impact: str = "gmsc", source: str = "pbp", **params) -> pd.DataFrame:
     """Production NBA features + a pre-game availability proxy built from play-by-play participation.
 
     For team T before a game: roster = players whose latest team is T and who appeared for T in one of T's last
     `roster_games` games. Impact = EWM Game Score (alpha) shrunk by n/(n+prior). Full strength = sum of the top_k
     impacts on the roster; available strength = the same over roster players who appeared in at least one of T's
     last `miss_games` games. loss = full − available (≥ 0). Emits home/away_avail_loss and
-    avail_loss_diff = away_loss − home_loss (positive favours home). The first game of a team's season, and the first after a game-type switch
-    (regular -> play-in -> playoffs), get 0.
+    avail_loss_diff = away_loss − home_loss (positive favours home). source="pbp" uses play-by-play only (E009);
+    "ext" adds the ESPN box for games without play-by-play; "espn_pref" also uses ESPN where both exist.
+    The first game of a team's season, and the first after a game-type switch (regular -> play-in -> playoffs), get 0.
     One chronological pass: read state -> emit -> update with the finished game's participation."""
     from .nba_players import player_games
     base = nba_prod(games, **params)
     pg = player_games()
     pg = pg[pg.gid.isin(set(base.game_id))]
+    if source in ("ext", "espn_pref"):    # add the ESPN box path for games without play-by-play (roadmap N9b)
+        ex = nba_espn_players(base, prefer_espn=source == "espn_pref")
+        pg = pd.concat([pg[~pg.gid.isin(set(ex.gid))][["gid", "pid", "team", "gmsc"]], ex], ignore_index=True)
     if impact == "minutes":          # live-feasible variant: value = minutes played (ESPN box has minutes)
         from .nba_players import player_stints
         st = player_stints()[["gid", "pid", "team", "sec_on"]]

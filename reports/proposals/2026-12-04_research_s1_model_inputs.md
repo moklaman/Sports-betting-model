@@ -50,10 +50,16 @@ the untimed close, so **none is evidence of a betting edge**. They are probabili
   - Development (E009): Δ −0.0028, CI97.5 [−0.0054, −0.0001], 3/4 years.
   - Holdout Jan–Jun 2026: Δ −0.0027, CI95 [−0.0087, +0.0058]. Consistent, not confirmed.
   - Variants (E013) give no further gain.
-- **Blocker:** the feature comes from cdn.nba.com play-by-play, which stops in May 2026. Live use needs the same
-  signal for 2026-27. E021 tested the only signal the ESPN player box is known to carry (minutes): it was not
-  non-inferior to Game Score (+0.0006, upper CI +0.0017). So live use needs per-player box stats (points, rebounds,
-  assists, shots, free throws, turnovers). Until that path exists and is validated, the input is 0 for 2026-27 games.
+- **Live data path (S3, E022):** the minutes-only signal was not enough (E021), but the cached ESPN summaries already
+  hold the full per-player box line. Game Score built from them agrees with the play-by-play table on the 90 games
+  both sources cover (r 0.9999; feature r 0.997). ESPN athletes are mapped to NBA ids by stat line, then by name
+  (`research/lib/espn_box.py`).
+- **Holdout with the ESPN path** (2026 games without play-by-play, n 353, single read): Δ −0.0062, CI95
+  [−0.0117, +0.0075]. Consistent with development, not confirmed.
+- **What approval would change:** the production ESPN summary parser would keep the full box line, and `nba/features`
+  would gain `avail_loss_diff` (one extra input to the NBA logistic). Prospective test: paired log-loss difference on
+  NBA games settled after approval, CI90 below 0 after ≥ 1,000 games (about one season), plus the claim ladder for
+  anything market-related. The market stays far ahead (0.566 vs 0.599 on 2026 rows).
 
 ## P4. ATP: inputs for ESPN rows that lack rank, serve and BP data (for discussion, did not pass)
 

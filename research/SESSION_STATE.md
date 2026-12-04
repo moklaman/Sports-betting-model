@@ -1,15 +1,15 @@
 # Session state (checkpoint; read this first on restart)
 
-Updated: 2026-12-04, end of the S2 write-up (S3 starting).
+Updated: 2026-12-04, session S3 in progress.
 
 | Field | Value |
 |---|---|
-| Last completed experiment | E021. S1: E000–E013 plus 2 holdout reads; S2: E014–E021 plus 2 holdout reads |
+| Last completed experiment | E022 (NBA ESPN box path, accepted). S1: E000–E013; S2: E014–E021; S3: E022 |
 | Current experiment | S3: none running |
 | Champions | NBA `E009_nba_availability/miss1` · ATP `E020_atp_newcomer/welo_new150` (holdout not consistent) · WTA `E018_wta_newcomer_rating/delta150` (`champions.json`) |
 | Best validated results | WTA WElo + newcomer: holdout **confirmed** Δ −0.0042 [−0.0058, −0.0024] vs production. NBA availability: holdout consistent Δ −0.0027 (CI spans 0). None adds information to the market |
-| Holdout accesses | 4 (E009 NBA, E003 WTA, E018 WTA, E020 ATP). Those arms may not be read again (`HOLDOUT_LOG.md`) |
-| Next experiments | 1. N9b: per-player box stats from cached ESPN summaries (live path for P3). 2. A2d: ATP regime model trained on masked rows. 3. W9: WTA level-weighted K. See `RESEARCH_ROADMAP.md` |
+| Holdout accesses | 5 (E009 NBA, E003 WTA, E018 WTA, E020 ATP, E022 NBA ESPN path). Those arms may not be read again (`HOLDOUT_LOG.md`) |
+| Next experiments | 1. A2d: ATP regime model trained on masked rows. 2. W9: WTA level-weighted K. 3. N8: longer early-fold window. See `RESEARCH_ROADMAP.md` |
 | Proposals for the user | `reports/proposals/2026-12-04_research_s1_model_inputs.md` (P1 updated to WElo + newcomer); production unchanged |
 | Research breakthroughs | none (no candidate shows value against the market) |
 

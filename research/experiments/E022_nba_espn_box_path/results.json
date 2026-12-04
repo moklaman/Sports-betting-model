@@ -1,0 +1,56 @@
+{
+  "id": "E022_nba_espn_box_path",
+  "type": "analysis",
+  "evidence": "HIST-timed",
+  "overlap_games": 90,
+  "overlap_feature_rows": 76,
+  "id_map_stat": {
+    "espn_rows": 1982,
+    "paired_rows": 1912,
+    "athletes_mapped": 418,
+    "conflicts": 0
+  },
+  "id_map_name": {
+    "name_checked_vs_stat": 407,
+    "name_agree": 407,
+    "rookies_skipped": 59,
+    "name_added": 106,
+    "name_dropped_shared": 0
+  },
+  "unmatched_rows": {
+    "pbp_only": 9,
+    "espn_only": 5,
+    "pbp_only_mean_gmsc": -0.4
+  },
+  "checks": {
+    "A_participation_jaccard": 0.9929683576092416,
+    "B_gmsc_r": 0.9999279952546649,
+    "C_feature_r": 0.9974870753377199,
+    "C_mad_ratio": 0.025521378877993554,
+    "D_dev_identical": true
+  },
+  "passed": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+  },
+  "accepted": true,
+  "coverage": {
+    "2025-26 pbp": {
+      "n": 1198,
+      "share_nonzero": 0.9499165275459098,
+      "mean_abs": 10.070854067033412
+    },
+    "2026 espn-only": {
+      "n": 353,
+      "share_nonzero": 0.886685552407932,
+      "mean_abs": 7.690738537310696
+    },
+    "2026-27": {
+      "n": 322,
+      "share_nonzero": 0.9099378881987578,
+      "mean_abs": 7.997413444190259
+    }
+  }
+}

@@ -20,8 +20,9 @@ are `HIST-untimed` (no observation time) and cover a subset of rows.
     play-by-play) due to players absent from the team's previous game.
   - It is 0 at season start and at game-type switches.
   - Builder `research.lib.xbuild:nba_avail`, table `research.lib.nba_players`.
-  - Live use would need the same input for 2026-27. E021 shows minutes alone (what the ESPN player box carries) are
-    not non-inferior, so per-player box stats are needed. That is a production proposal, not done.
+  - From May 2026 the same input comes from the cached ESPN box (`source="ext"`, `research/lib/espn_box.py`;
+    E022: agreement r 0.997 on overlap games; holdout on ESPN-only games Δ −0.0062, consistent, not confirmed).
+    Production use is proposal P3, not done.
 - **ATP**: production features with `elo_diff`/`selo_diff` replaced by WElo (as WTA), plus the newcomer offset
   below. Builder `research.lib.xbuild:tennis_welo` with `newcomer_delta=150`; logistic C = 0.5, 24-month window.
   **Holdout 2026 not consistent** (Δ +0.00013, CI95 [−0.0014, +0.0017]); not proposed for production.

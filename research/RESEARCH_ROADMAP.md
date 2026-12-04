@@ -15,7 +15,7 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | N6a | Availability variants (top-5/10, split) | — | done (E013, rejected) |
 | N6b | Availability v2: impact from on/off plus-minus (stints from substitutions) | Game Score ignores defence | done (E015, rejected: on/off too noisy) |
 | N9a | Minutes-only availability (what the live ESPN box has) | Proposal P3 blocker | done (E021, not non-inferior: box stats needed) |
-| N9b | Live box stats: check whether cached ESPN summaries (`data/cache/`) hold per-player PTS/REB/AST/FG/FT/TOV for 2026-04 → now; if so, build Game Score from them and test agreement with the play-by-play table on the overlap (Apr–May 2026) | Proposal P3 blocker | next (infrastructure, no new collection) |
+| N9b | Live box stats from cached ESPN summaries (full box line exists) | Proposal P3 blocker | done (E022, accepted: agreement r 0.997; holdout on ESPN-only games Δ −0.0062, consistent, not confirmed) |
 | N10 | Line-move hypothesis (E016): an early snapshot moves toward the model by the close | E016 `HIST-untimed` +0.04–0.07 logit | queued (prospective archive only) |
 | N7 | Playoff-specific handling | Playoff log loss 0.655 | queued (n = 250, low power) |
 | N8 | Longer training window for early folds (window = max(730 d, 2 seasons)) | 2022-23 trains on one season | queued |
@@ -54,5 +54,5 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 - **Holdout (4 reads):** WTA WElo confirmed; WTA WElo + newcomer confirmed; NBA availability consistent, not
   confirmed; ATP E020 not consistent (`HOLDOUT_LOG.md`). None may be read again. A new candidate gets its own single read.
 - **Proposals for the user:** `reports/proposals/2026-12-04_research_s1_model_inputs.md` (P1 WTA WElo +
-  newcomer offset; P2 WTA data fix; P3 NBA availability, blocked on live box stats; P4 ATP regime, did not pass). Production stays frozen until
+  newcomer offset; P2 WTA data fix; P3 NBA availability, live path validated (E022); P4 ATP regime, did not pass). Production stays frozen until
   the user approves.

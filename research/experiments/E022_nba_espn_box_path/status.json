@@ -1,0 +1,5 @@
+{
+  "state": "done",
+  "outcome": "ACCEPTED: jaccard 0.993, r_gmsc 1.000, r_feat 0.997, mad 0.03, dev identical True",
+  "history": []
+}
