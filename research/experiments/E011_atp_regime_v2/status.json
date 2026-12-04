@@ -1,0 +1,76 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:00:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:00:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:00:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:01:09Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:01:11Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:01:55Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:02:37Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:02:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:21Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:22Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:23Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:03:23Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:03:25Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:17:53Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:17:53Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:17:53Z",
+  "arm": "DW_2025",
+  "outcome": "REJECTED"
+}

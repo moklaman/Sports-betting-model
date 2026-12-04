@@ -115,3 +115,39 @@ of 2025, and each year was predicted with monthly refits as production would.
 **E010 ATP gradient boosting.** Default +0.0110 and conservative +0.0054 (1/10 years better). **Rejected.**
 HistGradientBoosting on 24-month windows (~5k rows) is far worse than the logistic. WTA (smaller data) is
 deprioritised.
+
+## S1 (continued): E012, E013 and the first holdout reads
+
+**E012 WTA WElo variants and K control** (k = 4).
+- No variant beats the champion. Best was share²: Δ −0.0004 [−0.0015, +0.0008]. **Rejected.**
+- **Control result:** standard Elo with K × 0.6 (the average effective K of WElo) is about 0.002 *worse* than WElo, and
+  matches the production replica. E003's gain is therefore margin information, not a smaller K.
+
+**E013 NBA availability variants** (top-5, top-10, home/away split; k = 3).
+- None beats top-8. Best was top-10: Δ +0.0001. **Rejected.**
+- The promoted setting is not a knife-edge optimum. This was the second experiment on this feature family; forking
+  paths are noted, and the holdout read is the check.
+
+**Holdout reads** (`HOLDOUT_LOG.md`; one read per candidate; primary metric logged before predicting).
+- **WTA WElo: confirmed.** All 2026 (n 4,049): Δ −0.0034, CI95 [−0.0043, −0.0025], better in 11/12 months.
+- **NBA availability: consistent, not confirmed.** On play-by-play-covered Jan–Jun 2026 (n 799): Δ −0.0027,
+  CI95 [−0.0087, +0.0058].
+- Both models remain far behind the 2026 market: WTA 0.608 vs 0.581; NBA 0.601 vs 0.566 (single-book close).
+- **Neither is a research breakthrough** (PROTOCOL §5): neither shows value against the market.
+- Proposals for production are in `reports/proposals/2026-12-04_research_s1_model_inputs.md` (user approval
+  required).
+
+**E011 ATP ESPN-regime follow-up** (4 simulated years; k = 2).
+
+| Arm | Pooled Δ | CI97.5 | By year |
+|---|---|---|---|
+| DW (D + WElo) | −0.00246 | [−0.0047, −0.0005] | 2022 −0.0057, 2023 +0.0003, 2024 −0.0027, 2025 −0.0019 |
+| D | −0.00211 | [−0.0043, −0.0002] | — |
+
+- DW's ΔBrier is −0.0010. **Rejected** on criterion 3b: ECE 0.0158 against an allowed 0.0153 (production 0.0103 +
+  0.005).
+- In the regime, production is *under*-confident (slope 1.12) and D/DW are *over*-confident (0.93), so log loss and
+  ECE disagree.
+- On the fresh years alone (2022–23), DW gives −0.0027 [−0.0067, +0.0004].
+- The rule is applied as written. The finding is still useful for production. Neutral fills of the missing rank cost
+  0.004–0.011 log loss, and a model without rank recovers about 0.002–0.0025 of that.

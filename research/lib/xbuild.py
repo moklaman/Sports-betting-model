@@ -30,7 +30,7 @@ def _games(score) -> tuple[int, int] | None:
 
 
 def tennis_welo(matches: pd.DataFrame, dedupe: bool = False, surf_w: float = 0.5, weight: str = "games",
-                **params) -> pd.DataFrame:
+                share_exp: float = 1.0, k_scale: float = 1.0, **params) -> pd.DataFrame:
     """Production features + weighted Elo (Angelini, Candila & De Angelis 2022, EJOR): the K-factor update of the
     winner/loser is multiplied by the winner's share of games (weight="games") or sets ("sets"), so a narrow win
     moves ratings less than a rout. Emits welo_diff, swelo_diff (surface), p_welo (blend surf_w)."""
@@ -52,8 +52,11 @@ def tennis_welo(matches: pd.DataFrame, dedupe: bool = False, surf_w: float = 0.5
             sets = re.findall(r"(\d+)-(\d+)", re.sub(r"\(\d+\)", "", str(r.score)))
             sw = sum(int(x) > int(y) for x, y in sets)
             share = sw / len(sets) if sets else 1.0
+        elif weight == "none":                    # control: standard Elo (optionally with a scaled K)
+            share = 1.0
         else:
             share = g[0] / (g[0] + g[1]) if g else 1.0
+        share = k_scale * share ** share_exp
         win, lose = (a, b) if r.y == 1 else (b, a)
         p_w = expected(elo[win], elo[lose])
         elo[win] += k_decay(n_all[win]) * (1 - p_w) * share

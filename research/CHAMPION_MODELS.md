@@ -32,5 +32,6 @@ are `HIST-untimed` (no observation time) and cover a subset of rows.
 None. The WTA (WElo) and NBA (availability) improvements are **predictive** gains over the previous champions on
 development data only.
 - Neither beats the market or adds information to the untimed close.
-- Neither has been read on the holdout.
+- Holdout 2026 (single logged reads): WTA **confirmed** (Δ −0.0034, CI95 [−0.0043, −0.0025]); NBA **consistent, not
+  confirmed** (Δ −0.0027, CI95 [−0.0087, +0.0058]).
 - Recalibration was tested (E006) and does not help, despite slopes below 1.

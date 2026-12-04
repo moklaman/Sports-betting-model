@@ -1,0 +1,44 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T02:00:40Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:00:40Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:00:40Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:00:53Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:01:07Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T02:01:22Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:01:42Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T02:03:45Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T02:03:45Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T02:03:45Z",
+  "arm": "welo_k1.25",
+  "outcome": "REJECTED"
+}

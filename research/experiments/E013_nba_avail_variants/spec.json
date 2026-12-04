@@ -1,0 +1,134 @@
+{
+  "id": "E013_nba_avail_variants",
+  "sport": "nba",
+  "hypothesis": "Rotation depth (top-5 / top-10) or separate home/away inputs improve the availability proxy",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
+      }
+    },
+    "top5": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1,
+        "top_k": 5
+      }
+    },
+    "top10": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1,
+        "top_k": 10
+      }
+    },
+    "split": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "home_avail_loss",
+          "away_avail_loss"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "b6c0306f9e09",
+    "top5": "4a7dbf4343bf",
+    "top10": "e87b9b4dcfcf",
+    "split": "3f825177d766"
+  },
+  "k_configs": 3,
+  "adds_complexity": {
+    "top5": false,
+    "top10": false,
+    "split": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T02:04:26Z",
+  "git": "81637c0",
+  "champion_from": "E009_nba_availability"
+}
