@@ -72,3 +72,7 @@ the untimed close, so **none is evidence of a betting edge**. They are probabili
 - **S2 replication (E014):** the frozen E011 specification on untouched years 2018–21 gave Δ −0.0015, CI95
   [−0.0034, +0.0002], better in 3/4 years, and ECE passed. Not replicated under the rule. Over all 8 simulated years
   it is better in 6/8. The direction is consistent, but no single pre-registered test passes. Still for discussion only.
+- **Data-path option (S3, needs approval):** rank is the strongest ATP input (standardised coefficient +0.37,
+  above Elo's +0.31). The ESPN rankings endpoint is not wired, and calling it on a schedule would be a new external
+  collection, so it is not attempted. If approved, weekly ranking snapshots would let 2026+ rows carry a real rank
+  instead of a neutral fill. That probably addresses the regime cost more directly than any model change.

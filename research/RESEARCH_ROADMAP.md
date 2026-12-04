@@ -28,8 +28,9 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | A2 | ESPN regime robustness | 2026 has no rank/serve/BP | done (E004, rejected; arm D −0.0020 [−0.0043, +0.0003], 2/2 years) |
 | A2b | D + WElo under the regime, 4 simulated years | E004 D, E003 ATP both near the bar | done (E011, rejected on ECE only: −0.0025 [−0.0047, −0.0005]) |
 | A2c | Regime replication of E011 DW on untouched years 2018–21 | E011 failed on ECE only | done (E014, not replicated: −0.0015 [−0.0034, +0.0002], 3/4 years) |
-| A2d | Regime model trained on masked training rows (simulate the ESPN regime inside the training window) | E011/E014 direction 6/8 years; production under-confident in the regime | next |
+| A2d | Regime model without the stale serve inputs (DWS) | E011/E014 DW over-confident | done (E023, rejected: worse than DW in 7/8 years; serve inputs still informative) |
 | A6 | Newcomer offset + WElo | WTA E018 | done (E020, **promoted** on dev −0.0005; holdout not consistent) |
+| A7 | Live ATP rankings for ESPN-regime rows (ESPN rankings endpoint; not wired) | `log_rank_ratio` is the strongest ATP input (standardised coef +0.37 vs Elo +0.31, 2021-22 fit); its absence costs 0.004–0.011 | **needs user approval** (new external collection); listed in proposal P4 |
 | A3 | Recalibration | Slope 0.91 | done (E006, rejected) |
 | A4 | Level-specific terms (250 vs Slam), qualifier/cold-start handling | 250-level 0.651; cold start excluded from eval | queued |
 | A5 | Gradient boosting | Interactions | done (E010, rejected: +0.005) |
@@ -46,6 +47,7 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | W8 | Newcomer starting rating | Cold-start players are over-rated at 1500 | done (E017 invalid design; E018 **promoted**, holdout confirmed; E019 grid: optimum 150–200) |
 | W9 | Tournament-level-weighted K (125/ITF-level results count less) | `E` level 0.645 | queued |
 | W10 | Fitness inside the model (retirement; confidence after a layoff) | E024: the live layer helps WTA | done (E025: passed model-only, not adopted: no better than champion + live layer; amendment A1) |
+| W11 | Games-played fatigue proxy (WTA has no minutes) | — | deprioritised: ATP `minutes7_diff` carries almost no weight (standardised coef −0.02) |
 | W6 | Gradient boosting | — | deprioritised (ATP result E010) |
 
 ## Cross-sport / infrastructure

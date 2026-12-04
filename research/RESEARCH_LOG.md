@@ -257,3 +257,14 @@ its fixed constants to development predictions:
   double-count the fitness effect.
 - The promotion was reverted (WTA champion stays E018), and **protocol amendment A1** was added: fitness-type
   challengers are compared with champion + layer. The amendment only makes promotion harder.
+
+**E023 ATP regime without serve inputs (roadmap A2d): rejected.** Hypothesis: under the simulated ESPN regime the
+serve-derived inputs (`logit_p_sr`, `bp_save_diff`, `bp_conv_diff`) freeze at pre-regime values and cause DW's
+over-confidence. DWS = DW without them; 8 simulated years (2018–25); k = 4 (the fourth regime hypothesis on these
+years).
+- DWS vs production in the regime: Δ −0.0011, CI98.75 [−0.0029, +0.0009]. Fails criterion 1.
+- DWS vs DW: +0.0010, CI95 [+0.00001, +0.0019], worse in 7/8 years. Calibration slope unchanged (0.932 vs 0.930).
+  The stale serve inputs still carry information, and they are not the source of the over-confidence.
+- Descriptive only (not a pre-registered test): DW vs production over all 8 simulated years is −0.0020, CI95
+  [−0.0033, −0.0008], 6/8 years. P4 stays "for discussion". The better lever is a real rank for 2026+ rows (A7, needs
+  approval).
