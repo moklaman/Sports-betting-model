@@ -8,6 +8,7 @@ from markets import prospective as pr
 from scripts import collect_odds as co
 
 T0 = pd.Timestamp("2026-12-04T00:00:00Z")
+AFTER = T0 + pd.Timedelta(hours=3)      # evaluation time once the event has started
 
 
 @pytest.fixture()
@@ -64,10 +65,10 @@ def _predict(db, decision="2026-12-03T20:00:00Z", price=2.2):
 def test_close_is_strictly_after_decision_and_never_the_decision_price(db):
     oa.write_snapshots(snap("2026-12-03T20:00:00Z", 240, 2.0, 1.9))      # decision snapshot
     _predict(db)
-    assert pr.evaluate().p_close.isna().all()                             # no later snapshot -> no CLV
+    assert pr.evaluate(now=AFTER).p_close.isna().all()                             # no later snapshot -> no CLV
     oa.write_snapshots(snap("2026-12-03T23:55:00Z", 5, 1.9, 2.0))         # later = close
     oa.write_snapshots(snap("2026-12-04T00:10:00Z", -10, 1.5, 2.8))       # in-play: must be ignored
-    e = pr.evaluate()
+    e = pr.evaluate(now=AFTER)
     p_close = (1 / 1.9) / (1 / 1.9 + 1 / 2.0)
     assert abs(e.p_close.iloc[0] - p_close) < 0.01                        # Shin ~ proportional at low margin
     assert abs(e.clv_pct.iloc[0] - (2.2 * e.p_close.iloc[0] - 1)) < 1e-9
@@ -80,10 +81,34 @@ def test_results_void_and_profit(db):
     _predict(db)
     with pr._con() as con:
         con.execute("INSERT INTO results VALUES ('E1','nba','Home','final',0,NULL,'x','espn','')")
-    e = pr.evaluate()
+    e = pr.evaluate(now=AFTER)
     assert e.result.iloc[0] == "W" and abs(e.profit_units.iloc[0] - 1.2) < 1e-9
 
 
 def test_tennis_set_counting():
     assert pr._sets_completed([6, 3], [4, 1]) == 1 and pr._sets_completed([7, 2], [6, 0]) == 1
     assert pr._sets_completed([3], [2]) == 0
+
+
+def test_close_is_not_reported_before_the_start(db):
+    oa.write_snapshots(snap("2026-12-03T20:00:00Z", 240, 2.0, 1.9))
+    _predict(db)
+    oa.write_snapshots(snap("2026-12-03T23:00:00Z", 60, 1.9, 2.0))
+    assert pr.evaluate(now=T0 - pd.Timedelta(minutes=30)).p_close.isna().all()   # provisional -> withheld
+    assert pr.evaluate(now=AFTER).p_close.notna().all()
+
+
+def test_later_snapshot_without_sharp_quote_keeps_sharp_close(db):
+    oa.write_snapshots(snap("2026-12-03T20:00:00Z", 240, 2.0, 1.9))
+    _predict(db)
+    oa.write_snapshots(snap("2026-12-03T23:00:00Z", 60, 1.9, 2.0))                  # last sharp quote
+    oa.write_snapshots(snap("2026-12-03T23:55:00Z", 5, 1.8, 2.1, book="sportsbet", sharp=0))
+    e = pr.evaluate(now=AFTER)
+    assert e.close_book.iloc[0] == "pinnacle" and e.close_lead_min.iloc[0] == 60 and e.near_close.iloc[0] == 0
+
+
+def test_near_close_flag(db):
+    oa.write_snapshots(snap("2026-12-03T20:00:00Z", 240, 2.0, 1.9))
+    _predict(db)
+    oa.write_snapshots(snap("2026-12-03T23:45:00Z", 15, 1.9, 2.0))
+    assert pr.evaluate(now=AFTER).near_close.iloc[0] == 1

@@ -3,10 +3,11 @@
   python -m scripts.prospective_report                 # the current ISO week (UTC)
   python -m scripts.prospective_report --week 2026-W49
 
-Evidence labels (never "profitable" on a small sample):
-  INSUFFICIENT  < 50 settled paper bets
-  EXPLORATORY   50-199 settled paper bets (CLAUDE.md: >= 200 bets of live CLV before trusting anything)
-  PRELIMINARY   >= 200 settled bets: prospective out-of-sample, but still read the 90% intervals
+Evidence labels (CLAUDE.md "Evidence and claims protocol"), counted on paper bets with an INDEPENDENT near close
+(a strictly later pre-match sharp snapshot observed <= 30 min before the start, read after the start):
+  INSUFFICIENT  < 50
+  EXPLORATORY   50-199
+  PRELIMINARY   >= 200 (still not an approved strategy; CONFIRMED needs >= 1,000 and the user's decision)
 """
 from __future__ import annotations
 
@@ -43,8 +44,13 @@ def pct(v):
 def bet_summary(b: pd.DataFrame) -> dict:
     s = b[b.result.isin(["W", "L"])].sort_values("commence_utc")
     c = b[b.p_close.notna()]
-    out = {"paper_bets": len(b), "settled": len(s), "evidence": label(len(s)),
-           "with_close": len(c), "missing_close": int(b.p_close.isna().sum())}
+    near = c[c.near_close == 1]
+    out = {"paper_bets": len(b), "settled": len(s), "evidence": label(len(near)),
+           "with_close": len(c), "near_close": len(near), "missing_close": int(b.p_close.isna().sum())}
+    if len(near):   # headline: independent close observed <= 30 min before the start
+        lo, hi = boot_ci(near.clv_pct.values)
+        out.update(near_avg_clv=near.clv_pct.mean(), near_avg_clv_ci90=f"[{pct(lo)}, {pct(hi)}]",
+                   near_avg_clv_logodds=round(near.clv_logodds.mean(), 4))
     if len(c):
         lo, hi = boot_ci(c.clv_pct.values)
         out.update(avg_clv=c.clv_pct.mean(), avg_clv_ci90=f"[{pct(lo)}, {pct(hi)}]", median_clv=c.clv_pct.median(),
@@ -64,7 +70,7 @@ def bet_summary(b: pd.DataFrame) -> dict:
 
 
 def fmt_row(d: dict) -> dict:
-    return {k: (pct(v) if k in ("avg_clv", "median_clv", "roi", "avg_ev") else
+    return {k: (pct(v) if k in ("avg_clv", "median_clv", "roi", "avg_ev", "near_avg_clv") else
                 f"{v:.1%}" if k.startswith("pct_") and v == v else v) for k, v in d.items()}
 
 
@@ -91,8 +97,10 @@ def report(week: str | None = None) -> str:
     L = [f"# Prospective odds & paper-trading report, {wk}",
          f"Window {start:%Y-%m-%d} → {end:%Y-%m-%d} UTC · generated {oa.iso(now)} · production rules unchanged · "
          "paper only, no real bets.\n",
-         "Evidence labels: INSUFFICIENT < 50 settled bets · EXPLORATORY 50–199 · PRELIMINARY ≥ 200. "
-         "No label here means 'profitable'. ROI and CLV intervals are 90% bootstrap.\n"]
+         "Evidence labels (bets with an independent close ≤ 30 min before the start): INSUFFICIENT < 50 · "
+         "EXPLORATORY 50–199 · PRELIMINARY ≥ 200. No label here means 'profitable' or 'approved'; CONFIRMED needs "
+         "≥ 1,000 and a user decision (CLAUDE.md). Headline CLV = `near_avg_clv`; `avg_clv` includes earlier proxy "
+         "closes. ROI and CLV intervals are 90% bootstrap. Evidence class: LIVE (prospective, timestamped).\n"]
     for title, mask_p, mask_s in (("This week", lambda d: in_wk(d.commence_utc), lambda d: in_wk(d.commence_utc)),
                                   ("To date (all weeks)", lambda d: d.index == d.index, lambda d: d.index == d.index)):
         L.append(f"## {title}\n")

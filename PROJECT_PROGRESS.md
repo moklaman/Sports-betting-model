@@ -1,5 +1,30 @@
 # Project progress
 
+## 2026-12-04: multi-agent workflow audit
+
+- Full findings: `reports/agent_workflow_audit.md`. It lists 11 contradictions, 6 hand-off issues, the evidence
+  classes, the claim ladder and the CLV definition.
+- **`CLAUDE.md`** changes:
+  - a "Current status" block (no approved strategy; market beats the models; holdout −8.4u over 151 bets);
+  - rule 9 (cache staleness and the credit reserve);
+  - rules 10–11 (evidence classes and claim ladder);
+  - an "Evidence and claims protocol" section (classes, ladder, frozen production with dated proposals, canonical
+    CLV);
+  - an agent workflow table with one owner per output file.
+- **Agent briefs:** all four were rewritten or edited to match.
+  - auditor: verdicts are now LOG AS PAPER / LOG WITH WARNINGS / BLOCK; it gains `Write` and owns
+    `reports/audit/latest.md` and CLV; it has a claim veto.
+  - market-analyst: outputs are candidates only, it follows the credit reserve, and it makes no CLV/ROI claims.
+  - data-scout: owns collection health.
+  - modeler: corrected the NBA residual fact; production is frozen; no re-optimising history.
+- **CLV evaluation** (`markets/prospective.py`, evaluation only):
+  - no close is read before the event starts;
+  - the fair close is the last later snapshot that has a sharp quote;
+  - one devig per decision;
+  - a `near_close` flag (≤ 30 min); the weekly report's label counts near closes.
+- **Tests:** 3 new prospective tests plus `tests/test_agent_briefs.py` (doc ↔ code consistency). 50 pass.
+- **Unchanged:** production models, `MODEL_WEIGHT`, `MIN_EV`, gates, staking and all data.
+
 ## 2026-12-03: prospective odds collection and CLV paper trading
 
 ### Phase 1 audit (against commit 05a10a8)
