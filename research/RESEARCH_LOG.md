@@ -258,7 +258,7 @@ its fixed constants to development predictions:
 - The promotion was reverted (WTA champion stays E018), and **protocol amendment A1** was added: fitness-type
   challengers are compared with champion + layer. The amendment only makes promotion harder.
 
-**E023 ATP regime without serve inputs (roadmap A2d): rejected.** Hypothesis: under the simulated ESPN regime the
+**E023 ATP regime without serve inputs (roadmap A2d): rejected** (audit PASS). Hypothesis: under the simulated ESPN regime the
 serve-derived inputs (`logit_p_sr`, `bp_save_diff`, `bp_conv_diff`) freeze at pre-regime values and cause DW's
 over-confidence. DWS = DW without them; 8 simulated years (2018–25); k = 4 (the fourth regime hypothesis on these
 years).
