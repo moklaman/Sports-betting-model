@@ -1,5 +1,7 @@
 # ATP market-residual backtest (20261203T211110Z)
 
+> **Evidence class: HIST-untimed.** Historical prices with no observation time (tennis-data.co.uk, ESPN open/close). CLV here is mechanical and is **not** independent CLV evidence; ROI is a hypothesis test, not a validated edge. No strategy is approved for deployment (CLAUDE.md).
+
 Taken odds = Bet365 (proxy; tennis-data has no opening line). Close = Pinnacle (Shin devig), else Betfair Exchange net of 5% commission (Shin) - tennis-data has no Pinnacle after Jan 2026. CLV is near-mechanical here (both prices are near-close) - judge by net units.
 
 ## Probability scores (OOS, matches with a sharp close)

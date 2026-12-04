@@ -88,3 +88,35 @@ briefs. The suite has 50 tests in total, all passing.
   remaining-credit check does refresh from the `/sports` headers each pass. Logging them needs a code change in
   the scan path, which is out of scope here.
 - `markets/clv.py` is left as is (legacy).
+
+## Post-implementation verification and fixes (2026-12-04)
+
+A code-level verification of `bf6a33b` (with probes on scratch databases) found defects and some inaccurate
+statements above. All are fixed in the follow-up commit.
+
+**Corrections to this report**
+
+| Earlier statement | What was actually true | Fix |
+|---|---|---|
+| §5 "fair close = last later snapshot that has a sharp quote" | It took the last snapshot with any sharp row, valid or not. A later one-sided or out-of-range quote erased the close. | `closing_benchmarks` now takes the latest snapshot whose sharp quote survives the devig |
+| §5 "Pooled decisions … devigged together" | The old code duplicated rows, so the devig *skipped* the market. CLV went missing; prices were not mixed. | Unchanged; one devig per decision and per fetch |
+| C1 resolved: "every output shows snapshot age" | Docs only; `find_edges` printed neither the snapshot time nor its age | The scan report now shows `snapshot_utc`, age and a STALE banner (> 15 min) |
+| C5 resolved: "one ladder" | `final_model_recommendation.md` and `docs/COLLECTOR_SETUP.md` still gave other thresholds | Both updated; the consistency test now scans them |
+| H6 resolved: "one owner per file" | Both modeler and auditor wrote `reports/<sport>/latest.md`; the weekly report had up to three writers | `run_backtest --out`; the auditor writes only `reports/audit/`; the scheduled job alone writes the weekly report |
+| H4 framed as an improvement | Adding `Write` widened what the auditor can change, and the restriction was instruction-only | `config/frozen_manifest.json` plus `tests/test_frozen.py`: any edit to frozen production files fails the suite |
+
+**CLV defects fixed** (`markets/prospective.py`)
+
+| Defect | Fix |
+|---|---|
+| Betfair fallback differed: the decision averaged all Betfair exchanges; the close used AU, then EU | `sharp_fair` uses the decision rule (Pinnacle, else the Betfair mean). Books come from `config/collection.json` (now including `betfair_ex_uk`). Tests check both sides return the same probability and that the config lists every exchange. |
+| Lead was measured from the start recorded at decision; a negative lead counted as a near close | Lead is measured from the **latest known start** (commence on the latest fetch); near close needs 0 < lead ≤ 30 min; "started" and "pre-match" use the same start |
+| Void bets counted toward the ladder | `ladder_n` excludes VOID |
+| A cached `/sports` call could log a quota up to 4 min old | `/sports` (free) is fetched fresh every pass |
+| Manual `find_edges` calls were missing from `fetch_log` | Fresh paid calls are logged as `manual`. They lower remaining credits (reserve) but do not count toward the collector's daily cap. |
+
+Generated reports now carry evidence banners (`shared/evidence.py`). The banner was also added to the committed
+backtest, market and scan reports, whose content is otherwise unchanged.
+
+**Not fixable here.** Tennis start times are Odds API estimates. Real start times would need ESPN match-start
+matching. Datasets are gitignored, so the frozen manifest cannot cover them; the archive is append-only by design.

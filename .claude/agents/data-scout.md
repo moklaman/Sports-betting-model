@@ -32,7 +32,7 @@ through the **current 2026 season**: NBA 2025-26 and 2026-27, and the 2026 ATP/W
 - `data_connectors/odds_api_client.py`, The Odds API v4. Read `ODDS_API_KEY` from `.env`. Use decimal
   odds, `regions=au,eu`, `markets=h2h` (2 credits per call) unless the user explicitly widens them. Sport keys: `basketball_nba` plus active `tennis_atp_*` / `tennis_wta_*`
   from `/sports`, which is free. `cache` mode has no expiry, so report the snapshot age with any odds you hand on;
-  use `mock` for plumbing tests only (`SYNTHETIC`). You do not call `/odds` for edge scans (market-analyst) or on
+  use `mock` for plumbing tests only (`SYNTHETIC`). You do not call `/odds` for candidate scans (market-analyst) or on
   a schedule (the collector); one agent per slate calls `/odds`.
 - `data_connectors/stats_loader.py`: backfill and rolling 2026 data.
   - ATP before Jan 15 2026: TML-Database (Sackmann schema, includes serve/return and break-point stats).
@@ -56,8 +56,12 @@ through the **current 2026 season**: NBA 2025-26 and 2026-27, and the 2026 ATP/W
   Betfair AU, Sportsbet, TAB, Ladbrokes AU; Bet365 is not in the Odds API), and `decision_log` rows that are not `ok`.
 - Check: no row with `is_prematch=1` has `fetched_utc ≥ commence_utc`; no `synthetic` rows; no duplicate
   `(source, event, book, market, outcome, point, fetched_utc, price_type)`.
-- Query it read-only: `data_connectors.odds_archive.read(sql)`, or `python -m scripts.prospective_report` for the
-  weekly health tables.
+- Query it read-only (`data_connectors.odds_archive.read(sql)`), and read the weekly health tables in
+  `reports/prospective/weekly_<wk>.md`. You never run `scripts.prospective_report` (the scheduled job is its only
+  writer) and never write to the archive.
+- `fetch_log` statuses: `ok`/`cache_hit` (collector; count toward `daily_credit_cap`), `manual` (fresh paid calls
+  from `scripts/find_edges`; lower remaining credits, not counted toward the cap), `quota_check`, `skipped_budget`,
+  `error`, `backfill`.
 
 ## Refresh commands
 ```bash

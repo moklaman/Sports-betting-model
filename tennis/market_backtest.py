@@ -173,7 +173,8 @@ def write_report(tour, summary, bet_summary, bets, scored, info):
     rel = metrics.reliability_table(scored.y, scored.p_resid)
     audit_cols = ["date", "match", "pick", "taken_odds_b365", "model_prob", "close_odds", "close_src", "fair_close_prob",
                   "result", "clv_pct", "units", "net_units"]
-    md = [f"# {tour.upper()} market-residual backtest ({stamp})", "",
+    from shared.evidence import HIST_UNTIMED
+    md = [f"# {tour.upper()} market-residual backtest ({stamp})", "", HIST_UNTIMED, "",
           "Taken odds = Bet365 (proxy; tennis-data has no opening line). Close = Pinnacle (Shin devig), else Betfair "
           "Exchange net of 5% commission (Shin) - tennis-data has no Pinnacle after Jan 2026. "
           "CLV is near-mechanical here (both prices are near-close) - judge by net units.", "",

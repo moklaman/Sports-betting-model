@@ -7,14 +7,15 @@ DECIDE   For each event, the decision snapshot = the FIRST odds_api snapshot of 
          `paper_bets`. A decision is only made while the snapshot is fresh (<= decision_max_staleness_minutes):
          a late pass would mix old odds with newer injury/news inputs, so it is recorded as skipped instead.
          No real bets are ever placed.
-CLOSE    Closing benchmark = the LAST odds_api pre-match snapshot of the event taken STRICTLY AFTER the
-         decision snapshot (Pinnacle preferred, then Betfair AU, then Betfair EU; Shin devig, exchange commission
-         removed). It is looked up only at evaluation time, after the start, so it can never feed the prediction.
+CLOSE    Closing benchmark = the LATEST odds_api snapshot of the event taken STRICTLY AFTER the decision snapshot and
+         strictly before the event's latest known start, whose sharp quote survives the devig. Sharp rule = the
+         decision-side rule of markets/edge.find_edges: Pinnacle (Shin) if valid, else the mean of the valid Betfair
+         exchange quotes (commission removed); books limited to config paper_trading.sharp_books. It is looked up only
+         at evaluation time, after the latest known start, so it can never feed the prediction.
          If no later snapshot exists the bet has no CLV (counted as missing, never filled with the decision price).
-         The close is always reported with its lead time (minutes before start); only closes observed
-         <= NEAR_CLOSE_MAX_LEAD_MIN before the start count as "near_close" (headline CLV), earlier ones are proxies.
-         The fair close is the last later snapshot that carries a sharp quote; the book close is the last later
-         snapshot of that bookmaker. Events that have not started yet get no close (it would be provisional). It is "the final observed
+         The close is always reported with its lead time (minutes before the latest known start); only closes with
+         0 < lead <= NEAR_CLOSE_MAX_LEAD_MIN count as "near_close" (headline CLV and evidence ladder), earlier ones
+         are proxies. The book close is the latest eligible snapshot of that bookmaker. It is "the final observed
          pre-match price", not an exchange-certified closing price.
 SETTLE   Results from ESPN (free): NBA scoreboard; tennis scoreboards (walkover void; retirement void unless a
          full set was completed - the unverified bet365 rule in config/settlement_rules.json).
@@ -224,46 +225,77 @@ def settle(now=None) -> list[str]:
 
 # ------------------------------------------------------------------ CLV
 
-def closing_benchmarks(sharp_books=("pinnacle", "betfair_ex_au", "betfair_ex_eu"), now=None) -> pd.DataFrame:
-    """Per (event, decision snapshot): last pre-match odds_api snapshot strictly AFTER the decision, for events
-    that have started by `now` (before the start the 'close' would be provisional and is not reported)."""
-    now = pd.Timestamp(now) if now is not None else oa.now_utc()
+def sharp_fair(fp: pd.DataFrame, sharp_books) -> pd.DataFrame:
+    """The decision-side anchor rule of markets/edge.find_edges, applied to the close: Pinnacle (Shin) when it has a
+    valid quote, else the MEAN of the valid Betfair-exchange quotes (commission removed by fair_probs).
+    fp = fair_probs() output (valid two-way quotes only). Restricted to `sharp_books` (config/collection.json)."""
+    k = ["event_id", "market", "outcome"]
+    fp = fp[fp.book.isin(sharp_books)]
+    if fp.empty:
+        return pd.DataFrame(columns=k + ["p_close", "close_book"])
+    pin = fp[fp.book == "pinnacle"].drop_duplicates(k)[k + ["fair_p"]].rename(columns={"fair_p": "p_pin"})
+    bf = fp[fp.book.str.startswith("betfair_ex")]
+    bfm = (bf.groupby(k).agg(p_bf=("fair_p", "mean"), bf_books=("book", lambda x: "+".join(sorted(set(x)))))
+           .reset_index() if not bf.empty else pd.DataFrame(columns=k + ["p_bf", "bf_books"]))
+    out = pin.merge(bfm, on=k, how="outer")
+    out["p_close"] = out.p_pin.fillna(out.p_bf)
+    out["close_book"] = np.where(out.p_pin.notna(), "pinnacle", "betfair:" + out.bf_books.fillna("").astype(str))
+    return out.dropna(subset=["p_close"])[k + ["p_close", "close_book"]]
+
+
+def latest_commence() -> pd.DataFrame:
+    """Latest known start per odds_api event = the commence time on its most recently fetched snapshot
+    (start times move: tennis order-of-play estimates, NBA reschedules)."""
+    s = oa.read("SELECT source_event_id, commence_utc, fetched_utc FROM snapshots WHERE source='odds_api'")
+    if s.empty:
+        return pd.DataFrame(columns=["source_event_id", "latest_commence_utc"])
+    s = s.sort_values("fetched_utc").drop_duplicates("source_event_id", keep="last")
+    return s.rename(columns={"commence_utc": "latest_commence_utc"})[["source_event_id", "latest_commence_utc"]]
+
+
+def closing_benchmarks(sharp_books=None, now=None) -> pd.DataFrame:
+    """Per (event, decision snapshot, side): the independent close.
+    Eligible snapshots: odds_api, observed, fetched STRICTLY AFTER the decision snapshot (a different fetch) and
+    strictly before the LATEST known start; only for events whose latest known start is <= now (otherwise the close
+    would be provisional). Fair close = the latest eligible snapshot whose sharp quote survives the devig
+    (sharp_fair); book close = the latest eligible snapshot of each bookmaker."""
     from markets.edge import fair_probs
+    sharp_books = list(sharp_books or oa.load_config()["paper_trading"]["sharp_books"])
+    now = pd.Timestamp(now) if now is not None else oa.now_utc()
     with _con() as con:
         dec = pd.read_sql("SELECT DISTINCT source_event_id, decision_snapshot_utc FROM predictions", con)
     if dec.empty:
         return pd.DataFrame()
     s = oa.read("SELECT source_event_id, bookmaker, market, outcome, point, decimal_odds, fetched_utc, commence_utc, "
                 "is_exchange, is_sharp FROM snapshots WHERE source='odds_api' AND price_type='observed' AND is_prematch=1")
-    s = s.merge(dec, on="source_event_id")
-    s = s[(s.fetched_utc > s.decision_snapshot_utc)            # strictly later than the decision (another fetch)
-          & (pd.to_datetime(s.commence_utc, utc=True) <= now)]  # event started: the close is final, not provisional
+    s = s.merge(dec, on="source_event_id").merge(latest_commence(), on="source_event_id", how="left")
+    s["latest_commence_utc"] = s.latest_commence_utc.fillna(s.commence_utc)
+    start = pd.to_datetime(s.latest_commence_utc, utc=True)
+    s = s[(s.fetched_utc > s.decision_snapshot_utc)                  # a different, strictly later fetch
+          & (pd.to_datetime(s.fetched_utc, utc=True) < start)        # pre-match against the latest known start
+          & (start <= now)]                                          # event started: close is final
     if s.empty:
         return pd.DataFrame()
     long = s.rename(columns={"source_event_id": "event_id", "bookmaker": "book", "decimal_odds": "price"})
     long["is_exchange"] = long.is_exchange.astype(bool)
-    # fair close: the last later snapshot that actually carries a sharp quote (a later fetch without one must not
-    # erase the benchmark); book close: the last later snapshot of each bookmaker
-    sh = long[long.book.isin(sharp_books)]
-    sh = sh[sh.fetched_utc == sh.groupby(["event_id", "decision_snapshot_utc"]).fetched_utc.transform("max")]
-    long = long[long.fetched_utc == long.groupby(["event_id", "decision_snapshot_utc", "book"]).fetched_utc.transform("max")]
+    side = ["event_id", "market", "outcome", "decision_snapshot_utc"]
     parts = []
-    for dec_utc, g in sh.groupby("decision_snapshot_utc"):      # one devig per decision: never pool decisions
-        f = fair_probs(g.drop(columns=["decision_snapshot_utc"]))
-        if not f.empty:
-            parts.append(f.assign(decision_snapshot_utc=dec_utc))
-    cols = ["event_id", "market", "outcome", "decision_snapshot_utc", "p_close", "close_book", "close_fetched_utc"]
-    if not parts:
-        close_fair = pd.DataFrame(columns=cols)
-    else:
-        fair = pd.concat(parts, ignore_index=True)
-        fair["rank"] = fair.book.map({b: i for i, b in enumerate(sharp_books)})
-        close_fair = (fair.sort_values("rank").drop_duplicates(["event_id", "market", "outcome", "decision_snapshot_utc"])
-                      .rename(columns={"fair_p": "p_close", "book": "close_book", "fetched_utc": "close_fetched_utc"})
-                      [cols])
-    book_close = long[["event_id", "market", "outcome", "book", "price", "fetched_utc", "commence_utc",
-                       "decision_snapshot_utc"]].rename(columns={"price": "book_close_price", "fetched_utc": "book_close_fetched_utc"})
-    return book_close.merge(close_fair, on=["event_id", "market", "outcome", "decision_snapshot_utc"], how="outer")
+    sh = long[long.book.isin(sharp_books)]
+    for (dec_utc, fetched), g in sh.groupby(["decision_snapshot_utc", "fetched_utc"]):   # never pool decisions/fetches
+        fp = fair_probs(g.drop(columns=["decision_snapshot_utc", "latest_commence_utc"]))
+        sf = sharp_fair(fp, sharp_books) if not fp.empty else pd.DataFrame()
+        if not sf.empty:
+            parts.append(sf.assign(decision_snapshot_utc=dec_utc, close_fetched_utc=fetched))
+    cols = side + ["p_close", "close_book", "close_fetched_utc"]
+    close_fair = (pd.concat(parts, ignore_index=True).sort_values("close_fetched_utc")
+                  .drop_duplicates(side, keep="last")[cols] if parts else pd.DataFrame(columns=cols))
+    last = long.groupby(["event_id", "decision_snapshot_utc", "book"]).fetched_utc.transform("max")
+    book_close = (long[long.fetched_utc == last][side + ["book", "price", "fetched_utc", "latest_commence_utc"]]
+                  .rename(columns={"price": "book_close_price", "fetched_utc": "book_close_fetched_utc"}))
+    starts = long.drop_duplicates(["event_id", "decision_snapshot_utc"])[["event_id", "decision_snapshot_utc",
+                                                                          "latest_commence_utc"]]
+    close_fair = close_fair.merge(starts, on=["event_id", "decision_snapshot_utc"], how="left")
+    return book_close.merge(close_fair, on=side + ["latest_commence_utc"], how="outer")
 
 
 NEAR_CLOSE_MAX_LEAD_MIN = 30   # headline CLV uses closes observed <= 30 min before the start; earlier = proxy
@@ -279,20 +311,22 @@ def evaluate(only_bets: bool = True, now=None) -> pd.DataFrame:
     side = ["source_event_id", "market", "outcome", "decision_snapshot_utc"]
     if not cb.empty:
         cb = cb.rename(columns={"event_id": "source_event_id"})
-        fair = cb.dropna(subset=["p_close"]).drop_duplicates(side)[side + ["p_close", "close_book", "close_fetched_utc"]]
+        fair = (cb.dropna(subset=["p_close"]).drop_duplicates(side)
+                [side + ["p_close", "close_book", "close_fetched_utc", "latest_commence_utc"]])
         book = (cb.dropna(subset=["book_close_price"]).rename(columns={"book": "best_book"})
                 .drop_duplicates(side + ["best_book"])[side + ["best_book", "book_close_price"]])
         p = p.merge(fair, on=side, how="left").merge(book, on=side + ["best_book"], how="left")
-    for c in ("p_close", "book_close_price", "close_fetched_utc", "close_book"):
+    for c in ("p_close", "book_close_price", "close_fetched_utc", "close_book", "latest_commence_utc"):
         if c not in p:
             p[c] = np.nan
     p["clv_pct"] = p.best_price * p.p_close - 1
     p["clv_logodds"] = logit(p.p_close) - logit(1 / p.best_price)
     p["beat_close_fair"] = np.where(p.p_close.notna(), (p.clv_pct > 0).astype(float), np.nan)
     p["beat_book_close"] = np.where(p.book_close_price.notna(), (p.best_price > p.book_close_price).astype(float), np.nan)
-    p["close_lead_min"] = (pd.to_datetime(p.commence_utc, utc=True) - pd.to_datetime(p.close_fetched_utc, utc=True)
-                           ).dt.total_seconds() / 60
-    p["near_close"] = np.where(p.p_close.notna(), (p.close_lead_min <= NEAR_CLOSE_MAX_LEAD_MIN).astype(float), np.nan)
+    start = pd.to_datetime(p.latest_commence_utc.fillna(p.commence_utc), utc=True)   # latest known start
+    p["close_lead_min"] = (start - pd.to_datetime(p.close_fetched_utc, utc=True)).dt.total_seconds() / 60
+    p["near_close"] = np.where(p.p_close.notna(), ((p.close_lead_min > 0)
+                                                   & (p.close_lead_min <= NEAR_CLOSE_MAX_LEAD_MIN)).astype(float), np.nan)
     won = p.winner.notna() & (p.winner == p.outcome)
     settled = p.winner.notna()
     p["result"] = np.where(~settled, "open", np.where(p.void.fillna(0).astype(bool), "VOID", np.where(won, "W", "L")))

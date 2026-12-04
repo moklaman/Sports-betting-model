@@ -33,9 +33,12 @@ No alternative passed validation:
 ## What would change this recommendation
 
 1. **Timestamped pre-match odds** (sharp + retail at the same moment), so the "retail beats sharp" test is real-time.
-   The free path: run the live pipeline's snapshots (`markets/clv.py`, `data/odds_snapshots/`) for months, and/or the
-   SofaScore scraper from a machine where it is not blocked (forward snapshots only).
-2. **≥ 1,000–2,000 settled bets** with live CLV ≥ 0 before trusting any ROI. CLAUDE.md already requires ≥ 200 bets of live CLV.
+   The free path: run the prospective collector (`scripts/collect_odds.py` → `data/odds_archive.db`, CLV in
+   `markets/prospective.py`) for months, and/or the SofaScore scraper from a machine where it is not blocked
+   (forward snapshots only). The legacy `markets/clv.py` close is not independent and does not count.
+2. **The CLAUDE.md claim ladder:** EXPLORATORY from 50 and PRELIMINARY from 200 non-void paper bets with an independent
+   near close; CONFIRMED needs ≥ 1,000 (ideally 2,000) with CI90 of CLV > 0 and the other conditions there. Only the
+   user can approve deployment.
 3. For NBA, a multi-book feed after 2024. Options: DunkAPI free tier (needs your key), or Odds API h2h snapshots of the live slate (already budgeted).
 4. Candidates to re-test then, without deploying until they pass:
    - ATP: residual with L2 = 100 and w = 0.5, thr 3%.

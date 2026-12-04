@@ -70,11 +70,17 @@ Defaults are in `config/collection.json`. The Odds API collects `au,eu × h2h` a
 - one early snapshot (T-360 ± 240 min) per sport key, which is the paper-trading decision price;
 - one final snapshot at T-5 per cluster of start times, which is the independent close.
 
-On a normal NBA night this is about 6 calls, roughly 12 credits. Spending is capped at `daily_credit_cap` (12) per
-UTC day and never drops remaining credits below `reserve_credits` (150). Over a month that is about 360 credits, so
-the free 500-credit plan covers it with the reserve kept for manual scans.
+On a normal NBA night this is about 6 calls, roughly 12 credits. The collector's own spend is capped at
+`daily_credit_cap` (12) per UTC day, and it never drops remaining credits below `reserve_credits` (150).
 
-- Lower `daily_credit_cap` if you use credits for anything else.
+- Remaining credits are read fresh from the free `/sports` call on every pass, so they include anything spent
+  elsewhere.
+- Manual `find_edges` scans are logged in `fetch_log` as `manual`. They lower the remaining balance but do not count
+  toward the collector's daily cap.
+- At the full cap a month is about 360 credits, but only 350 of the free 500 sit above the reserve. So in a busy month
+  the reserve floor stops collection a few days early, and manual scans bring that day forward. Lower
+  `daily_credit_cap` (for example to 10) if you want every day covered.
+
 - Add `60` or `30` to `offsets` only if you have credits to spare.
 
 ESPN NBA snapshots (DraftKings) are free and run at T-360/60/30/15/5.
@@ -88,7 +94,9 @@ ESPN NBA snapshots (DraftKings) are free and run at T-360/60/30/15/5.
 This writes `reports/prospective/weekly_<YYYY-Www>.md`. It covers events monitored, eligible predictions, paper bets,
 CLV (average, median, log-odds, % beating the close, by book, market and odds range), ROI with a 90% interval, max
 drawdown, fetch failures, slot completion and bookmaker coverage. Every result is labelled INSUFFICIENT (fewer than
-50 settled bets), EXPLORATORY (50–199) or PRELIMINARY (200 or more). Nothing is called profitable.
+50), EXPLORATORY (50–199) or PRELIMINARY (200 or more), counting `ladder_n`: non-void paper bets whose independent
+close was observed 0–30 min before the latest known start. Nothing is called profitable, and even PRELIMINARY is not
+an approved strategy (CLAUDE.md claim ladder). The scheduled job is the report's only writer.
 
 ## 6. Optional: Bet365 via SofaScore
 

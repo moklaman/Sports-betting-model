@@ -51,6 +51,13 @@ NOTES = {
 }
 
 
+def _banner(md: str) -> str:
+    """Insert the HIST-untimed evidence banner after the title line (CLAUDE.md evidence protocol)."""
+    from shared.evidence import HIST_UNTIMED
+    head, _, rest = md.partition("\n")
+    return f"{head}\n\n{HIST_UNTIMED}\n{rest}"
+
+
 def fmt(df: pd.DataFrame) -> str:
     d = df.copy()
     for c in ("roi", "roi_ci90_lo", "roi_ci90_hi", "win_rate", "mean_clv"):
@@ -103,7 +110,7 @@ def main():
     exp = pd.read_csv(REPORTS / "optimization_experiments.csv")
     sel = json.loads((SIM / "selected_configs.json").read_text())
     for sp in ("nba", "atp", "wta"):
-        (REPORTS / f"{sp}_backtest.md").write_text(sport_report(sp, perf, mc, exp, sel))
+        (REPORTS / f"{sp}_backtest.md").write_text(_banner(sport_report(sp, perf, mc, exp, sel)))
     c = perf[perf.sport == "combined"]
     c = c.assign(o=c.strategy.map({s: i for i, s in enumerate(ORDER)})).sort_values(["o", "period"])
     by = perf[(perf.period.isin(["full", "holdout_2026"])) & (perf.sport != "combined")][
@@ -122,7 +129,7 @@ def main():
            "- Distinguishing a true +3% ROI from zero needs on the order of **5,000+ bets**.",
            "- No strategy here comes close, so **every result is statistically inconclusive or negative**.",
            ""]
-    (REPORTS / "combined_performance.md").write_text("\n".join(txt))
+    (REPORTS / "combined_performance.md").write_text(_banner("\n".join(txt)))
     print("[reports] written")
 
 

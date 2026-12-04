@@ -9,8 +9,10 @@ slot is due for an upcoming event AND the credit guard allows it. /sports, /even
   python -m scripts.collect_odds --loop 300   # keep running, one pass every 300 s
 
 Rules: pre-match only (no request for an event that has started); one Odds API call serves every event of its
-sport key; a sport key is not re-requested within `min_interval_seconds_same_key`; credits never go below
-`reserve_credits` and never exceed `daily_credit_cap` per UTC day. Every request is written to fetch_log.
+sport key; a sport key is not re-requested within `min_interval_seconds_same_key`; remaining credits (read fresh from
+the free /sports call each pass, so manual scans are reflected) never go below `reserve_credits`; the collector's own
+spend never exceeds `daily_credit_cap` per UTC day. Every collector request is written to fetch_log; manual
+find_edges calls are logged there too (status 'manual') but do not count toward the collector's daily cap.
 """
 from __future__ import annotations
 
@@ -69,13 +71,20 @@ def planned_calls(events: pd.DataFrame, now, offsets, tol, done: set, horizon_h:
     return out
 
 
+COLLECTOR_STATUSES = ("ok", "cache_hit")   # rows that count toward daily_credit_cap
+
+
 def credit_state(today) -> tuple[int, int | None]:
-    log = oa.read("SELECT fetched_utc, credits_cost, credits_remaining FROM fetch_log WHERE source='odds_api'")
+    """(credits the COLLECTOR spent this UTC day, latest known remaining credits).
+    The daily cap governs the collector's own spend only. Manual scans (status 'manual', logged by
+    scripts/find_edges) are not counted toward the cap, but they lower `remaining`, which the reserve floor guards."""
+    log = oa.read("SELECT fetched_utc, status, credits_cost, credits_remaining FROM fetch_log WHERE source='odds_api'")
     if log.empty:
         return 0, None
-    spent = int(log[log.fetched_utc.str[:10] == today.strftime("%Y-%m-%d")].credits_cost.fillna(0).sum())
-    rem = log.credits_remaining.dropna()
-    return spent, (int(rem.iloc[-1]) if len(rem) else None)
+    day = log[(log.fetched_utc.str[:10] == today.strftime("%Y-%m-%d")) & log.status.isin(COLLECTOR_STATUSES)]
+    spent = int(day.credits_cost.fillna(0).sum())
+    rem = log.dropna(subset=["credits_remaining"]).sort_values("fetched_utc", kind="stable")
+    return spent, (int(rem.credits_remaining.iloc[-1]) if len(rem) else None)
 
 
 # ------------------------------------------------------------------ Odds API
@@ -89,7 +98,9 @@ def collect_odds_api(cfg, now, dry: bool, mode: str | None) -> list[str]:
     cost = len(sc["regions"].split(",")) * len(sc["markets"].split(","))
     msgs = []
     try:
+        cli.ttl = 0                      # /sports is free: always fetch it fresh so the quota header is current
         sports = cli.sports()
+        cli.ttl = float(cfg.get("min_interval_seconds_same_key", 240))
     except RuntimeError as e:
         oa.log_fetch("odds_api", "/sports", "", "error", error=str(e))
         return [f"odds_api /sports failed: {e}"]

@@ -1,5 +1,7 @@
 # NBA edge scan 20261203T210615Z
 
+> **Candidates only — paper, unvalidated.** EV is model-implied versus the blended price; the market beats our models on log loss and no strategy is approved for deployment. Units and $ are paper sizing, not recommendations (CLAUDE.md claim ladder).
+
 odds mode: cache | regions=au,eu markets=h2h | quota: {'x-requests-remaining': '489', 'x-requests-last': '2', 'x-requests-used': '11'}
 staking: 1u = 1.0% of $1,000 ($10.00), cap 2.0u, WARN scaled
 

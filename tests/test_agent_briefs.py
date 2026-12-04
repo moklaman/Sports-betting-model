@@ -23,6 +23,9 @@ RAW = {p.stem: p.read_text() for p in sorted(AGENTS.glob("*.md"))}
 BRIEFS = {k: _flat(v) for k, v in RAW.items()}
 CLAUDE = _flat((ROOT / "CLAUDE.md").read_text())
 COLLECTION = json.loads((ROOT / "config" / "collection.json").read_text())
+# other files that state the same rules (docs and generated-output code)
+OTHER = {f: _flat((ROOT / f).read_text()) for f in ("docs/COLLECTOR_SETUP.md", "reports/final_model_recommendation.md",
+                                                     "scripts/find_edges.py", "scripts/prospective_report.py")}
 
 
 def test_four_agents_with_matching_frontmatter():
@@ -46,12 +49,18 @@ SUPERSEDED = [
     r"track CLV on `reports/edges/bets_log\.csv`",
     r"not trainable yet",                     # NBA residual is trainable, not deployed
     r"proven edge",
+    r"Pinnacle > Betfair AU > Betfair EU",    # close uses the decision rule: Pinnacle, else mean of Betfair
+    r"edge scan",                             # scan output is a "candidate scan"
+    r"flagged \+EV",
+    r"live \+EV scan",
+    r"already requires ≥ 200",
+    r"fewer than 50 settled bets",            # the ladder counts non-void near-close bets
 ]
 
 
 @pytest.mark.parametrize("pattern", SUPERSEDED)
 def test_no_superseded_rule(pattern):
-    for name, text in {**BRIEFS, "CLAUDE": CLAUDE}.items():
+    for name, text in {**BRIEFS, "CLAUDE": CLAUDE, **OTHER}.items():
         assert not re.search(pattern, text), f"{name}: {pattern}"
 
 
@@ -70,7 +79,7 @@ def test_gate_thresholds_match_code():
 
 
 def test_clv_and_staleness_constants_match_code():
-    assert f"≤ {prospective.NEAR_CLOSE_MAX_LEAD_MIN} min before the start" in CLAUDE
+    assert f"0 < lead ≤ {prospective.NEAR_CLOSE_MAX_LEAD_MIN} min before the latest known start" in CLAUDE
     assert f"≤ {prospective.MAX_STALE_MIN} min old" in CLAUDE
     assert COLLECTION["paper_trading"]["decision_min_lead_minutes"] == 30 and "≥ 30 min before the start" in CLAUDE
 
@@ -89,3 +98,21 @@ def test_claim_ladder_matches_report_labels():
     assert prospective_report.label(199) == "EXPLORATORY" and prospective_report.label(200) == "PRELIMINARY"
     for row in ("| INSUFFICIENT | < 50 |", "| EXPLORATORY | 50–199 |", "| PRELIMINARY | ≥ 200 |"):
         assert row in CLAUDE
+
+
+def test_single_writer_rules_are_stated():
+    assert "run_backtest --out reports/audit/backtest" in BRIEFS["auditor"]
+    assert "run_backtest --out reports/audit/backtest" in CLAUDE
+    assert "never run `scripts.prospective_report`" in BRIEFS["data-scout"]
+    assert "only writer of `reports/<sport>/latest.md`" in BRIEFS["modeler"]
+
+
+def test_generated_reports_carry_evidence_banners():
+    for f in ("sim/write_reports.py", "tennis/market_backtest.py"):
+        assert "HIST_UNTIMED" in (ROOT / f).read_text(), f
+    assert "CANDIDATE_SCAN" in OTHER["scripts/find_edges.py"] and "stale_banner" in OTHER["scripts/find_edges.py"]
+
+
+def test_frozen_guard_is_documented():
+    for text in (CLAUDE, BRIEFS["auditor"], BRIEFS["modeler"]):
+        assert "test_frozen.py" in text

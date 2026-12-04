@@ -55,8 +55,10 @@
     "sharp_books": [
       "pinnacle",
       "betfair_ex_au",
-      "betfair_ex_eu"
+      "betfair_ex_eu",
+      "betfair_ex_uk"
     ],
+    "_sharp_rule": "Same rule on both sides: Pinnacle (Shin) if it has a valid quote, else the MEAN of the valid Betfair exchange quotes (commission removed). Decision side = markets/edge.find_edges (frozen); close side = markets/prospective.sharp_fair. Keep every betfair_ex_* book the Odds API can return in sharp_books (tests check this).",
     "priority_books": [
       "pinnacle",
       "betfair_ex_au",

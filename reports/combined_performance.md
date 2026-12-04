@@ -1,5 +1,7 @@
 # Combined performance (NBA + ATP + WTA)
 
+> **Evidence class: HIST-untimed.** Historical prices with no observation time (tennis-data.co.uk, ESPN open/close). CLV here is mechanical and is **not** independent CLV evidence; ROI is a hypothesis test, not a validated edge. No strategy is approved for deployment (CLAUDE.md).
+
 Bets from all three sports in date order, same staking. "production" = NBA at the opening line + ATP/WTA market-residual at Bet365, all at production settings.
 
 ## Combined

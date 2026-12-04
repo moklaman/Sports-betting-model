@@ -40,10 +40,13 @@ sharp prices** to look for **candidate mispricings at retail books**, then tests
    US-Eastern AND Australia/Sydney dates (late US tip-offs fall on the next AEDT day) and stops on a dead feed.
 9. **Odds API budget.** Default `regions=au,eu`, `markets=h2h` = **2 credits per /odds call**. Widen regions/markets
    only when the user asks. `/sports` and `/events` are free. `ODDS_API_MODE=cache` stops a slate being fetched twice,
-   **but a cached response has no expiry**: any priced output must show the snapshot's `snapshot_utc`/age, and a
-   snapshot older than 15 min is never priced as "current" (the collector uses live mode with a 240 s TTL). Manual
-   scans must leave at least `reserve_credits` (`config/collection.json`) for the collector; prefer re-pricing
-   archived snapshots (`find_edges.run_nba/run_tennis(long=...)`) over a new paid call.
+   **but a cached response has no expiry**: `scripts/find_edges` prints the snapshot time and age on every report and a
+   STALE banner above 15 min (`shared/evidence.py`); such a snapshot is never presented as current prices (the
+   collector uses live mode with a 240 s TTL). Manual scans must leave at least `reserve_credits`
+   (`config/collection.json`) for the collector; prefer re-pricing archived snapshots
+   (`find_edges.run_nba/run_tennis(long=...)`) over a new paid call. Fresh manual `/odds` calls are logged to the
+   archive's `fetch_log` as `manual`; they lower the remaining credits the collector's reserve sees (read fresh from the
+   free `/sports` call each pass) but do not count toward the collector's own `daily_credit_cap`.
 10. **Evidence is labelled.** Every number an agent reports carries its evidence class (`HIST-timed`,
    `HIST-untimed`, `LIVE`, `ASSUMPTION`, `SYNTHETIC`, `USER-REPORTED`). Mixing classes in one metric is not allowed.
 11. **No claim above the evidence.** Words such as "edge", "+EV", "value" or "profitable" follow the claim ladder
@@ -84,17 +87,31 @@ sharp prices** to look for **candidate mispricings at retail books**, then tests
 - **Frozen production.** `MODEL_WEIGHT`, `MIN_EV`, `audit/gates.py`, `config/staking.json` and the live models do not
   change unless the user asks. A change proposal goes to `reports/proposals/<date>_<topic>.md` with a pre-stated
   hypothesis, and is judged **only on data collected after that date** (no re-optimising history).
+  **Enforced by detection:** `config/frozen_manifest.json` holds hashes of the frozen files (`scripts/frozen_manifest.py`
+  lists them) and `tests/test_frozen.py` fails on any change. Only after the user approves a change:
+  `python -m scripts.frozen_manifest --write --reason "<what the user approved, date>"`. Agent tool lists cannot stop
+  an edit (any agent with Bash can write files), so the test is the guard.
+- Generated reports carry an evidence banner from `shared/evidence.py` (`HIST-untimed` for backtests and simulations;
+  "candidates only — paper, unvalidated" for scans).
 
 **CLV definition (canonical: `markets/prospective.py`)**
 
 - *Decision snapshot* D: the first `odds_api` snapshot of the event taken ≥ 30 min before the start, priced only
   if it is ≤ 15 min old at decision time. The prediction row is written then, before any close exists.
-- *Closing snapshot* C must be: (1) a **different, strictly later** fetch than D; (2) **pre-match** (`fetched_utc` <
-  `commence_utc`); (3) the last such snapshot **with a sharp quote** (Pinnacle > Betfair AU > Betfair EU, Shin devig,
-  exchange commission removed); (4) read **only after the start**, so it can never feed the prediction; (5) reported
-  with its lead time. Never in-play, never `source_labelled_open`, never imputed from D.
-- *Near close* = C observed ≤ 30 min before the start. Only near closes count toward the claim ladder; earlier
-  closes are reported separately as proxies. No C → CLV missing (counted, never filled).
+- *Latest known start* = the commence time on the event's most recently fetched snapshot (starts move: tennis
+  order-of-play estimates, NBA reschedules). All "before the start" tests use it.
+- *Closing snapshot* C must be: (1) a **different, strictly later** fetch than D; (2) **pre-match** against the latest
+  known start; (3) the latest such snapshot whose **sharp quote is valid after the devig** (a later one-sided or
+  out-of-range quote is skipped, not allowed to erase the close); (4) read **only after the latest known start**, so
+  it can never feed the prediction; (5) reported with its lead time. Never in-play, never `source_labelled_open`,
+  never imputed from D.
+- *Sharp rule* (same on both sides): Pinnacle (Shin) if it has a valid quote, else the **mean** of the valid Betfair
+  exchange quotes (commission removed). Decision side = `markets/edge.find_edges` (frozen); close side =
+  `markets/prospective.sharp_fair`, books from `config/collection.json` `paper_trading.sharp_books` (must list every
+  `betfair_ex_*`; a test checks this, and another checks both sides give the same probability).
+- *Near close* = C with 0 < lead ≤ 30 min before the latest known start. Only **non-void** bets with a near close
+  count toward the claim ladder (`ladder_n` in the weekly report); earlier closes are reported separately as proxies.
+  No C → CLV missing (counted, never filled).
 - `clv_pct = taken · p_close − 1`; `clv_logodds = logit(p_close) − logit(1/taken)`; `beat_close_fair = clv_pct > 0`;
   `beat_book_close = taken > the same book's price at its last later snapshot`.
 - **Legacy `markets/clv.py`** (`clv_logratio = ln(taken · p_close)`, close = last sharp snapshot before the start) can
@@ -123,7 +140,8 @@ sharp prices** to look for **candidate mispricings at retail books**, then tests
 │   ├── tennis_data_odds.py        <- tennis-data.co.uk xlsx (B365/PS/BFE/Max/Avg) -> data/external/odds/tennis_<tour>.csv
 │   ├── stats_loader.py            <- backfill + rolling 2026 (TML ATP, ESPN ATP/WTA, ESPN NBA box, nba_api)
 │   └── fixtures/                  <- SYNTHETIC odds for mock mode (plumbing tests only)
-├── shared/                        <- paths, downloads, metrics, leakage guards, Elo math, walk-forward, reports
+├── shared/                        <- paths, downloads, metrics, leakage guards, Elo math, walk-forward, reports,
+│                                     evidence.py (evidence-class banners for generated reports)
 │   └── recency.py                 <- 24-month window, decay weights, TRAIN_HALF_LIFE switch
 ├── tennis/
 │   ├── ingest.py                  <- merge TML (≤ Jan 2026, with serve stats) + ESPN (2026, WTA) by player name
@@ -154,11 +172,13 @@ sharp prices** to look for **candidate mispricings at retail books**, then tests
 │   ├── live_slate.py              <- STEP 0: today's board + feed health (0 credits)
 │   ├── run_backtest.py            <- all out-of-sample backtests (season/year folds)
 │   ├── validate_2y.py             <- 2024-26 monthly walk-forward: window/decay ablation + market-residual
-│   ├── find_edges.py              <- live +EV scan (units + $ stake per edge)
+│   ├── find_edges.py              <- live candidate scan (model-implied EV, paper units; snapshot age + STALE banner)
 │   ├── collect_odds.py            <- scheduled timestamped odds collection (credit-guarded) + paper trading
+│   ├── frozen_manifest.py         <- hash check of frozen production files (tests/test_frozen.py)
 │   └── prospective_report.py      <- weekly CLV / paper-trading report -> reports/prospective/
 ├── data_connectors/odds_archive.py  <- data/odds_archive.db: append-only snapshots (UTC + Sydney), events, fetch_log
-├── config/collection.json         <- collection offsets, tolerances, daily credit cap, reserve
+├── config/collection.json         <- collection offsets, tolerances, daily credit cap, reserve, sharp books
+├── config/frozen_manifest.json    <- hashes of frozen production files (update only with user approval)
 ├── docs/COLLECTOR_SETUP.md        <- run the collector on your own machine (cron / launchd / Task Scheduler)
 ├── sim/                           <- historical simulation: history_db (SQLite), predict_oos, strategy (ledger), experiments,
 │                                     report (CSVs + charts), write_reports (markdown). Dev <= 2025-12, holdout 2026.
@@ -166,7 +186,7 @@ sharp prices** to look for **candidate mispricings at retail books**, then tests
 ├── data_connectors/sofascore/     <- import-only layer for the external SofaScore Scraper (README, config, importer)
 ├── scripts/sofascore/             <- run_collection (small, rate 1, stops on 403) + import_exports
 ├── tests/                         <- pytest: devig, Kelly, Markov, leakage, staking, ET/AEDT board, residual, injury ids,
-│                                     prospective CLV, agent-brief consistency (test_agent_briefs.py)
+│                                     prospective CLV, agent-brief consistency (test_agent_briefs.py), frozen files
 ├── data/{raw,processed,cache,external,odds_snapshots}/   (gitignored)
 └── reports/{nba,tennis_atp,tennis_wta,edges,audit,proposals}/  (generated; reports/prospective/ is gitignored)
 ```
@@ -209,7 +229,7 @@ python -m scripts.live_slate                 # --json for agents
 python -m data_connectors.tennis_data_odds --tour atp && python -m data_connectors.tennis_data_odds --tour wta
 python -m scripts.validate_2y                # -> reports/validation_2y.md, reports/tennis_<tour>/market_latest.md
 
-# live +EV scans -> reports/edges/latest_<sport>.md   (--mode mock = zero quota, synthetic)
+# live candidate scans (paper only) -> reports/edges/latest_<sport>.md   (--mode mock = zero quota, synthetic)
 python -m scripts.find_edges --sport nba
 python -m scripts.find_edges --sport tennis --tour atp
 python -m pytest -q tests
@@ -276,23 +296,28 @@ backtest is mechanical (Bet365 and the close are both near-close prices); net un
 One owner per output file; the other agents only read it. Every hand-off is a file, never a prose-only claim, and
 states its evidence class.
 
-| Step | Owner | Runs | Writes (hand-off) | Stops the chain when |
+| Step | Owner | Runs | Writes (only this owner writes these) | Stops the chain when |
 |---|---|---|---|---|
 | 0 | data-scout | `scripts.live_slate --json` (0 credits) | `reports/data_health.md` § feeds | `errors` non-empty or ESPN/Odds API unmatched |
-| 1 | data-scout | refresh + validate data; collector health (`fetch_log`, slot completion) | `reports/data_health.md` | duplicates, cutoff violations, dead feed |
-| 2 | modeler | only on a requested model change: refit + backtest | `reports/<sport>/latest.md`, baseline deltas | leakage guard fires; log loss worse than baseline |
-| 3 | market-analyst | `scripts.find_edges` (manual) — the collector runs the same pipeline on archived snapshots | `reports/edges/latest_<sport>.md`, `bets_log.csv` (legacy paper log) | no sharp anchor; stale snapshot (> 15 min) |
-| 4 | auditor | gates review, leakage audit, `scripts.prospective_report` | `reports/audit/latest.md`, `reports/prospective/weekly_<wk>.md` | any BLOCK; veto on any claim above the ladder |
+| 1 | data-scout | refresh + validate data (`stats_loader`, `tennis.ingest`, `--rebuild`); collector health | `reports/data_health.md`, `data/processed/` | duplicates, cutoff violations, dead feed |
+| 2 | modeler | only on a requested model change: refit + `scripts.run_backtest` | `reports/<sport>/latest.md`, the `CLAUDE.md` baseline table | leakage guard fires; log loss worse than baseline |
+| 3 | market-analyst | `scripts.find_edges` (manual) | `reports/edges/latest_<sport>.md`, `reports/edges/bets_log.csv` (legacy paper log) | no sharp anchor; STALE snapshot (> 15 min) |
+| 4 | auditor | gates review, leakage audit, re-score with `scripts.run_backtest --out reports/audit/backtest` | `reports/audit/` (incl. `latest.md`, `backtest/`) | any BLOCK; veto on any claim above the ladder |
+| — | scheduled collector (owned by the auditor) | `scripts.collect_odds` every 5 min; `scripts.prospective_report` weekly | `data/odds_archive.db`, `reports/prospective/weekly_<wk>.md` | — |
 
 - **Odds API calls:** the collector (`config/collection.json`) owns the scheduled budget. A manual scan by the
   market-analyst checks `x-requests-remaining` first and never goes below `reserve_credits`. Only one agent calls
-  `/odds` per slate.
+  `/odds` per slate. Fresh manual calls are logged (`fetch_log` status `manual`).
 - **Leakage:** data-scout enforces cutoffs at ingest; auditor verifies independently. Neither edits model code.
-- **Backtests:** modeler runs and reports; auditor re-scores and may veto, but never edits models.
+- **Backtests:** the modeler writes `reports/<sport>/latest.md`; the auditor re-scores into `reports/audit/backtest/`
+  (never the modeler's file) and never passes `--rebuild` (it rewrites `data/processed/`).
+- **Weekly report:** written only by the scheduled `scripts.prospective_report` job (the auditor runs it by hand only
+  when no scheduled job exists). Everyone else reads it or queries the archive read-only.
 - **CLV evidence:** only the auditor reports it, only from `markets/prospective.py`. The market-analyst never
   reports CLV or ROI as evidence.
 - **Paper ledgers:** `data/odds_archive.db` `predictions` (canonical, written by the collector) and
   `reports/edges/bets_log.csv` (legacy manual scans, kept, not counted toward the ladder).
+- **Frozen files:** no agent edits them; `tests/test_frozen.py` detects any edit (see "Frozen production").
 
 ## Known gaps / roadmap (do not claim these as implemented)
 

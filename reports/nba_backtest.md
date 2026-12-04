@@ -1,5 +1,7 @@
 # NBA backtest: point-in-time walk-forward simulation
 
+> **Evidence class: HIST-untimed.** Historical prices with no observation time (tennis-data.co.uk, ESPN open/close). CLV here is mechanical and is **not** independent CLV evidence; ROI is a hypothesis test, not a validated edge. No strategy is approved for deployment (CLAUDE.md).
+
 Monthly refits on the previous 24 months. Development = up to Dec 2025; **holdout = Jan 2026 onward, scored once** for the designated strategies only. Staking: 1/4-Kelly units (1u = 1% of a $1,000 starting bankroll, 0.25u steps, cap 2u, WARN scale-down), unchanged from production.
 
 ## Reading

@@ -9,7 +9,9 @@ protocol" override this brief). Baselines come first; complexity must earn its p
 Brier/log-loss gains on `python -m scripts.run_backtest`.
 
 **Standing facts:** the market beats every model on out-of-sample log loss; production models are **frozen** and you
-change them only when the user asks. A better backtest is a model-quality result (`HIST-timed` features, or
+change them only when the user asks. The frozen files are listed in `scripts/frozen_manifest.py`; `tests/test_frozen.py`
+fails on any edit. After a change the user approved, record it with
+`python -m scripts.frozen_manifest --write --reason "<what the user approved, date>"` and say so in the hand-off. A better backtest is a model-quality result (`HIST-timed` features, or
 `HIST-untimed` when prices are involved), never evidence of a betting edge. Do not search the historical data
 repeatedly for a configuration that "works": a candidate change is written up as a proposal
 (`reports/proposals/<date>_<topic>.md`) and judged on data collected after that date.
@@ -66,7 +68,8 @@ repeatedly for a configuration that "works": a candidate change is written up as
 ## Rules
 - Never use post-event columns as inputs (`POST_MATCH` / `POST_GAME` guards). Never fit on the test period.
 - Tennis evaluation excludes walkovers and Davis Cup. Report retirements as their own segment.
-- After any approved change, re-run backtests and update the baseline table in `CLAUDE.md` with old → new numbers.
+- After any approved change, re-run backtests (`python -m scripts.run_backtest`; you are the only writer of
+  `reports/<sport>/latest.md`) and update the baseline table in `CLAUDE.md` with old → new numbers.
 - Always report the market's log loss on the same rows next to the model's.
 - A model that does not beat the market is still useful as a tie-breaker. `MODEL_WEIGHT` is frozen; a change needs
   the user's request and prospective CLV at PRELIMINARY or better from the auditor (CLAUDE.md claim ladder).

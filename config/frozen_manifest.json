@@ -1,0 +1,29 @@
+{
+  "_README": "Hash manifest of the FROZEN production files (CLAUDE.md \"Frozen production\").",
+  "files": {
+    "markets/edge.py": "f68f878f1ada08c1bcd28bc7fd70769fdef2718bd75f4bdbbe29b5ad1f2d7344",
+    "markets/devig.py": "ad31e880ad1cb824ef6aead65da8b8498ff9bc93eab00503d2f69509150a61d8",
+    "markets/staking.py": "e617eb9691256ac39ba462d4e4b713ebdc16888c39ae97ccd90d888759cc1f21",
+    "markets/residual.py": "8762953cf6c43a1965c8beb2379f4b8b63ad0922c820c2765c9af04420d5433e",
+    "audit/gates.py": "90a9807b05aa961a9c1911a1d2aeb8858e8d0f4d3dc396aa68c63a7252e854b7",
+    "config/staking.json": "f1ae02bfa8cea3499da526a15c80d4b870f4744ab26a12a0a9d6425134b187b8",
+    "shared/recency.py": "bf9d091b86d6d054eb78bd595730bddcfbcc5c7ae014fc9d09189017a2924e9c",
+    "shared/backtest.py": "eefd8a47b6f659680df369d64b5475db558d9f9514f51030fcb49845142d5e27",
+    "nba/predict.py": "8196e4ac0d3fe71be29efe00dc133cb05d3d07707dc885329927cff606b8e187",
+    "nba/features.py": "fe41a02ecc0f1e090ddb0c2a03aef1ffddf07a251e36ef4b3e671562f415626b",
+    "nba/availability.py": "dc9a8655a1fadc3576a6bc81f48ebefdf5e90a66c81847f8ae2e5adfaa4d9840",
+    "nba/roster.py": "1d604fbcbdd7673562bbd525929bee586a03a45719103f87b5c89023f11e1509",
+    "nba/backtest.py": "387991490baf583a5341713fda7aa85f35221f5f3c416573225cdcf86f1983b0",
+    "tennis/predict.py": "49805c099efd4d6bd8f8149d34ea799389bfa90077fedd88e32f07aff49b85b2",
+    "tennis/features.py": "78eb1bc6fd698eb97ebf89d36ac1ac96cb3b3222a5d31deb54cb6836c307b672",
+    "tennis/markov.py": "51e571ebc7517d60e936ff217d784a00ab80fa2d1e449b105f226ec1d52ef18c",
+    "tennis/fitness.py": "8928bb0d2f221fb58fc7ab63cbf856001cb30adaa9d8eb2ef20f822036925505",
+    "tennis/backtest.py": "91dc6578d6e130184384dc8310b5eec2d772181f9facf816b309399c63010210"
+  },
+  "history": [
+    {
+      "utc": "2026-12-04T01:03:16Z",
+      "reason": "initial baseline at the post-bf6a33b verification fixes (production logic unchanged since 05a10a8; shared/backtest.py only gained a report-dir override)"
+    }
+  ]
+}

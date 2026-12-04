@@ -3,8 +3,8 @@
   python -m scripts.prospective_report                 # the current ISO week (UTC)
   python -m scripts.prospective_report --week 2026-W49
 
-Evidence labels (CLAUDE.md "Evidence and claims protocol"), counted on paper bets with an INDEPENDENT near close
-(a strictly later pre-match sharp snapshot observed <= 30 min before the start, read after the start):
+Evidence labels (CLAUDE.md "Evidence and claims protocol"), counted on non-void paper bets with an INDEPENDENT near
+close (a strictly later pre-match sharp snapshot observed 0-30 min before the latest known start, read after it):
   INSUFFICIENT  < 50
   EXPLORATORY   50-199
   PRELIMINARY   >= 200 (still not an approved strategy; CONFIRMED needs >= 1,000 and the user's decision)
@@ -45,7 +45,8 @@ def bet_summary(b: pd.DataFrame) -> dict:
     s = b[b.result.isin(["W", "L"])].sort_values("commence_utc")
     c = b[b.p_close.notna()]
     near = c[c.near_close == 1]
-    out = {"paper_bets": len(b), "settled": len(s), "evidence": label(len(near)),
+    ladder = near[near.result != "VOID"]          # void (walkover/retirement) bets never count toward the ladder
+    out = {"paper_bets": len(b), "settled": len(s), "evidence": label(len(ladder)), "ladder_n": len(ladder),
            "with_close": len(c), "near_close": len(near), "missing_close": int(b.p_close.isna().sum())}
     if len(near):   # headline: independent close observed <= 30 min before the start
         lo, hi = boot_ci(near.clv_pct.values)
@@ -97,7 +98,8 @@ def report(week: str | None = None) -> str:
     L = [f"# Prospective odds & paper-trading report, {wk}",
          f"Window {start:%Y-%m-%d} → {end:%Y-%m-%d} UTC · generated {oa.iso(now)} · production rules unchanged · "
          "paper only, no real bets.\n",
-         "Evidence labels (bets with an independent close ≤ 30 min before the start): INSUFFICIENT < 50 · "
+         "Evidence labels (`ladder_n` = non-void bets with an independent close 0–30 min before the latest known start): "
+         "INSUFFICIENT < 50 · "
          "EXPLORATORY 50–199 · PRELIMINARY ≥ 200. No label here means 'profitable' or 'approved'; CONFIRMED needs "
          "≥ 1,000 and a user decision (CLAUDE.md). Headline CLV = `near_avg_clv`; `avg_clv` includes earlier proxy "
          "closes. ROI and CLV intervals are 90% bootstrap. Evidence class: LIVE (prospective, timestamped).\n"]

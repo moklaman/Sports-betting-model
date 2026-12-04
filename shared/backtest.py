@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -81,7 +83,10 @@ def summarise(pred: pd.DataFrame, y_col: str, prob_cols: list[str], by: str | No
 
 def write_report(sport: str, summary: pd.DataFrame, reliability: pd.DataFrame, extra: dict,
                  predictions: pd.DataFrame) -> dict:
-    out = ensure(REPORTS / sport)
+    # BACKTEST_REPORT_DIR (scripts/run_backtest --out) redirects the report so a re-score by another agent never
+    # overwrites the owner's reports/<sport>/latest.md (one writer per file, CLAUDE.md "Agent workflow")
+    base = Path(os.environ["BACKTEST_REPORT_DIR"]) if os.environ.get("BACKTEST_REPORT_DIR") else REPORTS
+    out = ensure(base / sport)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     summary.to_csv(out / f"summary_{stamp}.csv", index=False)
     predictions.to_csv(out / f"predictions_{stamp}.csv", index=False)

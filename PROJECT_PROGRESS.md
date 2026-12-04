@@ -1,5 +1,30 @@
 # Project progress
 
+## 2026-12-04: verification of the workflow audit, and fixes
+
+- A code-level verification of `bf6a33b` found 3 CLV defects, 2 coordination gaps and 5 inaccurate statements in the
+  audit report. All are fixed; see `reports/agent_workflow_audit.md` § "Post-implementation verification".
+- **CLV** (`markets/prospective.py`):
+  - the close is the latest snapshot whose sharp quote is valid after the devig;
+  - same sharp rule as the decision (Pinnacle, else the Betfair mean);
+  - lead time is measured from the latest known start, and a near close needs 0 < lead ≤ 30;
+  - void bets are excluded from `ladder_n`.
+- **Credits:**
+  - fresh `/sports` quota every pass;
+  - manual `find_edges` calls are logged as `manual`; they count against the reserve, not the daily cap;
+  - `COLLECTOR_SETUP` credit maths corrected (350, not 500, sit above the reserve).
+- **Coordination:**
+  - `run_backtest --out` lets the auditor re-score without overwriting the modeler's report;
+  - the weekly report has a single writer (the scheduled job);
+  - frozen production files are hash-checked (`config/frozen_manifest.json`, `tests/test_frozen.py`).
+- **Claims:**
+  - scan reports say "candidate scan, paper only", with snapshot age and a STALE banner;
+  - backtest, simulation and market reports carry a HIST-untimed banner (`shared/evidence.py`).
+- **Tests:** 68 pass (9 new CLV/credit tests, extended doc-consistency checks, frozen-file test).
+- **Unchanged:** production models, `MODEL_WEIGHT`, `MIN_EV`, gates, staking and all data.
+  - The manifest confirms the frozen files match `05a10a8`.
+  - Only exception: `shared/backtest.py` gained a report-directory override, default behaviour unchanged.
+
 ## 2026-12-04: multi-agent workflow audit
 
 - Full findings: `reports/agent_workflow_audit.md`. It lists 11 contradictions, 6 hand-off issues, the evidence

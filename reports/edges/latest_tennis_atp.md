@@ -1,5 +1,7 @@
 # TENNIS_ATP edge scan 20261203T203228Z — SYNTHETIC MOCK ODDS, NOT REAL PRICES
 
+> **Candidates only — paper, unvalidated.** EV is model-implied versus the blended price; the market beats our models on log loss and no strategy is approved for deployment. Units and $ are paper sizing, not recommendations (CLAUDE.md claim ladder).
+
 odds mode: mock | quota: n/a
 
 | audit   | flag_ev   | market   | outcome        |   point | best_book    |   best_price |   p_model |   p_sharp | sharp_source   |   p_blend |   ev_pct |   edge_bps |   kelly_stake |   n_retail_books | home_team     | away_team      | commence_time        | audit_reasons                                                                                                                                                                                                                                                                        |

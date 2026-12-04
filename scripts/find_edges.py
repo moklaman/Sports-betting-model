@@ -1,11 +1,14 @@
-"""Live +EV scan: odds -> model -> fair prices -> edges -> audit gates -> report.
+"""Live candidate scan: odds -> model -> fair prices -> candidates -> audit gates -> report (paper only).
+
+EV is model-implied versus the blended price and unvalidated (CLAUDE.md claim ladder). Fresh paid /odds calls made
+here are logged to data/odds_archive.db fetch_log with status 'manual' so the collector's reserve sees them.
 
   python -m scripts.find_edges --sport nba
   python -m scripts.find_edges --sport tennis --tour atp
   python -m scripts.find_edges --sport nba --mode mock      # synthetic fixtures, zero quota
 
 Outputs reports/edges/<sport>_<stamp>.csv and latest_<sport>.md. Edges with audit=PASS/WARN and
-flag_ev=True are appended to reports/edges/bets_log.csv (paper log for CLV tracking) unless synthetic.
+flag_ev=True are appended to reports/edges/bets_log.csv (legacy paper log; not CLV evidence) unless synthetic.
 """
 from __future__ import annotations
 
@@ -19,11 +22,26 @@ from data_connectors.espn_client import EspnClient, parse_tennis_scoreboard
 from data_connectors.odds_api_client import OddsApiClient, to_long
 from markets import clv, staking
 from markets.edge import find_edges
+from shared.evidence import CANDIDATE_SCAN, stale_banner
 from shared.paths import REPORTS, ensure
 
-SHOW = ["audit", "flag_ev", "market", "outcome", "point", "best_book", "best_price", "p_model", "p_sharp",
+SHOW = ["snapshot_utc", "audit", "flag_ev", "market", "outcome", "point", "best_book", "best_price", "p_model", "p_sharp",
         "sharp_source", "p_blend", "ev_pct", "edge_bps", "kelly_stake", "units_str", "stake_dollars", "n_retail_books", "home_team",
         "away_team", "commence_time", "audit_reasons"]
+
+
+def _log_manual(client: OddsApiClient, key: str, events, snap) -> None:
+    """Record a FRESH paid /odds call (not mock, not served from cache) in the collector's fetch_log."""
+    if client is None or client.mode == "mock" or not snap:
+        return
+    from data_connectors import odds_archive as oa
+    fetched = pd.Timestamp(snap)
+    if (oa.now_utc() - fetched).total_seconds() >= 60:      # served from cache: no credits spent
+        return
+    q = client.last_quota or {}
+    rem = q.get("x-requests-remaining")
+    oa.log_fetch("odds_api", key, "", "manual", len(events or []), 0, int(float(q.get("x-requests-last", 0) or 0)),
+                 int(float(rem)) if rem not in (None, "") else None, "find_edges manual scan", at=fetched)
 
 
 def run_nba(client: OddsApiClient | None, days: int, refresh: bool, long: pd.DataFrame | None = None):
@@ -32,6 +50,7 @@ def run_nba(client: OddsApiClient | None, days: int, refresh: bool, long: pd.Dat
     from nba.predict import model_rows_for_odds, slate
     if long is None:
         events, snap = client.odds("basketball_nba")
+        _log_manual(client, "basketball_nba", events, snap)
         long = to_long(events, snap, "basketball_nba")
         clv.append_snapshot("nba", long)
     up, inj = slate(days_ahead=days, refresh=refresh)
@@ -57,6 +76,7 @@ def run_tennis(client: OddsApiClient | None, tour: str, long: pd.DataFrame | Non
         longs = []
         for k in keys:
             events, snap = client.odds(k)
+            _log_manual(client, k, events, snap)
             longs.append(to_long(events, snap, k).assign(sport_title=sports.get(k, k)))
         long = pd.concat(longs, ignore_index=True) if longs else pd.DataFrame()
     if long.empty:
@@ -111,7 +131,13 @@ def main():
     cols = [c for c in SHOW if c in edges]
     top = edges[cols].head(40)
     synthetic = bool(edges.get("synthetic", pd.Series([False])).any())
-    md = [f"# {tag.upper()} edge scan {stamp}" + (" — SYNTHETIC MOCK ODDS, NOT REAL PRICES" if synthetic else ""), "",
+    snaps = pd.to_datetime(edges.get("snapshot_utc", pd.Series(dtype=str)), utc=True, errors="coerce").dropna()
+    snap_utc = snaps.min() if len(snaps) else None
+    age = (pd.Timestamp.now(tz="UTC") - snap_utc).total_seconds() / 60 if snap_utc is not None else float("nan")
+    md = [f"# {tag.upper()} candidate scan {stamp}" + (" — SYNTHETIC MOCK ODDS, NOT REAL PRICES" if synthetic else ""), "",
+          CANDIDATE_SCAN, "",
+          f"odds snapshot_utc: {snap_utc.strftime('%Y-%m-%dT%H:%M:%SZ') if snap_utc is not None else 'n/a'} "
+          f"| age at report: {age:.0f} min", stale_banner(age) if age == age else "", "",
           f"odds mode: {client.mode} | regions={client.regions} markets={client.markets} | quota: {client.last_quota or 'n/a'}",
           f"staking: 1u = {staking.load_config().unit_size_pct}% of ${staking.load_config().bankroll:,.0f} "
           f"(${staking.load_config().unit_dollars:,.2f}), cap {staking.load_config().max_units}u, WARN scaled", "",
@@ -122,7 +148,8 @@ def main():
         bets.assign(sport=tag.split("_")[0] if tag == "nba" else tag, logged_utc=stamp).to_csv(
             clv.BETS_LOG, mode="a", header=not clv.BETS_LOG.exists(), index=False)
     print(top.to_string(index=False, max_colwidth=60))
-    print(f"\nflagged +EV: {int(edges.flag_ev.sum())} | audit PASS/WARN among flagged: {len(bets)}"
+    print(f"\ncandidates (model-implied EV >= MIN_EV, unvalidated, paper only): {int(edges.flag_ev.sum())} "
+          f"| audit PASS/WARN among them: {len(bets)} | snapshot age {age:.0f} min"
           f"\nreport: {out / f'latest_{tag}.md'}")
 
 

@@ -16,15 +16,16 @@ you flag is a *candidate (paper), unvalidated*; you never recommend a real bet a
    - **Budget:** check `x-requests-remaining` first. Never go below `reserve_credits` in `config/collection.json`;
      the scheduled collector owns that budget. If the collector already archived a fresh snapshot (≤ 15 min old),
      re-price it (`run_nba/run_tennis(long=...)`) instead of a new paid call.
-   - **Staleness:** `cache` mode reuses a response with no expiry. State `snapshot_utc` and its age on every output;
-     never present a snapshot older than 15 min as current prices.
+   - **Staleness:** `cache` mode reuses a response with no expiry. The report header shows `snapshot_utc`, its age
+     and a STALE banner above 15 min; never present a STALE snapshot as current prices.
+   - Fresh paid calls are logged to the archive's `fetch_log` as `manual` automatically; do not delete those rows.
 2. **Devig** (`markets/devig.py`), applied per book, per complete two-way market:
    - `h2h`: **Shin**, which handles favourite–longshot bias. Also report `power` and `multiplicative`
      as a sensitivity check; if they disagree by > 1pp, mention it.
    - spreads/totals: multiplicative, pairing the outcomes at the same |point|.
    - Betfair exchange back prices are netted of commission (`EXCHANGE_COMMISSION`) before devigging.
-3. **Fair anchor:** `p_sharp` = Pinnacle (Shin), else the Betfair exchange; otherwise none, which
-   means no candidate. Pinnacle prices only some NBA games in `au,eu`; say which anchor priced each row.
+3. **Fair anchor:** `p_sharp` = Pinnacle (Shin), else the **mean** of the Betfair exchanges; otherwise none, which
+   means no candidate. The prospective close uses the same rule (CLAUDE.md "Sharp rule"). Pinnacle prices only some NBA games in `au,eu`; say which anchor priced each row.
 4. **Blend:** `p_blend = σ(w·logit(p_model) + (1−w)·logit(p_sharp))`, with `w = MODEL_WEIGHT[sport]`
    (NBA 0.25, tennis 0.35). These values are **frozen**; you never change them (CLAUDE.md "Frozen production").
 5. **Best price:** the highest price across retail books (sportsbet, tab, ladbrokes_au, neds,
@@ -46,7 +47,8 @@ you flag is a *candidate (paper), unvalidated*; you never recommend a real bet a
 
 ## Output contract (compact)
 Header line: `snapshot_utc`, age in minutes, anchor books seen, `x-requests-remaining`, and the words
-"candidates — paper only, unvalidated". Then one table of PASS/WARN candidates: outcome | book | price | p_model |
+"candidates — paper only, unvalidated" (the script's report already starts with this banner, from
+`shared/evidence.py`; keep it). Then one table of PASS/WARN candidates: outcome | book | price | p_model |
 p_sharp | model EV% | edge bps | paper units | audit reason. One risk line per row. No prose beyond that, and no
 "edge", "value bet", "lock" or "profitable" wording (CLAUDE.md claim ladder).
 
