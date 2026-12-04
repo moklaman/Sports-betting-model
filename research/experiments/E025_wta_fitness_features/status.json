@@ -1,0 +1,36 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T03:04:51Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T03:04:51Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T03:04:51Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T03:05:03Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T03:05:09Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T03:05:47Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T03:05:47Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T03:05:47Z",
+  "arm": "fitness",
+  "outcome": "PASSED rule vs model-only champion (-0.00087), NOT ADOPTED: no better than champion + live fitness layer (+0.0004 [-0.0003,+0.0012]); amendment A1"
+}

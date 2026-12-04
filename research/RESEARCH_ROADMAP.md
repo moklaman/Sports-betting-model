@@ -18,7 +18,7 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | N9b | Live box stats from cached ESPN summaries (full box line exists) | Proposal P3 blocker | done (E022, accepted: agreement r 0.997; holdout on ESPN-only games Δ −0.0062, consistent, not confirmed) |
 | N10 | Line-move hypothesis (E016): an early snapshot moves toward the model by the close | E016 `HIST-untimed` +0.04–0.07 logit | queued (prospective archive only) |
 | N7 | Playoff-specific handling | Playoff log loss 0.655 | queued (n = 250, low power) |
-| N8 | Longer training window for early folds (window = max(730 d, 2 seasons)) | 2022-23 trains on one season | queued |
+| N8 | Longer training window for early folds (window = max(730 d, 2 seasons)) | 2022-23 trains on one season | deprioritised (changes only the 2022-23 fold, so it cannot meet the ≥ 60%-of-years criterion) |
 
 ## ATP (champion: E020 WElo + newcomer, holdout not consistent)
 
@@ -45,9 +45,12 @@ sport. Status: `next`, `queued`, `deprioritised (reason)`, `done (Exxx, outcome)
 | W7 | Serve/return proxy from set scores (games won on serve are unobservable; use tiebreak and set-margin patterns) | WTA has no serve stats | queued |
 | W8 | Newcomer starting rating | Cold-start players are over-rated at 1500 | done (E017 invalid design; E018 **promoted**, holdout confirmed; E019 grid: optimum 150–200) |
 | W9 | Tournament-level-weighted K (125/ITF-level results count less) | `E` level 0.645 | queued |
+| W10 | Fitness inside the model (retirement; confidence after a layoff) | E024: the live layer helps WTA | done (E025: passed model-only, not adopted: no better than champion + live layer; amendment A1) |
 | W6 | Gradient boosting | — | deprioritised (ATP result E010) |
 
 ## Cross-sport / infrastructure
+
+- **E024:** the live tennis fitness layer (`tennis/fitness.py`) is validated for WTA (−0.0013) and neutral for ATP; the market close already prices it.
 
 - The prospective archive (`data/odds_archive.db`) is the only clean confirmation set. Nothing can be confirmed
   against the market until it holds ≥ 200 settled paper bets with near closes.

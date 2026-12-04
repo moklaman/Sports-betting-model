@@ -1,0 +1,10 @@
+{
+  "id": "E024_tennis_fitness_layer",
+  "sport": "atp+wta",
+  "type": "analysis",
+  "hypothesis": "The live tennis fitness layer (layoff and recent-retirement logit penalties, layoff shrink) improves out-of-sample log loss of the probabilities it adjusts.",
+  "arms": {},
+  "arm_hashes": {},
+  "k_configs": 0,
+  "registered_utc": "2026-12-04T03:03:49Z"
+}

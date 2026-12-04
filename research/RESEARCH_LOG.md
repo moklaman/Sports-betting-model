@@ -234,3 +234,26 @@ parser, not the data. New research module `research/lib/espn_box.py` (read-only 
   path: −0.0016). Market rows: market 0.5660, candidate 0.5985.
 - Consequence: proposal P3 is no longer blocked on data. It needs the production ESPN parser to keep the full box line,
   plus this ID mapping. Still a proposal; production unchanged.
+
+**E024 tennis fitness layer (analysis of a production component).** `tennis/fitness.py` (layoff and retirement logit
+penalties, shrink after a layoff) is applied after the model in production and had never been backtested. Applied with
+its fixed constants to development predictions:
+- **WTA: it helps.** Δ −0.0013, CI95 [−0.0018, −0.0008] for both the production replica and the E018 champion;
+  layoff rows −0.0041, recent-retirement rows −0.0093. A learned walk-forward layer agrees in direction (retirement
+  −0.37 logit; stronger shrink after a layoff than the fixed 0.90).
+- **ATP: neutral.** Δ −0.0001 [−0.0005, +0.0002]; retirement rows −0.003 (CI spans 0); the learned retirement shift
+  (−0.145) matches the fixed 0.15.
+- **Market close (`HIST-untimed`): neutral** for both tours (ATP +0.0004, WTA −0.0003, CIs span 0). The market already
+  prices fitness.
+- This is the first validation of a live heuristic. It supports keeping the layer for WTA. Nothing changes in
+  production.
+
+**E025 WTA fitness inside the model: passed the rule, NOT adopted.** Arms (k = 2): `retired` (+ retired_diff) and
+`fitness` (+ retired_diff + logit(p_welo) × layoff).
+- `fitness` vs the model-only champion: Δ −0.00087, CI97.5 [−0.0016, −0.0001], 3/3 years, audit PASS, so the rule
+  promoted it.
+- But production applies the fixed layer after the model, and champion + layer is as good or better: `fitness` vs
+  champion + layer +0.0004 [−0.0003, +0.0012]; `retired` +0.0009 [+0.0004, +0.0016]. Adopting E025 would
+  double-count the fitness effect.
+- The promotion was reverted (WTA champion stays E018), and **protocol amendment A1** was added: fitness-type
+  challengers are compared with champion + layer. The amendment only makes promotion harder.

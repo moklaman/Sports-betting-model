@@ -248,3 +248,17 @@ def nba_avail2(games: pd.DataFrame, decay: float = 0.97, prior_games: float = 10
     base["home_onoff_loss"], base["away_onoff_loss"] = out[:, 0], out[:, 1]
     base["avail_onoff_diff"] = out[:, 1] - out[:, 0]
     return base
+
+
+def tennis_welo_fit(matches: pd.DataFrame, **params) -> pd.DataFrame:
+    """tennis_welo + learnable versions of the live fitness layer (tennis/fitness.py, E024):
+    retired_diff = p1_retired_recent − p2_retired_recent (retirement/default loss in the last 21 days), and
+    lwelo_x_layoff = logit(p_welo) × [either player > 21 days without a match] (lets the fit shrink confidence after
+    a layoff). Both use only pre-match information already in the frame."""
+    base = tennis_welo(matches, **params)
+    lay = ((base.p1_days_since > 21) | (base.p2_days_since > 21)).astype(float)
+    p = base.p_welo.clip(1e-6, 1 - 1e-6)
+    base = base.copy()
+    base["retired_diff"] = base.p1_retired_recent.astype(float) - base.p2_retired_recent.astype(float)
+    base["lwelo_x_layoff"] = np.log(p / (1 - p)) * lay
+    return base

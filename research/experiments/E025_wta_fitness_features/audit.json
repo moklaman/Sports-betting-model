@@ -1,0 +1,180 @@
+{
+  "exp": "E025_wta_fitness_features",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "retired:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "retired:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "retired:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "retired:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "retired:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "retired:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "retired:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "retired:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "fitness:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "fitness:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "fitness:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "fitness:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "fitness:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "fitness:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "fitness:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "fitness:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:retired~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:retired~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:fitness~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:fitness~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 5715,
+          "cut_t": "2022-07-31 00:00:00+00:00",
+          "rows_compared": 5715,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6855,
+          "cut_t": "2022-12-30 00:00:00+00:00",
+          "rows_compared": 6855,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13137,
+          "cut_t": "2024-09-07 00:00:00+00:00",
+          "rows_compared": 13137,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:retired": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 5715,
+          "cut_t": "2022-07-31 00:00:00+00:00",
+          "rows_compared": 5715,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6855,
+          "cut_t": "2022-12-30 00:00:00+00:00",
+          "rows_compared": 6855,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 13137,
+          "cut_t": "2024-09-07 00:00:00+00:00",
+          "rows_compared": 13137,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T03:05:47Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

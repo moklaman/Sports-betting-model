@@ -116,4 +116,8 @@ Verdicts are PASS, WARN or FAIL. FAIL blocks promotion.
 
 ## Amendments
 
-(none)
+- **A1 (2026-12-04, after E025).** Production tennis applies a fixed fitness layer (`tennis/fitness.py`) after the
+  model. A tennis challenger whose new inputs target what that layer already adjusts (layoffs, recent retirements) is
+  compared with **the champion plus the layer**, not with the model-only champion, before it may become champion.
+  Reason: E025 passed the model-only comparison but was no better than champion + layer, so adopting it would have
+  double-counted. The change only makes promotion harder; it applies to E025 onward (E025 was reverted under it).

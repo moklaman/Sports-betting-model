@@ -113,6 +113,22 @@
       "utc": "2026-12-04T02:51:48Z",
       "reason": "E020_atp_newcomer: dev \u0394logloss -0.00049",
       "replaced": "E000_atp"
+    },
+    {
+      "sport": "wta",
+      "exp": "E025_wta_fitness_features",
+      "arm": "fitness",
+      "utc": "2026-12-04T03:05:47Z",
+      "reason": "E025_wta_fitness_features: dev \u0394logloss -0.00087",
+      "replaced": "E018_wta_newcomer_rating"
+    },
+    {
+      "sport": "wta",
+      "exp": "E018_wta_newcomer_rating",
+      "arm": "delta150",
+      "utc": "2026-12-04T03:06:09Z",
+      "reason": "Reverted E025 (protocol amendment A1, 2026-12-04): E025 passed against the model-only champion, but production applies the live fitness layer after the model, and champion + layer is as good or better (E025 fitness vs champion+layer +0.0004, CI95 [-0.0003, +0.0012]). Adopting E025 would double-count.",
+      "replaced": "E025_wta_fitness_features"
     }
   ],
   "wta": {
@@ -147,8 +163,8 @@
       }
     },
     "arm_hash": "148d69063470",
-    "since_utc": "2026-12-04T02:37:15Z",
-    "reason": "E018_wta_newcomer_rating: dev \u0394logloss -0.00149"
+    "since_utc": "2026-12-04T03:06:09Z",
+    "reason": "Reverted E025 (protocol amendment A1, 2026-12-04): E025 passed against the model-only champion, but production applies the live fitness layer after the model, and champion + layer is as good or better (E025 fitness vs champion+layer +0.0004, CI95 [-0.0003, +0.0012]). Adopting E025 would double-count."
   },
   "atp": {
     "exp": "E020_atp_newcomer",

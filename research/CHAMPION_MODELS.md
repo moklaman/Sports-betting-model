@@ -47,3 +47,6 @@ None. All champion gains are **predictive** gains on development data.
   | ATP E020 WElo + newcomer | +0.0001, CI95 [−0.0014, +0.0017] | not consistent |
 
 - Recalibration was tested (E006) and does not help, despite slopes below 1.
+- Production tennis also applies the live fitness layer after the model. E024 validated it on development data: it
+  helps WTA (−0.0013, CI95 [−0.0018, −0.0008]) and is neutral for ATP. Since amendment A1, fitness-type challengers
+  are compared with champion + layer (E025 passed model-only but was not adopted).

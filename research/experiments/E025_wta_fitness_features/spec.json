@@ -1,0 +1,108 @@
+{
+  "id": "E025_wta_fitness_features",
+  "sport": "wta",
+  "hypothesis": "Learning the fitness layer (recent retirement; confidence after a layoff) inside the WTA model improves on the champion",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    },
+    "retired": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff",
+          "retired_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo_fit",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    },
+    "fitness": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff",
+          "retired_diff",
+          "lwelo_x_layoff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo_fit",
+      "params": {
+        "newcomer_delta": 150.0
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "148d69063470",
+    "retired": "78ba0baafe73",
+    "fitness": "b2d4801d2916"
+  },
+  "k_configs": 2,
+  "adds_complexity": {
+    "retired": true,
+    "fitness": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T03:04:51Z",
+  "git": "267baac",
+  "champion_from": "E018_wta_newcomer_rating"
+}
