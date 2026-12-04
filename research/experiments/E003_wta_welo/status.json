@@ -1,0 +1,120 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:29:10Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:29:10Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:29:10Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:29:22Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:29:24Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:30:08Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:30:08Z"
+    },
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:39:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:39:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:39:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:39:58Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:40:00Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:40:21Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:40:21Z"
+    },
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:40:35Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:40:35Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:40:35Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:40:35Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:40:36Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:41:18Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:41:18Z"
+    },
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:41:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:41:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:41:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:41:39Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:41:41Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:42:25Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:42:25Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T01:42:25Z",
+  "arm": "welo_add",
+  "outcome": "PROMOTED"
+}

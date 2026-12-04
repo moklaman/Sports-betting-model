@@ -1,0 +1,67 @@
+{
+  "id": "E002_wta_dedupe",
+  "sport": "wta",
+  "hypothesis": "Dropping 481 duplicated 2022 WTA matches (double-counted in Elo/fatigue) improves predictions",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "dedupe": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_dedupe"
+    }
+  },
+  "arm_hashes": {
+    "champion": "1a228d74f323",
+    "dedupe": "cfc9cfcb221e"
+  },
+  "k_configs": 1,
+  "adds_complexity": false,
+  "notes": "",
+  "registered_utc": "2026-12-04T01:25:41Z",
+  "git": "5d5a55a",
+  "champion_from": "E000_wta",
+  "declared_row_change": "dedupe"
+}

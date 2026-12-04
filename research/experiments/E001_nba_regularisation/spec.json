@@ -1,0 +1,129 @@
+{
+  "id": "E001_nba_regularisation",
+  "sport": "nba",
+  "hypothesis": "Stronger L2 (smaller C) on the production NBA logistic reduces small-sample variance",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "C0.3": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 0.3
+      }
+    },
+    "C0.1": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 0.1
+      }
+    },
+    "C0.03": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 0.03
+      }
+    },
+    "C0.01": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 0.01
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "C0.3": "da7ae8597053",
+    "C0.1": "85656b0d56b1",
+    "C0.03": "c7e646ea2d5b",
+    "C0.01": "94efa78dcbd9"
+  },
+  "k_configs": 4,
+  "adds_complexity": false,
+  "notes": "",
+  "registered_utc": "2026-12-04T01:25:14Z",
+  "git": "5d5a55a"
+}

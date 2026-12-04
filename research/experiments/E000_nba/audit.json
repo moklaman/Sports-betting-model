@@ -1,0 +1,145 @@
+{
+  "exp": "E000_nba",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "elo_only:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "elo_only:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "elo_only:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "all_history:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "all_history:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "all_history:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:all_history~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:all_history~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:elo_only~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:elo_only~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 3407,
+          "cut_t": "2023-03-01 01:10:20.200000+00:00",
+          "rows_compared": 3407,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 4815,
+          "cut_t": "2024-03-19 23:10:40.400000+00:00",
+          "rows_compared": 4815,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5495,
+          "cut_t": "2024-12-17 03:10:11.300000+00:00",
+          "rows_compared": 5495,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:22:33Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

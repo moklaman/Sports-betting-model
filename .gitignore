@@ -19,3 +19,6 @@ reports/historical_*.csv
 # collector logs (local only)
 logs/
 reports/prospective/
+
+# research: derived matrices and predictions (regenerable; manifests record inputs)
+research/derived/

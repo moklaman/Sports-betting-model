@@ -1,0 +1,152 @@
+{
+  "nba": {
+    "exp": "E000_nba",
+    "arm_name": "champion",
+    "arm": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "arm_hash": "0f35f42b62af",
+    "since_utc": "2026-12-04T01:25:04Z",
+    "reason": "Initial champion: production replica (E000 audit PASS)"
+  },
+  "_history": [
+    {
+      "sport": "nba",
+      "exp": "E000_nba",
+      "arm": "champion",
+      "utc": "2026-12-04T01:25:04Z",
+      "reason": "Initial champion: production replica (E000 audit PASS)",
+      "replaced": null
+    },
+    {
+      "sport": "wta",
+      "exp": "E000_wta",
+      "arm": "champion",
+      "utc": "2026-12-04T01:25:04Z",
+      "reason": "Initial champion: production replica (E000 audit PASS)",
+      "replaced": null
+    },
+    {
+      "sport": "atp",
+      "exp": "E000_atp",
+      "arm": "champion",
+      "utc": "2026-12-04T01:26:43Z",
+      "reason": "Initial champion: production replica (E000 audit PASS)",
+      "replaced": null
+    },
+    {
+      "sport": "wta",
+      "exp": "E003_wta_welo",
+      "arm": "welo_add",
+      "utc": "2026-12-04T01:30:08Z",
+      "reason": "E003_wta_welo: dev \u0394logloss -0.00240",
+      "replaced": "E000_wta"
+    },
+    {
+      "sport": "wta",
+      "exp": "E003_wta_welo",
+      "arm": "welo_replace",
+      "utc": "2026-12-04T01:30:29Z",
+      "reason": "E003: dev dlogloss -0.00230 CI97.5 [-0.00336,-0.00126], 3/3 years; parsimony (PROTOCOL 5.5): welo_add only -0.0001 better than replace (CI spans 0), so the parameter-neutral arm is promoted",
+      "replaced": "E003_wta_welo"
+    },
+    {
+      "sport": "wta",
+      "exp": "E003_wta_welo",
+      "arm": "welo_replace",
+      "utc": "2026-12-04T01:41:18Z",
+      "reason": "E003_wta_welo: dev \u0394logloss -0.00230",
+      "replaced": "E003_wta_welo"
+    },
+    {
+      "sport": "wta",
+      "exp": "E003_wta_welo",
+      "arm": "welo_replace",
+      "utc": "2026-12-04T01:42:25Z",
+      "reason": "E003_wta_welo: dev \u0394logloss -0.00230",
+      "replaced": "E003_wta_welo"
+    }
+  ],
+  "wta": {
+    "exp": "E003_wta_welo",
+    "arm_name": "welo_replace",
+    "arm": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo"
+    },
+    "arm_hash": "8694ded28d9e",
+    "since_utc": "2026-12-04T01:42:25Z",
+    "reason": "E003_wta_welo: dev \u0394logloss -0.00230"
+  },
+  "atp": {
+    "exp": "E000_atp",
+    "arm_name": "champion",
+    "arm": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "arm_hash": "43084a98d878",
+    "since_utc": "2026-12-04T01:26:43Z",
+    "reason": "Initial champion: production replica (E000 audit PASS)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:22:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:22:39Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:22:40Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:22:40Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:22:42Z"
+    }
+  ],
+  "state": "evaluated",
+  "updated_utc": "2026-12-04T01:22:42Z",
+  "arm": "all_history"
+}

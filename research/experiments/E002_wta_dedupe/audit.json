@@ -1,0 +1,136 @@
+{
+  "exp": "E002_wta_dedupe",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "dedupe:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "dedupe:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "dedupe:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "dedupe:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "dedupe:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.498,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "dedupe:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "dedupe:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "dedupe:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:dedupe~champion": {
+      "ok": true,
+      "detail": "9952 / 9955 / joined 9952; unmatched rows explained by the declared dedupe: {'espn-786-2025-R32-pia lovric-renata jamrichova|16934': 'not_eval_ok', 'espn-415-2023-R32-dalma galfi-emina bektas|8319': 'not_eval_ok', 'espn-866-2024-R32-emma raducanu-ena shibahara|12008': 'not_eval_ok'}"
+    },
+    "recompute:dedupe~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 7181,
+          "cut_t": "2023-01-28 00:00:00+00:00",
+          "rows_compared": 7181,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 8666,
+          "cut_t": "2023-06-26 00:00:00+00:00",
+          "rows_compared": 8666,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 9054,
+          "cut_t": "2023-08-06 00:00:00+00:00",
+          "rows_compared": 9054,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:dedupe": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 7181,
+          "cut_t": "2023-01-28 00:00:00+00:00",
+          "rows_compared": 6700,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 8666,
+          "cut_t": "2023-06-26 00:00:00+00:00",
+          "rows_compared": 8185,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 9054,
+          "cut_t": "2023-08-06 00:00:00+00:00",
+          "rows_compared": 8573,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:28:55Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

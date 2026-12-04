@@ -1,0 +1,157 @@
+{
+  "exp": "E000_wta",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "elo_only:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "elo_only:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "elo_only:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "elo_only:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "elo_only:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "all_history:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "all_history:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "all_history:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "all_history:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "all_history:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:all_history~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:all_history~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:elo_only~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:elo_only~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 8736,
+          "cut_t": "2023-07-09 00:00:00+00:00",
+          "rows_compared": 8736,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 10877,
+          "cut_t": "2024-02-19 00:00:00+00:00",
+          "rows_compared": 10877,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 15174,
+          "cut_t": "2025-04-21 00:00:00+00:00",
+          "rows_compared": 15174,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:23:51Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

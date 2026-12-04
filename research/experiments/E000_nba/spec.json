@@ -1,0 +1,68 @@
+{
+  "id": "E000_nba",
+  "sport": "nba",
+  "hypothesis": "Baseline: the production model (features, C, 24-month window, monthly refits) replicated on the development folds. Reference arms: raw Elo probability; all-history training window.",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "elo_only": {
+      "model": {
+        "type": "column",
+        "col": "p_elo"
+      }
+    },
+    "all_history": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      },
+      "window_days": null
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "elo_only": "e4060d06b0b5",
+    "all_history": "817efe341e1a"
+  },
+  "k_configs": 1,
+  "adds_complexity": false,
+  "notes": "Initial champion. Not a challenger test.",
+  "registered_utc": "2026-12-04T01:22:22Z",
+  "git": "5d5a55a"
+}

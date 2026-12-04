@@ -1,0 +1,64 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:30:30Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:30:30Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:30:31Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:31:27Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:31:32Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:35:39Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:35:39Z"
+    },
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:35:52Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:35:52Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:35:53Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:35:53Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:35:55Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:39:46Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:39:46Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T01:39:46Z",
+  "arm": "welo_add",
+  "outcome": "REJECTED"
+}
