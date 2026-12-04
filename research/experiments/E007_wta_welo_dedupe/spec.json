@@ -1,0 +1,73 @@
+{
+  "id": "E007_wta_welo_dedupe",
+  "sport": "wta",
+  "hypothesis": "WElo champion on de-duplicated WTA history beats WElo on the raw file",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo"
+    },
+    "welo_dedupe": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo",
+      "params": {
+        "dedupe": true
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "8694ded28d9e",
+    "welo_dedupe": "457acfe78499"
+  },
+  "k_configs": 1,
+  "adds_complexity": {
+    "welo_dedupe": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:46:58Z",
+  "git": "60f7a50",
+  "champion_from": "E003_wta_welo",
+  "declared_row_change": "dedupe"
+}

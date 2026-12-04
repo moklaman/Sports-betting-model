@@ -1,0 +1,32 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:46:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:46:58Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:46:58Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:47:13Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:48:05Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:48:05Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T01:48:05Z",
+  "arm": "welo_dedupe",
+  "outcome": "REJECTED"
+}

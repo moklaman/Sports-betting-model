@@ -19,6 +19,8 @@ CHAMPIONS = RESEARCH / "champions.json"
 def arm_hash(sport: str, arm: dict) -> str:
     a = {"sport": sport, "test_start": SPORTS[sport]["test_start"], "builder": arm.get("builder"),
          "params": arm.get("params") or {}, "model": arm["model"], "window_days": arm.get("window_days", WINDOW_DAYS)}
+    if arm.get("test_start") or arm.get("test_end"):          # non-default test window (only then: old hashes stay)
+        a["test_start"], a["test_end"] = arm.get("test_start") or a["test_start"], arm.get("test_end")
     return hashlib.sha1(json.dumps(a, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
@@ -57,8 +59,11 @@ class Experiment:
             write_json(meta, {"sport": self.sport, "arm": a, "frame": frames.manifest(self.sport, a.get("builder"),
                                                                                       a.get("params")),
                               "first_exp": self.id, "created_utc": now_utc()})
+        kw = {"test_start": a["test_start"]} if a.get("test_start") else {}
+        if a.get("test_end"):
+            kw["end"] = pd.Timestamp(a["test_end"], tz="UTC")
         p, folds = run.walk_forward(f, models.make(a["model"]), "arms", h, self.sport,
-                                    window_days=a.get("window_days", WINDOW_DAYS))
+                                    window_days=a.get("window_days", WINDOW_DAYS), **kw)
         self.preds[name] = p
         return p
 

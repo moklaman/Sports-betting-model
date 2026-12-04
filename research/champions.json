@@ -1,7 +1,7 @@
 {
   "nba": {
-    "exp": "E000_nba",
-    "arm_name": "champion",
+    "exp": "E009_nba_availability",
+    "arm_name": "miss1",
     "arm": {
       "model": {
         "type": "logistic",
@@ -19,14 +19,19 @@
           "away_tz_shift",
           "altitude_home",
           "altitude_x_away_b2b",
-          "form_diff"
+          "form_diff",
+          "avail_loss_diff"
         ],
         "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
       }
     },
-    "arm_hash": "0f35f42b62af",
-    "since_utc": "2026-12-04T01:25:04Z",
-    "reason": "Initial champion: production replica (E000 audit PASS)"
+    "arm_hash": "b6c0306f9e09",
+    "since_utc": "2026-12-04T01:55:43Z",
+    "reason": "E009_nba_availability: dev \u0394logloss -0.00282"
   },
   "_history": [
     {
@@ -84,6 +89,14 @@
       "utc": "2026-12-04T01:42:25Z",
       "reason": "E003_wta_welo: dev \u0394logloss -0.00230",
       "replaced": "E003_wta_welo"
+    },
+    {
+      "sport": "nba",
+      "exp": "E009_nba_availability",
+      "arm": "miss1",
+      "utc": "2026-12-04T01:55:43Z",
+      "reason": "E009_nba_availability: dev \u0394logloss -0.00282",
+      "replaced": "E000_nba"
     }
   ],
   "wta": {

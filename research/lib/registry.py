@@ -18,7 +18,8 @@ def row(d) -> str:
         return (f"| {spec['id']} | {spec['sport'].upper()} | {spec['hypothesis']} | – | baseline | "
                 f"{res['overall']['champion']['n'] if 'overall' in res else ''} | – | – | – | "
                 f"{(read_json(d / 'audit.json') or {}).get('verdict', '')} | {st.get('outcome', 'BASELINE')} |\n")
-    best = next(c for c in res["comparisons"] if c["pair"][0] == res["best"])["dev"]
+    best = (res["pooled"][res["best"]] if "pooled" in res
+            else next(c for c in res["comparisons"] if c["pair"][0] == res["best"])["dev"])
     failed = [k for k, v in res["decision"]["criteria"].items() if not v]
     out = st.get("outcome", "")
     return (f"| {spec['id']} | {spec['sport'].upper()} | {spec['hypothesis']} | {spec['k_configs']} | {res['best']} | "

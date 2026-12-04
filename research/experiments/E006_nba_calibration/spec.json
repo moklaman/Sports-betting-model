@@ -1,0 +1,65 @@
+{
+  "id": "E006_nba_calibration",
+  "sport": "nba",
+  "hypothesis": "Walk-forward recalibration (inner 6-month split) of the champion reduces log loss",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "tempered": {
+      "model": {
+        "type": "logistic_tempered",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0,
+        "inner_months": 6,
+        "intercept": true
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "tempered": "23bc6d158d06"
+  },
+  "k_configs": 1,
+  "adds_complexity": {
+    "tempered": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:46:04Z",
+  "git": "60f7a50",
+  "champion_from": "E000_nba"
+}

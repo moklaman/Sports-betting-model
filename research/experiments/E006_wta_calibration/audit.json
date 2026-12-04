@@ -1,0 +1,113 @@
+{
+  "exp": "E006_wta_calibration",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:fold_boundaries": {
+      "ok": true,
+      "detail": "36 folds"
+    },
+    "tempered:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-14 00:00:00+00:00"
+    },
+    "tempered:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:label_balance": {
+      "ok": true,
+      "detail": {
+        "2023": 0.497,
+        "2024": 0.483,
+        "2025": 0.496
+      }
+    },
+    "tempered:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "tempered:input:data/processed/tennis/wta_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:input:data/external/odds/tennis_wta.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:tempered~champion": {
+      "ok": true,
+      "detail": "9955 / 9955 / joined 9955"
+    },
+    "recompute:tempered~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 7729,
+          "cut_t": "2023-04-15 00:00:00+00:00",
+          "rows_compared": 7729,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 10516,
+          "cut_t": "2024-01-08 00:00:00+00:00",
+          "rows_compared": 10516,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 15221,
+          "cut_t": "2025-04-21 00:00:00+00:00",
+          "rows_compared": 15221,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:46:46Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

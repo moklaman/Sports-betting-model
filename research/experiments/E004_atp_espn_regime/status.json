@@ -1,0 +1,60 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:45:03Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:45:03Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:45:47Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:45:48Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:46:28Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:46:29Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:47:09Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:47:11Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:47:50Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:47:52Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:47:53Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:58:00Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:58:00Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T01:58:00Z",
+  "arm": "champion",
+  "outcome": "REJECTED"
+}

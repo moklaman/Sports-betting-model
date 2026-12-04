@@ -1,0 +1,105 @@
+{
+  "exp": "E006_nba_calibration",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "tempered:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "tempered:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "tempered:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:tempered~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:tempered~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 4737,
+          "cut_t": "2024-03-09 01:10:47.600000+00:00",
+          "rows_compared": 4737,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5161,
+          "cut_t": "2024-10-29 23:41:02.300000+00:00",
+          "rows_compared": 5161,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5162,
+          "cut_t": "2024-10-30 01:10:50.200000+00:00",
+          "rows_compared": 5162,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:46:11Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

@@ -1,0 +1,36 @@
+{
+  "history": [
+    {
+      "state": "registered",
+      "utc": "2026-12-04T01:56:05Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:56:05Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:56:05Z"
+    },
+    {
+      "state": "running",
+      "utc": "2026-12-04T01:56:33Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:57:01Z"
+    },
+    {
+      "state": "evaluated",
+      "utc": "2026-12-04T01:58:52Z"
+    },
+    {
+      "state": "done",
+      "utc": "2026-12-04T01:58:52Z"
+    }
+  ],
+  "state": "done",
+  "updated_utc": "2026-12-04T01:58:52Z",
+  "arm": "hgb_conservative",
+  "outcome": "REJECTED"
+}

@@ -1,0 +1,191 @@
+{
+  "exp": "E009_nba_availability",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss1:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "miss1:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "miss1:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss1:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss1:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "miss1:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss1:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss1:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss2:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "miss2:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "miss2:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss2:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss2:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "miss2:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss2:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "miss2:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:miss1~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:miss1~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:miss2~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:miss2~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 2201,
+          "cut_t": "2022-03-17 00:10:54.100000+00:00",
+          "rows_compared": 2201,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 2981,
+          "cut_t": "2022-12-27 00:41:57.300000+00:00",
+          "rows_compared": 2981,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6435,
+          "cut_t": "2025-10-23 02:16:45+00:00",
+          "rows_compared": 6435,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:miss1": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 2201,
+          "cut_t": "2022-03-17 00:10:54.100000+00:00",
+          "rows_compared": 2201,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 2981,
+          "cut_t": "2022-12-27 00:41:57.300000+00:00",
+          "rows_compared": 2981,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6435,
+          "cut_t": "2025-10-23 02:16:45+00:00",
+          "rows_compared": 6435,
+          "mismatches": {}
+        }
+      ]
+    },
+    "prefix_invariance:miss2": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 2201,
+          "cut_t": "2022-03-17 00:10:54.100000+00:00",
+          "rows_compared": 2201,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 2981,
+          "cut_t": "2022-12-27 00:41:57.300000+00:00",
+          "rows_compared": 2981,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 6435,
+          "cut_t": "2025-10-23 02:16:45+00:00",
+          "rows_compared": 6435,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:55:43Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

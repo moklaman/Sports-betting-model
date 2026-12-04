@@ -1,0 +1,71 @@
+{
+  "id": "E006_wta_calibration",
+  "sport": "wta",
+  "hypothesis": "Walk-forward recalibration (inner 6-month split) of the champion reduces log loss",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      },
+      "builder": "research.lib.xbuild:tennis_welo"
+    },
+    "tempered": {
+      "model": {
+        "type": "logistic_tempered",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5,
+        "inner_months": 6,
+        "intercept": false
+      },
+      "builder": "research.lib.xbuild:tennis_welo"
+    }
+  },
+  "arm_hashes": {
+    "champion": "8694ded28d9e",
+    "tempered": "ebb617b09d2e"
+  },
+  "k_configs": 1,
+  "adds_complexity": {
+    "tempered": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:46:18Z",
+  "git": "60f7a50",
+  "champion_from": "E003_wta_welo"
+}

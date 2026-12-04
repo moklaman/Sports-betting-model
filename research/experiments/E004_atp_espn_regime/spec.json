@@ -1,0 +1,270 @@
+{
+  "id": "E004_atp_espn_regime",
+  "sport": "atp",
+  "hypothesis": "In the ESPN data regime (no rank/serve/BP/minutes), a model trained without those inputs beats production's neutral fills",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "A_2024": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2024-01-01"
+      },
+      "test_start": "2024-01-01",
+      "test_end": "2025-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "B_2024": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2024-01-01"
+      },
+      "test_start": "2024-01-01",
+      "test_end": "2025-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "C_2024": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2024-01-01",
+        "welo": true
+      },
+      "test_start": "2024-01-01",
+      "test_end": "2025-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "D_2024": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2024-01-01"
+      },
+      "test_start": "2024-01-01",
+      "test_end": "2025-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "A_2025": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2025-01-01"
+      },
+      "test_start": "2025-01-01",
+      "test_end": "2026-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "B_2025": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2025-01-01"
+      },
+      "test_start": "2025-01-01",
+      "test_end": "2026-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "C_2025": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2025-01-01",
+        "welo": true
+      },
+      "test_start": "2025-01-01",
+      "test_end": "2026-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "welo_diff",
+          "swelo_diff",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "D_2025": {
+      "builder": "research.lib.xbuild:tennis_masked",
+      "params": {
+        "mask_from": "2025-01-01"
+      },
+      "test_start": "2025-01-01",
+      "test_end": "2026-01-01",
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "rest_diff",
+          "matches14_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "43084a98d878",
+    "A_2024": "c634b5150b53",
+    "B_2024": "f0bfd7bdb938",
+    "C_2024": "d57366c4cbec",
+    "D_2024": "c4f0781543ac",
+    "A_2025": "386d63dca571",
+    "B_2025": "cd116946cb5a",
+    "C_2025": "d950797259e6",
+    "D_2025": "d42ccc60631d"
+  },
+  "k_configs": 3,
+  "adds_complexity": {
+    "B": false,
+    "C": false,
+    "D": false
+  },
+  "notes": "Simulated regime on dev years 2024, 2025; the champion arm is listed only for reference",
+  "registered_utc": "2026-12-04T01:45:03Z",
+  "git": "60f7a50",
+  "champion_from": "E000_atp"
+}

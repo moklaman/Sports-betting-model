@@ -1,0 +1,69 @@
+{
+  "id": "E006_atp_calibration",
+  "sport": "atp",
+  "hypothesis": "Walk-forward recalibration (inner 6-month split) of the champion reduces log loss",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "tempered": {
+      "model": {
+        "type": "logistic_tempered",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5,
+        "inner_months": 6,
+        "intercept": false
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "43084a98d878",
+    "tempered": "8b064b4c4b11"
+  },
+  "k_configs": 1,
+  "adds_complexity": {
+    "tempered": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:49:19Z",
+  "git": "60f7a50",
+  "champion_from": "E000_atp"
+}

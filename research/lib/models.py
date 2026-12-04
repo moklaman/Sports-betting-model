@@ -3,6 +3,7 @@ experiment, the champion registry and the auditor can rebuild it. Custom types: 
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -55,8 +56,67 @@ def make(spec: dict):
 
 def n_params(spec: dict) -> int:
     """Rough complexity measure used by the parsimony rule."""
-    if spec["type"] == "logistic":
+    if spec["type"] in ("logistic", "logistic_offset"):
         return len(spec["features"]) + 1
+    if spec["type"] == "logistic_tempered":
+        return len(spec["features"]) + 3
     if spec["type"] == "column":
         return 0
     return 10_000
+
+
+def _sig(z):
+    return 1 / (1 + np.exp(-z))
+
+
+def _logit(p):
+    p = np.clip(p, 1e-9, 1 - 1e-9)
+    return np.log(p / (1 - p))
+
+
+def logistic_tempered(features, C=1.0, inner_months=6, intercept=True, min_inner=200, **_):
+    """Production-style logistic + walk-forward recalibration. Inside each fold, fit on the training window minus its
+    last `inner_months`, predict those months, and fit y ~ a + b·logit(p) on them (b only if intercept=False: tennis
+    orientation is random, so the true intercept is 0). Then refit on the full window and apply (a, b) to the test
+    predictions. Every step uses only rows before the cutoff."""
+    base = logistic(features, C)
+
+    def fp(train, test, cutoff):
+        inner = cutoff - pd.DateOffset(months=inner_months)
+        tr, va = train[train.t < inner], train[train.t >= inner]
+        p = base(train, test, cutoff)
+        if len(tr) < 3 * min_inner or len(va) < min_inner:
+            return p
+        z = _logit(base(tr, va, inner)).reshape(-1, 1)
+        cal = LogisticRegression(C=1e6, fit_intercept=intercept, max_iter=1000).fit(z, va.y.values)
+        a = cal.intercept_[0] if intercept else 0.0
+        return np.clip(_sig(a + cal.coef_[0, 0] * _logit(p)), 1e-6, 1 - 1e-6)
+    return fp
+
+
+def logistic_offset(features, offset_col="p_elo", lam=1.0, **_):
+    """Logistic with a fixed offset logit(offset_col): the model learns only a correction to the Elo probability, and
+    the L2 penalty (lam per standardised coefficient, scaled by n) pulls it back to pure Elo when data are scarce."""
+    from scipy.optimize import minimize
+
+    def fp(train, test, cutoff):
+        X = train[features].astype(float).fillna(0).values
+        mu, sd = X.mean(0), X.std(0) + 1e-9
+        Xs = (X - mu) / sd
+        off = _logit(train[offset_col].astype(float).values)
+        y = train.y.values.astype(float)
+        n, k = Xs.shape
+
+        def f(w):
+            z = off + w[0] + Xs @ w[1:]
+            p = _sig(z)
+            ll = -np.mean(y * np.log(np.clip(p, 1e-12, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-12, 1)))
+            g = np.r_[np.mean(p - y), Xs.T @ (p - y) / n]
+            return ll + lam / n * w[1:] @ w[1:], g + np.r_[0, 2 * lam / n * w[1:]]
+        w = minimize(f, np.zeros(k + 1), jac=True, method="L-BFGS-B").x
+        Xt = (test[features].astype(float).fillna(0).values - mu) / sd
+        return np.clip(_sig(_logit(test[offset_col].astype(float).values) + w[0] + Xt @ w[1:]), 1e-6, 1 - 1e-6)
+    return fp
+
+
+TYPES.update({"logistic_tempered": logistic_tempered, "logistic_offset": logistic_offset})

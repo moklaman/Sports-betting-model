@@ -1,0 +1,225 @@
+{
+  "exp": "E005_nba_elo_offset",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "lam1:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "lam1:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "lam1:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam10:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "lam10:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "lam10:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam10:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam10:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "lam10:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam10:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam10:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam100:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "lam100:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "lam100:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam100:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam100:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "lam100:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam100:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam100:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1000:fold_boundaries": {
+      "ok": true,
+      "detail": "30 folds"
+    },
+    "lam1000:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-31 20:40:55.900000+00:00"
+    },
+    "lam1000:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1000:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1000:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "lam1000:input:data/processed/nba/games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1000:input:data/processed/nba/espn_games.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "lam1000:input:data/historical.db": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:lam1~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:lam1~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:lam10~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:lam10~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:lam100~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:lam100~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:lam1000~champion": {
+      "ok": true,
+      "detail": "4431 / 4431 / joined 4431"
+    },
+    "recompute:lam1000~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 4151,
+          "cut_t": "2023-12-16 00:10:42.700000+00:00",
+          "rows_compared": 4151,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 4478,
+          "cut_t": "2024-01-28 23:11:44.900000+00:00",
+          "rows_compared": 4478,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 5882,
+          "cut_t": "2025-02-09 02:10:36.300000+00:00",
+          "rows_compared": 5882,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:45:52Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

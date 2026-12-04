@@ -1,0 +1,97 @@
+{
+  "id": "E009_nba_availability",
+  "sport": "nba",
+  "hypothesis": "A pre-game availability proxy from play-by-play participation (top-8 rotation strength lost to players absent from recent games) improves the NBA model",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "miss1": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 1
+      }
+    },
+    "miss2": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff",
+          "avail_loss_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.xbuild:nba_avail",
+      "params": {
+        "miss_games": 2
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "miss1": "b6c0306f9e09",
+    "miss2": "8d38f463ee37"
+  },
+  "k_configs": 2,
+  "adds_complexity": {
+    "miss1": true,
+    "miss2": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:54:26Z",
+  "git": "60f7a50",
+  "champion_from": "E000_nba"
+}

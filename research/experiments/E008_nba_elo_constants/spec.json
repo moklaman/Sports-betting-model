@@ -1,0 +1,151 @@
+{
+  "id": "E008_nba_elo_constants",
+  "sport": "nba",
+  "hypothesis": "Different Elo K or season carry-over improves the NBA rating",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "K15": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.builders:nba_prod",
+      "params": {
+        "K": 15.0
+      }
+    },
+    "K25": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.builders:nba_prod",
+      "params": {
+        "K": 25.0
+      }
+    },
+    "carry0.6": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.builders:nba_prod",
+      "params": {
+        "CARRY": 0.6
+      }
+    },
+    "carry0.9": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      },
+      "builder": "research.lib.builders:nba_prod",
+      "params": {
+        "CARRY": 0.9
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "K15": "5bfa408b80a9",
+    "K25": "4f920852d839",
+    "carry0.6": "8f1c0c3fcc50",
+    "carry0.9": "341e25dc5855"
+  },
+  "k_configs": 4,
+  "adds_complexity": {
+    "K15": false,
+    "K25": false,
+    "carry0.6": false,
+    "carry0.9": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:48:18Z",
+  "git": "60f7a50",
+  "champion_from": "E000_nba"
+}

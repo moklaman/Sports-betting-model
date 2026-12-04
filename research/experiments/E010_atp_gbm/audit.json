@@ -1,0 +1,178 @@
+{
+  "exp": "E010_atp_gbm",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_default:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "hgb_default:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "hgb_default:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_default:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_default:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "hgb_default:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "hgb_default:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_default:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_conservative:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "hgb_conservative:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "hgb_conservative:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_conservative:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_conservative:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "hgb_conservative:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "hgb_conservative:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "hgb_conservative:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:hgb_default~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:hgb_default~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "pairing:hgb_conservative~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:hgb_conservative~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 35248,
+          "cut_t": "2010-10-31 00:00:00+00:00",
+          "rows_compared": 35248,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 46758,
+          "cut_t": "2014-09-12 00:00:00+00:00",
+          "rows_compared": 46758,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 59906,
+          "cut_t": "2019-04-22 00:00:00+00:00",
+          "rows_compared": 59906,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:58:52Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}

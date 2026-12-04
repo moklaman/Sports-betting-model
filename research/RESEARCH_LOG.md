@@ -60,3 +60,58 @@ No sport's stats model adds information to the untimed close (stacking test, CIs
   `spec.json` (`experiment.comparator`), and the affected run was restored and re-executed.
 - The parsimony criterion was applied to a parameter-neutral arm. Complexity is now set per arm.
 - Duplicate WTA `match_key`s broke the row ids. Ids are now `match_key|order_key`.
+
+## S1 (continued): cycles E004–E010
+
+**E004 ATP: simulated 2026 ESPN regime** (roadmap A2). Inputs ESPN cannot supply were blanked from 1 Jan of 2024 and
+of 2025, and each year was predicted with monthly refits as production would.
+- **The regime costs production 0.0109 log loss (2024) and 0.0036 (2025)**, and makes it under-confident (calibration
+  slope 1.17 / 1.06). The cause: `log_rank_ratio` is filled as 0 (equal ranks), while the coefficients were learned
+  with rank carrying signal.
+- Challengers (k = 3):
+
+  | Arm | What it does | Δ |
+  |---|---|---|
+  | B | drops all stats inputs | +0.0014: worse, because the stale serve/BP ratios still help |
+  | C | B plus WElo | −0.0008 |
+  | D | drops only rank and minutes | −0.0020, CI98.3 [−0.0043, +0.0003]; better in both years; slope back to 0.99 / 0.88 |
+
+- **Rejected** (CI touches 0, only 2 simulated years). D is the leading candidate for a regime-aware production
+  proposal. Next: D + WElo, and more simulated years.
+
+**E005 NBA Elo-offset logistic** (λ ∈ {1, 10, 100, 1000}).
+- Best was λ = 1000 (almost pure Elo plus intercept): Δ −0.0017 [−0.0046, +0.0007].
+- It helps in 2022–24 and is worse in 2025 (+0.0017). **Rejected.**
+- The other inputs matter more as the training window fills.
+
+**E006 walk-forward recalibration** (all sports, k = 1 each).
+- **Rejected everywhere:** NBA +0.0031, WTA +0.0004, ATP −0.0002 (4/10 years).
+- Development slopes of 0.90–0.95 move toward 1 (WTA 0.96, ATP 0.97), yet log loss does not improve. The measured
+  over-confidence is largely estimation noise in the slope. Do not retry simple temperature scaling.
+
+**E007 WTA WElo + dedupe.** Δ −0.00038 [−0.0013, +0.0006], 3/3 years. **Rejected.**
+- This is the same small, consistent effect as E002 (two independent confirmations of direction). It remains a
+  data-correctness proposal.
+
+**E008 NBA Elo constants** (K 15/25, carry-over 0.6/0.9). Best was carry-over 0.6: Δ −0.0004 [−0.0010, +0.0002].
+**Rejected.** The production constants sit on a flat optimum.
+
+**E009 NBA player availability: PROMOTED.**
+- New derived table `research/lib/nba_players.py`: 165,481 player-games with participation and Game Score, from the
+  raw play-by-play (read-only).
+- Feature (`xbuild.nba_avail`), one chronological pass:
+  - each team's top-8 rolling Game Score of its recent rotation, minus the same sum over players who appeared in its
+    last game;
+  - set to 0 at season start and at a regular → play-in/playoff switch, because teams rest starters in game 82
+    (found in a pre-run diagnostic, fixed before any comparison).
+- `miss1`: Δ −0.00282, CI97.5 [−0.00539, −0.00012]. Better in 3 of 4 years (2022 +0.0020; 2023 −0.0002;
+  2024 −0.0050; 2025 −0.0050). Brier −0.0014; ECE 0.0109 against 0.0147. Audit PASS, including prefix invariance.
+  `miss2` was nearly identical (−0.00267).
+- On the untimed market rows the gap to the close narrows from 0.0245 to 0.0201. There is **no information beyond
+  the market** (stacking Δ +0.0009): the close already prices availability.
+- Before the run, a correlation of the feature with the Elo residual was checked on all seasons, including 2026, as
+  a sanity check. It was not used to choose between the two pre-registered arms. This is recorded for transparency.
+
+**E010 ATP gradient boosting.** Default +0.0110 and conservative +0.0054 (1/10 years better). **Rejected.**
+HistGradientBoosting on 24-month windows (~5k rows) is far worse than the logistic. WTA (smaller data) is
+deprioritised.

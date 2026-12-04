@@ -1,0 +1,96 @@
+{
+  "id": "E010_atp_gbm",
+  "sport": "atp",
+  "hypothesis": "Gradient boosting on the champion's inputs beats the logistic champion",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "C": 0.5
+      }
+    },
+    "hgb_default": {
+      "model": {
+        "type": "hgb",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ]
+      }
+    },
+    "hgb_conservative": {
+      "model": {
+        "type": "hgb",
+        "features": [
+          "elo_diff",
+          "selo_diff",
+          "logit_p_sr",
+          "log_rank_ratio",
+          "rest_diff",
+          "matches14_diff",
+          "minutes7_diff",
+          "sets14_diff",
+          "surface_switch_diff",
+          "exp_surface_diff",
+          "elo_x_bo5",
+          "bp_save_diff",
+          "bp_conv_diff",
+          "lefty_matchup",
+          "form_diff",
+          "layoff_diff"
+        ],
+        "learning_rate": 0.03,
+        "max_iter": 300,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 200,
+        "l2": 5.0
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "43084a98d878",
+    "hgb_default": "3aaee1bcf123",
+    "hgb_conservative": "675bee771469"
+  },
+  "k_configs": 2,
+  "adds_complexity": {
+    "hgb_default": true,
+    "hgb_conservative": true
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:56:05Z",
+  "git": "60f7a50",
+  "champion_from": "E000_atp"
+}

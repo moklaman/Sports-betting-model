@@ -1,0 +1,139 @@
+{
+  "id": "E005_nba_elo_offset",
+  "sport": "nba",
+  "hypothesis": "A logistic correction on top of the Elo probability (offset), shrunk toward Elo, beats the free logistic",
+  "arms": {
+    "champion": {
+      "model": {
+        "type": "logistic",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "C": 1.0
+      }
+    },
+    "lam1": {
+      "model": {
+        "type": "logistic_offset",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "offset_col": "p_elo",
+        "lam": 1
+      }
+    },
+    "lam10": {
+      "model": {
+        "type": "logistic_offset",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "offset_col": "p_elo",
+        "lam": 10
+      }
+    },
+    "lam100": {
+      "model": {
+        "type": "logistic_offset",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "offset_col": "p_elo",
+        "lam": 100
+      }
+    },
+    "lam1000": {
+      "model": {
+        "type": "logistic_offset",
+        "features": [
+          "elo_diff",
+          "net_diff",
+          "rest_diff",
+          "home_b2b",
+          "away_b2b",
+          "home_3in4",
+          "away_3in4",
+          "early_season",
+          "is_playoffs",
+          "travel_diff_1000km",
+          "away_tz_shift",
+          "altitude_home",
+          "altitude_x_away_b2b",
+          "form_diff"
+        ],
+        "offset_col": "p_elo",
+        "lam": 1000
+      }
+    }
+  },
+  "arm_hashes": {
+    "champion": "0f35f42b62af",
+    "lam1": "1cbb78d4e254",
+    "lam10": "cd3514e3227b",
+    "lam100": "d34519c50c08",
+    "lam1000": "d4c34e1c4d45"
+  },
+  "k_configs": 4,
+  "adds_complexity": {
+    "lam1": false,
+    "lam10": false,
+    "lam100": false,
+    "lam1000": false
+  },
+  "notes": "",
+  "registered_utc": "2026-12-04T01:45:36Z",
+  "git": "60f7a50",
+  "champion_from": "E000_nba"
+}

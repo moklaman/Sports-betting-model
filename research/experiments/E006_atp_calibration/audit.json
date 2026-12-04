@@ -1,0 +1,127 @@
+{
+  "exp": "E006_atp_calibration",
+  "verdict": "PASS",
+  "fails": [],
+  "warns": [],
+  "checks": {
+    "champion:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "champion:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "champion:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "champion:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "champion:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "champion:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:fold_boundaries": {
+      "ok": true,
+      "detail": "110 folds"
+    },
+    "tempered:no_holdout_rows": {
+      "ok": true,
+      "detail": "max t 2025-12-28 00:00:00+00:00"
+    },
+    "tempered:probabilities_valid": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:unique_rows": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:label_balance": {
+      "ok": true,
+      "detail": {
+        "2016": 0.503,
+        "2017": 0.483,
+        "2018": 0.477,
+        "2019": 0.509,
+        "2020": 0.487,
+        "2021": 0.488,
+        "2022": 0.481,
+        "2023": 0.496,
+        "2024": 0.503,
+        "2025": 0.499
+      }
+    },
+    "tempered:no_post_event_features": {
+      "ok": true,
+      "detail": []
+    },
+    "tempered:input:data/processed/tennis/atp_matches.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "tempered:input:data/external/odds/tennis_atp.csv": {
+      "ok": true,
+      "detail": ""
+    },
+    "pairing:tempered~champion": {
+      "ok": true,
+      "detail": "23947 / 23947 / joined 23947"
+    },
+    "recompute:tempered~champion": {
+      "ok": true,
+      "detail": "|diff| = 0.00e+00"
+    },
+    "prefix_invariance:champion": {
+      "ok": true,
+      "detail": [
+        {
+          "cut_pos": 24018,
+          "cut_t": "2007-04-06 00:00:00+00:00",
+          "rows_compared": 24018,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 66595,
+          "cut_t": "2022-03-04 00:00:00+00:00",
+          "rows_compared": 66595,
+          "mismatches": {}
+        },
+        {
+          "cut_pos": 71242,
+          "cut_t": "2023-09-16 00:00:00+00:00",
+          "rows_compared": 71242,
+          "mismatches": {}
+        }
+      ]
+    }
+  },
+  "audited_utc": "2026-12-04T01:51:55Z",
+  "auditor": "research/lib/audit.py (programmatic; reads saved artifacts only)"
+}
